@@ -1,0 +1,21 @@
+payload:
+  - DOMAIN,bbbb.com
+  - DOMAIN-SUFFIX,bbbb.com
+  - DOMAIN-KEYWORD,bbbb
+  - DOMAIN-REGEX,^.*bbbb.*$
+  - IP-CIDR,192.168.1.0/24
+  - IP-CIDR6,2408::/16
+  - GEOIP,CN
+  - SRC-IP-CIDR,192.168.1.0/24
+  - SRC-IP-ASN,4134
+  - DST-PORT,443
+  - SRC-PORT,12345
+  - NETWORK,TCP
+  - NETWORK,UDP
+  - DSCP,46
+  - PROCESS-NAME,Telegram.exe
+  - PROCESS-PATH,/Applications/Telegram.app
+  - PROCESS-NAME-REGEX,.*Telegram.*
+  - AND,((NETWORK,UDP),(DST-PORT,443))
+  - OR,((DOMAIN-SUFFIX,bbbb.com),(DOMAIN,bbbb.com))
+  - NOT,((DOMAIN-SUFFIX,bbbb.com))
