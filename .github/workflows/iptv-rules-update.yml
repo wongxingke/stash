@@ -1,0 +1,56 @@
+name: IPTV 规则库每小时自动更新
+
+# GitHub Actions 定时使用 UTC；cron 可能延迟执行，脚本以来源内容 SHA-256 为唯一判断依据。
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iptv-rules-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装 YAML 校验依赖
+        run: python -m pip install --quiet pyyaml
+
+      - name: 生成并校验三个规则文件
+        id: build
+        run: python scripts/build_iptv_rules.py --root .
+
+      - name: 失败时保留错误日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iptv-error-log
+          path: .github/iptv_last_error.log
+          if-no-files-found: ignore
+
+      - name: 仅在内容实际变化时提交
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Gary_ALL.yaml Gary_US.yaml Gary_DE.yaml IPTV_UPDATE_REPORT.md \
+                  .github/iptv_state.json scripts/build_iptv_rules.py \
+                  data/ip_geo.json .github/workflows/iptv-rules-update.yml
+          if git diff --cached --quiet; then
+            echo "两个来源哈希未变化或生成内容一致，跳过提交。"
+          else
+            git commit -m "chore: 更新 IPTV 规则库（Gary / Cathy 来源变更）"
+            git push
+          fi

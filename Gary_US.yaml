@@ -1,109 +1,222 @@
-# 更新时间: 2026-12-05 15:56:43 +0800
-# 来源: gary/iptv_clash.yaml + Cathy/cathy_clash.yaml（已整合去重）
-# 备注格式: 国家=规则归属地区 | 媒体=内容平台/CDN | 线路=专属出口（美国/欧洲/通用）
-# 说明: Gary_US.yaml 仅含美国专属域名，Gary_DE.yaml 仅含欧洲国家专属域名，两文件互斥；通用域名只在 Gary_ALL.yaml。
-# 规则总数: 523
-# 本文件规则数: 102
+# Gary_US.yaml — 美国出口 IPTV 规则
+# 本文件由 build_iptv_rules.py 自动生成，请勿手动编辑。
+# 生成时间: 2026-12-05 16:54:07 +0800
+# 来源1 SHA-256: be9a6bde8a1c99b61d83b520abd97e9b25472af9781e81b3fb462f129dea5cf2
+# 来源2 SHA-256: 83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9
+# 线路判定: 无实际测速条件，基于域名语义、CDN 区域标记、IP 归属与网络架构推断，未虚构测速结果。
+# 注释格式: 国家/地区 | 媒体/平台 | 推荐线路（暂不分配表示无法可靠判断）。
+# 规则数: 106；与 Gary_DE.yaml 互斥。
+# 收录依据: 美国区源站、北美 IP 归属、美国平台自有域名或显式 -us 区域标记。
 payload:
-  - DOMAIN-SUFFIX,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,18f2fbf906cb473e8adbe37026e7e27f.mediatailor.us-east-1.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,1d7f286dfb844497ac68dd9d6eeb6ea6.mediatailor.us-west-2.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,52aad07d9d4f4d479d9b27e08ddf9e8b.mediatailor.us-west-2.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,89514e758f814907be6d14bbc0aa66b7.mediatailor.us-west-2.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,8a4805800dac428ebbf1d3cde0cdcf87.mediatailor.us-west-2.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,99f62fea411048679ce5e233e88f2b95.mediatailor.us-west-2.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,9f8e2ffcd87f4c469be7194e48f84874.mediatailor.us-west-2.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,amc-amcpresents-1-us.xumo.wurl.tv # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,amc-rushbyamc-1-us.vizio.wurl.tv # 国家:美国 | 媒体:Wurl FAST | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c10-lg-us-1934.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c14-lg-us-1937.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c16-xumo-us-6502.playouts.now.amagi.tv # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c41-lg-us-3570.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c83-lg-us-9807.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c9-lg-us-1935.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00163-amg00163c15-xumo-us-7487.playouts.now.amagi.tv # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00170-amg00170c1-xumo-us-5462.playouts.now.amagi.tv # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00353-lionsgatestudio-hersphere-lgus-3vv9h.amagi.tv # 国家:全球/未知 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00375-amg00375c7-xumo-us-10111.playouts.now.amagi.tv # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00451-dazn-daznringside-lgus-2f6xc.amagi.tv # 国家:全球/未知 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg00453-reuters-amg00453c1-xumo-us-2073.playouts.now.amagi.tv # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,amg01131-tracetv-amg01131c5-rlaxx-us-6616.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg01314-amg01314c7-distrotv-us-10219.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg01314-amg01314c8-distrotv-us-10218.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv # 国家:全球/未知 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg01597-wnetnewyorkpubl-pbsnature-xumo-8xorq.amagi.tv # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,amg01918-cnnus-amg01918c2-xumo-us-6436.playouts.now.amagi.tv # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,amg02333-pbs-amg02333c6-lg-us-3175.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv # 国家:美国 | 媒体:Amagi 云端播控 | 线路:美国专属
-  - DOMAIN-SUFFIX,bbb-billi-xumo.otteravision.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,bbb-bowl-xumo.otteravision.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv # 国家:美国 | 媒体:Pluto TV | 线路:美国专属
-  - DOMAIN-SUFFIX,ec613694ee5049d3b8f30913b619662e.mediatailor.us-west-2.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,fast-channels.sinclairstoryline.com # 国家:美国 | 媒体:Sinclair 本地频道 | 线路:美国专属
-  - DOMAIN-SUFFIX,ffef67628f584802af88ab884a963471.mediatailor.us-west-2.amazonaws.com # 国家:美国 | 媒体:AWS MediaTailor | 线路:美国专属
-  - DOMAIN-SUFFIX,hls-beacons-us.xumo.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,ipv4.pluto.tv # 国家:美国 | 媒体:Pluto TV | 线路:美国专属
-  - DOMAIN-SUFFIX,lgcp-xumoent-nbcnn-2b7eb.fast.nbcuni.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,live-content-cf.xumo.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,localnow.com # 国家:美国 | 媒体:Local Now | 线路:美国专属
-  - DOMAIN-SUFFIX,news20e7hhcb.airspace-cdn.cbsivideo.com # 国家:美国 | 媒体:CBS 视频 | 线路:美国专属
-  - DOMAIN-SUFFIX,poolc6cg1ead.airspace-cdn.cbsivideo.com # 国家:美国 | 媒体:CBS 视频 | 线路:美国专属
-  - DOMAIN-SUFFIX,rightsboosterltd-scl-1-us.xumo.wurl.tv # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,s10host1.localnow.api.cms.amdvids.com # 国家:美国 | 媒体:Local Now | 线路:美国专属
-  - DOMAIN-SUFFIX,s11host2.localnow.api.cms.amdvids.com # 国家:美国 | 媒体:Local Now | 线路:美国专属
-  - DOMAIN-SUFFIX,s2host5.localnow.api.cms.amdvids.com # 国家:美国 | 媒体:Local Now | 线路:美国专属
-  - DOMAIN-SUFFIX,s8host3.localnow.api.cms.amdvids.com # 国家:美国 | 媒体:Local Now | 线路:美国专属
-  - DOMAIN-SUFFIX,siloh-ns1.plutotv.net # 国家:美国 | 媒体:Pluto TV | 线路:美国专属
-  - DOMAIN-SUFFIX,unified-ad-segment-cdn-ak-us-east-2.akamaized.net # 国家:美国 | 媒体:Akamai CDN（通用 CDN） | 线路:美国专属
-  - DOMAIN-SUFFIX,usatodaynews-samsungus-tsv2-ghkcu.amagi.tv # 国家:美国 | 媒体:Samsung TV Plus | 线路:美国专属
-  - DOMAIN-SUFFIX,xumo-drct-skynews-nc91a.fast.nbcuni.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,xumo-xumoent-ch824-d4q5c.fast.nbcuni.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,xumo-xumoent-ch828-w6val.fast.nbcuni.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,xumo-xumoent-ch834-iwtka.fast.nbcuni.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,xumo-xumoent-ch839-d5ey0.fast.nbcuni.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,xumo-xumoent-vc-105-z0vpm.fast.nbcuni.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,xumo-xumoent-vc-107-xmuvk.fast.nbcuni.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - DOMAIN-SUFFIX,xumo-xumoent-vc-122-sjv70.fast.nbcuni.com # 国家:美国 | 媒体:Xumo（NBCUniversal FAST） | 线路:美国专属
-  - IP-CIDR,138.199.2.180/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,138.199.2.40/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,143.244.60.76/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,152.233.72.167/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,152.233.94.39/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,185.246.209.168/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,206.212.242.58/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,206.212.244.101/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,206.212.244.23/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,206.212.244.38/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,208.80.248.26/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,23.239.31.26/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,79.127.223.35/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,79.127.243.231/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,79.127.248.86/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,84.17.44.166/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,84.17.63.120/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,84.17.63.121/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.177.159/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.178.117/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.178.119/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.178.120/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.178.82/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.179.148/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.179.174/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.179.54/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.179.73/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.181.142/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.181.220/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.181.68/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.187.183.106/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.222.120.117/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,89.222.120.120/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - DOMAIN-SUFFIX,p16-common-sign.tiktokcdn-us.com # 国家:美国 | 媒体:TikTok | 线路:美国专属
-  - DOMAIN-SUFFIX,p19-common-sign.tiktokcdn-us.com # 国家:美国 | 媒体:TikTok | 线路:美国专属
-  - IP-CIDR,107.148.225.116/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,185.149.233.121/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,185.149.233.98/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,192.3.110.167/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,199.245.176.43/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,23.19.230.118/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,23.80.81.134/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
-  - IP-CIDR,23.80.81.165/32 # 国家:美国 | 媒体:IP 直连（美国节点） | 线路:美国专属
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,18f2fbf906cb473e8adbe37026e7e27f.mediatailor.us-east-1.amazonaws.com
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,1d7f286dfb844497ac68dd9d6eeb6ea6.mediatailor.us-west-2.amazonaws.com
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,52aad07d9d4f4d479d9b27e08ddf9e8b.mediatailor.us-west-2.amazonaws.com
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,89514e758f814907be6d14bbc0aa66b7.mediatailor.us-west-2.amazonaws.com
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,8a4805800dac428ebbf1d3cde0cdcf87.mediatailor.us-west-2.amazonaws.com
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,99f62fea411048679ce5e233e88f2b95.mediatailor.us-west-2.amazonaws.com
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,9f8e2ffcd87f4c469be7194e48f84874.mediatailor.us-west-2.amazonaws.com
+  # 美国 | A&E Networks | 美国线路
+  - DOMAIN-SUFFIX,aenetworks.global.transmit.live
+  # 美国 | Roku Channel | 美国线路
+  - DOMAIN-SUFFIX,aka-live1050.delivery.roku.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,amc-amcpresents-1-us.xumo.wurl.tv
+  # 美国 | Wurl FAST（美国频道） | 美国线路
+  - DOMAIN-SUFFIX,amc-rushbyamc-1-us.vizio.wurl.tv
+  # 加拿大 | Amagi / 加拿大 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg00089-bellmedia-amg00089c16-lg-ca-9432.playouts.now.amagi.tv
+  # 加拿大 | Amagi / 加拿大 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg00089-bellmedia-amg00089c17-lg-ca-9431.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c10-lg-us-1934.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c14-lg-us-1937.playouts.now.amagi.tv
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c16-xumo-us-6502.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c41-lg-us-3570.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c83-lg-us-9807.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c9-lg-us-1935.playouts.now.amagi.tv
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,amg00163-amg00163c15-xumo-us-7487.playouts.now.amagi.tv
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,amg00170-amg00170c1-xumo-us-5462.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg00353-lionsgatestudio-hersphere-lgus-3vv9h.amagi.tv
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,amg00375-amg00375c7-xumo-us-10111.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg00451-dazn-daznringside-lgus-2f6xc.amagi.tv
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,amg00453-reuters-amg00453c1-xumo-us-2073.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg01131-tracetv-amg01131c5-rlaxx-us-6616.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg01314-amg01314c7-distrotv-us-10219.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg01314-amg01314c8-distrotv-us-10218.playouts.now.amagi.tv
+  # 美国 | Amagi / 美国 FAST 频道 | 美国线路
+  - DOMAIN-SUFFIX,amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv
+  # 加拿大 | Amagi / 加拿大 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg01442-pelmorexcorp-theweathernetwork-lgca-f0v2i.amagi.tv
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,amg01597-wnetnewyorkpubl-pbsnature-xumo-8xorq.amagi.tv
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,amg01918-cnnus-amg01918c2-xumo-us-6436.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg02333-pbs-amg02333c6-lg-us-3175.playouts.now.amagi.tv
+  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  - DOMAIN-SUFFIX,amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,bbb-billi-xumo.otteravision.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,bbb-bowl-xumo.otteravision.com
+  # 美国 | Pluto TV | 美国线路
+  - DOMAIN-SUFFIX,cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv
+  # 加拿大 | CityNews Regional | 美国线路
+  - DOMAIN-SUFFIX,citynewsregional.akamaized.net
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,ec613694ee5049d3b8f30913b619662e.mediatailor.us-west-2.amazonaws.com
+  # 美国 | Sinclair 本地频道 | 美国线路
+  - DOMAIN-SUFFIX,fast-channels.sinclairstoryline.com
+  # 美国 | AWS MediaTailor（美国区） | 美国线路
+  - DOMAIN-SUFFIX,ffef67628f584802af88ab884a963471.mediatailor.us-west-2.amazonaws.com
+  # 美国 | Xumo（美国信标/API） | 美国线路
+  - DOMAIN-SUFFIX,hls-beacons-us.xumo.com
+  # 美国 | Pluto TV | 美国线路
+  - DOMAIN-SUFFIX,ipv4.pluto.tv
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,lgcp-xumoent-nbcnn-2b7eb.fast.nbcuni.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,live-content-cf.xumo.com
+  # 美国 | Local Now | 美国线路
+  - DOMAIN-SUFFIX,localnow.com
+  # 美国 | CBS 视频 | 美国线路
+  - DOMAIN-SUFFIX,news20e7hhcb.airspace-cdn.cbsivideo.com
+  # 美国 | TikTok CDN（美国节点） | 美国线路
+  - DOMAIN-SUFFIX,p16-common-sign.tiktokcdn-us.com
+  # 美国 | TikTok CDN（美国节点） | 美国线路
+  - DOMAIN-SUFFIX,p19-common-sign.tiktokcdn-us.com
+  # 美国 | CBS 视频 | 美国线路
+  - DOMAIN-SUFFIX,poolc6cg1ead.airspace-cdn.cbsivideo.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,rightsboosterltd-scl-1-us.xumo.wurl.tv
+  # 美国 | Local Now | 美国线路
+  - DOMAIN-SUFFIX,s10host1.localnow.api.cms.amdvids.com
+  # 美国 | Local Now | 美国线路
+  - DOMAIN-SUFFIX,s11host2.localnow.api.cms.amdvids.com
+  # 美国 | Local Now | 美国线路
+  - DOMAIN-SUFFIX,s2host5.localnow.api.cms.amdvids.com
+  # 美国 | Local Now | 美国线路
+  - DOMAIN-SUFFIX,s8host3.localnow.api.cms.amdvids.com
+  # 美国 | Pluto TV | 美国线路
+  - DOMAIN-SUFFIX,siloh-ns1.plutotv.net
+  # 美国 | Roku Channel | 美国线路
+  - DOMAIN-SUFFIX,sk.delivery.roku.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,xumo-drct-skynews-nc91a.fast.nbcuni.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,xumo-xumoent-ch824-d4q5c.fast.nbcuni.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,xumo-xumoent-ch828-w6val.fast.nbcuni.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,xumo-xumoent-ch834-iwtka.fast.nbcuni.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,xumo-xumoent-ch839-d5ey0.fast.nbcuni.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,xumo-xumoent-vc-105-z0vpm.fast.nbcuni.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,xumo-xumoent-vc-107-xmuvk.fast.nbcuni.com
+  # 美国 | Xumo（NBCU FAST） | 美国线路
+  - DOMAIN-SUFFIX,xumo-xumoent-vc-122-sjv70.fast.nbcuni.com
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,23.19.230.118/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,23.80.81.134/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,23.80.81.165/32
+  # 加拿大 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,23.237.104.106/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,23.239.31.26/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,79.127.223.35/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,79.127.243.231/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,79.127.248.86/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,84.17.44.166/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,84.17.63.120/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,84.17.63.121/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.177.159/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.178.82/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.178.117/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.178.119/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.178.120/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.179.54/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.179.73/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.179.148/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.179.174/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.181.68/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.181.142/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.181.220/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.187.183.106/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.222.120.117/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,89.222.120.120/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,107.148.225.116/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,138.199.2.40/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,138.199.2.180/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,143.244.60.76/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,152.233.72.167/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,152.233.94.39/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,185.246.209.168/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,192.3.110.167/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,199.245.176.43/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,206.212.242.58/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,206.212.244.23/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,206.212.244.38/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,206.212.244.101/32
+  # 美国 | IP 直连（北美节点） | 美国线路
+  - IP-CIDR,208.80.248.26/32
