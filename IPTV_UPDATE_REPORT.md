@@ -1,6 +1,6 @@
 # IPTV 规则库更新报告
 
-- 生成时间：2026-12-05 16:54:07 +0800
+- 生成时间：2026-12-05 16:56:24 +0800
 - 来源一：https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_clash.yaml
 - 来源一 SHA-256：`be9a6bde8a1c99b61d83b520abd97e9b25472af9781e81b3fb462f129dea5cf2`
 - 来源二：https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_clash.yaml
@@ -16,9 +16,9 @@
 | 精确重复去除 | 27 |
 | 域名包含关系去重 | 3 |
 | Gary_ALL.yaml | 520 |
-| Gary_US.yaml | 106 |
-| Gary_DE.yaml | 165 |
-| 未分配（仅存于总库） | 249 |
+| Gary_US.yaml | 107 |
+| Gary_DE.yaml | 166 |
+| 未分配（仅存于总库） | 247 |
 
 包含关系去重明细：`10.fast.hidns.vip` → `fast.hidns.vip`, `2.fast.hidns.vip` → `fast.hidns.vip`, `8.fast.hidns.vip` → `fast.hidns.vip`。
 
@@ -33,13 +33,13 @@
 | 荷兰 | IP 直连（欧洲节点） | 35 |
 | 全球 | Akamai（共享 CDN） | 31 |
 | 美国 | Xumo（NBCU FAST） | 21 |
-| 英国 | Amagi / Samsung TV Plus UK | 13 |
+| 英国 | Amagi / Samsung TV Plus UK | 14 |
+| 美国 | Amagi / Xumo / Samsung US | 13 |
 | 中国 | 华语 IPTV 聚合 | 13 |
-| 美国 | Amagi / Xumo 美国 FAST | 12 |
 | 未知媒体 | 非 IPTV 通用域名 | 11 |
 | 美国 | AWS MediaTailor（美国区） | 10 |
-| 未知媒体 | Amagi 云端播控 | 8 |
 | 全球 | Wurl FAST | 7 |
+| 未知媒体 | Amagi 云端播控 | 6 |
 | 美国 | Local Now | 5 |
 | 印度 | Amagi / Samsung TV Plus IN | 4 |
 | 西班牙 | IP 直连（欧洲节点） | 4 |

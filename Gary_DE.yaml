@@ -1,11 +1,11 @@
 # Gary_DE.yaml — 德国出口 IPTV 规则
 # 本文件由 build_iptv_rules.py 自动生成，请勿手动编辑。
-# 生成时间: 2026-12-05 16:54:07 +0800
+# 生成时间: 2026-12-05 16:56:24 +0800
 # 来源1 SHA-256: be9a6bde8a1c99b61d83b520abd97e9b25472af9781e81b3fb462f129dea5cf2
 # 来源2 SHA-256: 83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9
 # 线路判定: 无实际测速条件，基于域名语义、CDN 区域标记、IP 归属与网络架构推断，未虚构测速结果。
 # 注释格式: 国家/地区 | 媒体/平台 | 推荐线路（暂不分配表示无法可靠判断）。
-# 规则数: 165；与 Gary_US.yaml 互斥。
+# 规则数: 166；与 Gary_US.yaml 互斥。
 # 收录依据: 欧洲区源站（含 eu-central-1）、欧洲 IP 归属、欧洲媒体自有域名或显式欧洲区域标记。
 payload:
   # 英国 | 英国 IPTV 服务 | 德国线路
@@ -46,6 +46,8 @@ payload:
   - DOMAIN-SUFFIX,dwamdstream102.akamaized.net
   # 英国 | 英国 IPTV 服务 | 德国线路
   - DOMAIN-SUFFIX,jmp2.uk
+  # 英国 | Amagi / Samsung TV Plus UK | 德国线路
+  - DOMAIN-SUFFIX,samsunguk-lightning-now80s-samsunguk-n908q.amagi.tv
   # 爱沙尼亚 | 爱沙尼亚 IPTV | 德国线路
   - DOMAIN-SUFFIX,tsb-mega.i9.ee
   # 德国 | Funke（德国电视平台） | 德国线路

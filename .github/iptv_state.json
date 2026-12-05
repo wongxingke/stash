@@ -1,14 +1,14 @@
 {
   "gary_sha256": "be9a6bde8a1c99b61d83b520abd97e9b25472af9781e81b3fb462f129dea5cf2",
   "cathy_sha256": "83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9",
-  "last_success": "2026-12-05 16:54:07 +0800",
+  "last_success": "2026-12-05 16:56:24 +0800",
   "last_rules": {
     "source_gary": 342,
     "source_cathy": 208,
     "all": 520,
-    "us": 106,
-    "de": 165,
-    "unassigned": 249,
+    "us": 107,
+    "de": 166,
+    "unassigned": 247,
     "exact_dups": 27,
     "containment_dups": 3
   }

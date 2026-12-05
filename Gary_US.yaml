@@ -1,11 +1,11 @@
 # Gary_US.yaml — 美国出口 IPTV 规则
 # 本文件由 build_iptv_rules.py 自动生成，请勿手动编辑。
-# 生成时间: 2026-12-05 16:54:07 +0800
+# 生成时间: 2026-12-05 16:56:24 +0800
 # 来源1 SHA-256: be9a6bde8a1c99b61d83b520abd97e9b25472af9781e81b3fb462f129dea5cf2
 # 来源2 SHA-256: 83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9
 # 线路判定: 无实际测速条件，基于域名语义、CDN 区域标记、IP 归属与网络架构推断，未虚构测速结果。
 # 注释格式: 国家/地区 | 媒体/平台 | 推荐线路（暂不分配表示无法可靠判断）。
-# 规则数: 106；与 Gary_DE.yaml 互斥。
+# 规则数: 107；与 Gary_DE.yaml 互斥。
 # 收录依据: 美国区源站、北美 IP 归属、美国平台自有域名或显式 -us 区域标记。
 payload:
   # 美国 | AWS MediaTailor（美国区） | 美国线路
@@ -36,35 +36,35 @@ payload:
   - DOMAIN-SUFFIX,amg00089-bellmedia-amg00089c16-lg-ca-9432.playouts.now.amagi.tv
   # 加拿大 | Amagi / 加拿大 FAST | 美国线路
   - DOMAIN-SUFFIX,amg00089-bellmedia-amg00089c17-lg-ca-9431.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg00136-wbd-amg00136c10-lg-us-1934.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg00136-wbd-amg00136c14-lg-us-1937.playouts.now.amagi.tv
   # 美国 | Xumo（NBCU FAST） | 美国线路
   - DOMAIN-SUFFIX,amg00136-wbd-amg00136c16-xumo-us-6502.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg00136-wbd-amg00136c41-lg-us-3570.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg00136-wbd-amg00136c83-lg-us-9807.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg00136-wbd-amg00136c9-lg-us-1935.playouts.now.amagi.tv
   # 美国 | Xumo（NBCU FAST） | 美国线路
   - DOMAIN-SUFFIX,amg00163-amg00163c15-xumo-us-7487.playouts.now.amagi.tv
   # 美国 | Xumo（NBCU FAST） | 美国线路
   - DOMAIN-SUFFIX,amg00170-amg00170c1-xumo-us-5462.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg00353-lionsgatestudio-hersphere-lgus-3vv9h.amagi.tv
   # 美国 | Xumo（NBCU FAST） | 美国线路
   - DOMAIN-SUFFIX,amg00375-amg00375c7-xumo-us-10111.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg00451-dazn-daznringside-lgus-2f6xc.amagi.tv
   # 美国 | Xumo（NBCU FAST） | 美国线路
   - DOMAIN-SUFFIX,amg00453-reuters-amg00453c1-xumo-us-2073.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg01131-tracetv-amg01131c5-rlaxx-us-6616.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg01314-amg01314c7-distrotv-us-10219.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg01314-amg01314c8-distrotv-us-10218.playouts.now.amagi.tv
   # 美国 | Amagi / 美国 FAST 频道 | 美国线路
   - DOMAIN-SUFFIX,amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv
@@ -74,9 +74,9 @@ payload:
   - DOMAIN-SUFFIX,amg01597-wnetnewyorkpubl-pbsnature-xumo-8xorq.amagi.tv
   # 美国 | Xumo（NBCU FAST） | 美国线路
   - DOMAIN-SUFFIX,amg01918-cnnus-amg01918c2-xumo-us-6436.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg02333-pbs-amg02333c6-lg-us-3175.playouts.now.amagi.tv
-  # 美国 | Amagi / Xumo 美国 FAST | 美国线路
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
   - DOMAIN-SUFFIX,amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv
   # 美国 | Xumo（NBCU FAST） | 美国线路
   - DOMAIN-SUFFIX,bbb-billi-xumo.otteravision.com
@@ -124,6 +124,8 @@ payload:
   - DOMAIN-SUFFIX,siloh-ns1.plutotv.net
   # 美国 | Roku Channel | 美国线路
   - DOMAIN-SUFFIX,sk.delivery.roku.com
+  # 美国 | Amagi / Xumo / Samsung US | 美国线路
+  - DOMAIN-SUFFIX,usatodaynews-samsungus-tsv2-ghkcu.amagi.tv
   # 美国 | Xumo（NBCU FAST） | 美国线路
   - DOMAIN-SUFFIX,xumo-drct-skynews-nc91a.fast.nbcuni.com
   # 美国 | Xumo（NBCU FAST） | 美国线路
