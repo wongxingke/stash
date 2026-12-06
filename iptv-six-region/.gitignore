@@ -1,0 +1,6 @@
+# 运行时下载的订阅源缓存（体积大、每次随源变化）
+cache/
+# 运行时中间产物
+parsed.json
+decisions.json
+reports/
