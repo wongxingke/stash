@@ -1,0 +1,20 @@
+# Gary_ES.yaml — 西班牙出口 IPTV 规则
+# 本文件由 build_iptv_rules.py 自动生成，请勿手动编辑。
+# 生成时间: 2026-12-06 19:49:05 +0800
+# 来源1 SHA-256: cf6f341f674a7b4dbc60343c19889cac360f56622ec6f4a8298691cd48e1422f
+# 来源2 SHA-256: 83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9
+# 线路判定: 无实际测速条件，基于域名语义、CDN 区域标记、IP 归属与网络架构推断，未虚构测速结果。
+# 注释格式: 国家/地区 | 媒体/平台 | 推荐线路（暂不分配表示无法可靠判断）。
+# 规则数: 5；与 Gary_US.yaml / Gary_DE.yaml 互斥。
+# 收录依据: 西班牙播控标记（samsungspain / tracelatinaes / -es-）或 GeoIP 归属西班牙的直连 IP。
+payload:
+  # 西班牙 | Amagi / Samsung TV Plus ES | 西班牙线路
+  - DOMAIN-SUFFIX,amg01131-tracetv-tracelatinaes-samsungspain-d7byg.amagi.tv
+  # 西班牙 | IP 直连（西班牙节点） | 西班牙线路
+  - IP-CIDR,45.155.226.24/32
+  # 西班牙 | IP 直连（西班牙节点） | 西班牙线路
+  - IP-CIDR,172.110.219.253/32
+  # 西班牙 | IP 直连（西班牙节点） | 西班牙线路
+  - IP-CIDR,172.110.219.254/32
+  # 西班牙 | IP 直连（西班牙节点） | 西班牙线路
+  - IP-CIDR,194.76.0.50/32
