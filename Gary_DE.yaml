@@ -1,6 +1,6 @@
 # Gary_DE.yaml — 德国出口 IPTV 规则
 # 本文件由 build_iptv_rules.py 自动生成，请勿手动编辑。
-# 生成时间: 2026-12-06 14:31:20 +0800
+# 生成时间: 2026-12-06 19:38:02 +0800
 # 来源1 SHA-256: cf6f341f674a7b4dbc60343c19889cac360f56622ec6f4a8298691cd48e1422f
 # 来源2 SHA-256: 83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9
 # 线路判定: 无实际测速条件，基于域名语义、CDN 区域标记、IP 归属与网络架构推断，未虚构测速结果。
@@ -10,7 +10,7 @@
 payload:
   # 德国 | AWS MediaTailor（法兰克福区） | 德国线路
   - DOMAIN-SUFFIX,3b2e4bb903c844b19644082fd2c9c096.mediatailor.eu-central-1.amazonaws.com
-  # 英国 | 英国 IPTV 服务 | 德国线路
+  # 英国 | Amagi / 英国 FAST 频道 | 德国线路
   - DOMAIN-SUFFIX,amd-mediator-eolq3tk4la-uk.a.run.app
   # 英国 | Amagi / Samsung TV Plus UK | 德国线路
   - DOMAIN-SUFFIX,amg00106-france24-france24-samsunguk-qvpp8.amagi.tv
@@ -48,7 +48,7 @@ payload:
   - DOMAIN-SUFFIX,dwamdstream102.akamaized.net
   # 英国 | 英国 IPTV 服务 | 德国线路
   - DOMAIN-SUFFIX,jmp2.uk
-  # 英国 | Amagi / Samsung TV Plus UK | 德国线路
+  # 英国 | Amagi / 英国 FAST 频道 | 德国线路
   - DOMAIN-SUFFIX,samsunguk-lightning-now80s-samsunguk-n908q.amagi.tv
   # 爱沙尼亚 | 爱沙尼亚 IPTV | 德国线路
   - DOMAIN-SUFFIX,tsb-mega.i9.ee

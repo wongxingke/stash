@@ -83,13 +83,16 @@ DOMAIN_PATTERNS = [
     (r"tiktok", "全球", "TikTok", "暂不分配", "共享 CDN，区域不明"),
 
     # --- Amagi：先按具体频道/地区标记，后按平台通用域名 ---
-    (r"(?:samsung(?:uk|gb)|samsunguk|-gb-)", "英国", "Amagi / Samsung TV Plus UK", "德国线路", "英国播控标记"),
+    (r"amg[0-9]+.*(?:samsung(?:uk|gb)|-gb-|samsunguk)", "英国", "Amagi / Samsung TV Plus UK", "德国线路", "英国播控标记"),
     (r"amg[0-9]+.*samsungspain|-es-", "西班牙", "Amagi / Samsung TV Plus ES", "德国线路", "西班牙播控标记"),
     (r"amg[0-9]+.*samsung-in-|-in-", "印度", "Amagi / Samsung TV Plus IN", "暂不分配", "印度播控标记，美欧出口均无法可靠判断"),
-    (r"amg[0-9]+.*(?:lgus|lg-us|-us-|xumo-us)|samsungus|usatodaynews", "美国", "Amagi / Xumo / Samsung US", "美国线路", "域名含美国播控标记"),
+    (r"amg[0-9]+.*(?:lgus|lg-us|-us-|xumo-us|usatodaynews)", "美国", "Amagi / Xumo 美国 FAST", "美国线路", "域名含美国播控标记"),
     (r"amg[0-9]+.*(?:lgca|-ca-)", "加拿大", "Amagi / 加拿大 FAST", "美国线路", "北美播控标记，按北美出口归类"),
     (r"amg[0-9]+.*(?:courttv|ewscripps|nbcc7|daznringside|pbsnature)", "美国", "Amagi / 美国 FAST 频道", "美国线路", "美国频道制作方"),
     (r"amg[0-9]+.*-trt", "土耳其", "Amagi / TRT", "暂不分配", "土耳其内容，区域限制不明"),
+    # 无 amg 数字前缀、但带明确区域标记的 Amagi 播控域名（此前会被通用规则吞掉）。
+    (r"samsung(?:uk|gb)|-uk\.a\.run\.app$|-gb(?:-|news)", "英国", "Amagi / 英国 FAST 频道", "德国线路", "域名显式英国播控标记，欧洲出口更适配"),
+    (r"usatodaynews|samsungus|-lgus(?:-|$)", "美国", "Amagi / 美国 FAST 频道", "美国线路", "域名显式美国播控标记"),
     (r"(?:\.amagi\.tv|amagi\.tv)", "未知媒体", "Amagi 云端播控", "暂不分配", "共享播控平台，无明确区域标记"),
 
     # --- 欧洲媒体 / 区域标记 ---

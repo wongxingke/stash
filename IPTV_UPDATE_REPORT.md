@@ -1,6 +1,6 @@
 # IPTV 规则库更新报告
 
-- 生成时间：2026-12-06 14:31:20 +0800
+- 生成时间：2026-12-06 19:38:02 +0800
 - 来源一：https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_clash.yaml
 - 来源一 SHA-256：`cf6f341f674a7b4dbc60343c19889cac360f56622ec6f4a8298691cd48e1422f`
 - 来源二：https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_clash.yaml
@@ -33,9 +33,9 @@
 | 荷兰 | IP 直连（欧洲节点） | 35 |
 | 全球 | Akamai（共享 CDN） | 31 |
 | 美国 | Xumo（NBCU FAST） | 21 |
-| 英国 | Amagi / Samsung TV Plus UK | 14 |
-| 美国 | Amagi / Xumo / Samsung US | 13 |
+| 英国 | Amagi / Samsung TV Plus UK | 13 |
 | 中国 | 华语 IPTV 聚合 | 13 |
+| 美国 | Amagi / Xumo 美国 FAST | 12 |
 | 未知媒体 | 非 IPTV 通用域名 | 11 |
 | 美国 | AWS MediaTailor（美国区） | 10 |
 | 全球 | Wurl FAST | 7 |
