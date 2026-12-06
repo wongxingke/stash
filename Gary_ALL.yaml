@@ -1,13 +1,13 @@
 # Gary_ALL.yaml — IPTV 规则总库
 # 本文件由 build_iptv_rules.py 自动生成，请勿手动编辑。
-# 生成时间: 2026-12-06 19:38:02 +0800
+# 生成时间: 2026-12-06 19:49:05 +0800
 # 来源1 SHA-256: cf6f341f674a7b4dbc60343c19889cac360f56622ec6f4a8298691cd48e1422f
 # 来源2 SHA-256: 83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9
 # 线路判定: 无实际测速条件，基于域名语义、CDN 区域标记、IP 归属与网络架构推断，未虚构测速结果。
 # 注释格式: 国家/地区 | 媒体/平台 | 推荐线路（暂不分配表示无法可靠判断）。
 # 来源规则数: 352 + 208 = 560
 # 精确重复: 27；包含关系去重: 3；最终规则数: 530
-# 说明: 无法可靠判断线路的规则仅保留在本文件，不进入 US / DE 子库。
+# 说明: 无法可靠判断线路的规则仅保留在本文件，不进入 US / DE / ES 子库。
 payload:
   # 美国 | AWS MediaTailor（美国区） | 美国线路
   - DOMAIN-SUFFIX,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com
@@ -131,7 +131,7 @@ payload:
   - DOMAIN-SUFFIX,amg01076-lightningintern-gbnews-samsunguk-0lu52.amagi.tv
   # 美国 | Amagi / Xumo 美国 FAST | 美国线路
   - DOMAIN-SUFFIX,amg01131-tracetv-amg01131c5-rlaxx-us-6616.playouts.now.amagi.tv
-  # 西班牙 | Amagi / Samsung TV Plus ES | 德国线路
+  # 西班牙 | Amagi / Samsung TV Plus ES | 西班牙线路
   - DOMAIN-SUFFIX,amg01131-tracetv-tracelatinaes-samsungspain-d7byg.amagi.tv
   # 英国 | Amagi / Samsung TV Plus UK | 德国线路
   - DOMAIN-SUFFIX,amg01131-tracetv-traceurbanuk-samsunguk-6r213.amagi.tv
@@ -755,7 +755,7 @@ payload:
   - IP-CIDR,43.250.127.174/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,45.139.122.199/32
-  # 西班牙 | IP 直连（欧洲节点） | 德国线路
+  # 西班牙 | IP 直连（西班牙节点） | 西班牙线路
   - IP-CIDR,45.155.226.24/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,46.249.110.160/32
@@ -959,9 +959,9 @@ payload:
   - IP-CIDR,152.233.94.39/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,161.129.60.242/32
-  # 西班牙 | IP 直连（欧洲节点） | 德国线路
+  # 西班牙 | IP 直连（西班牙节点） | 西班牙线路
   - IP-CIDR,172.110.219.253/32
-  # 西班牙 | IP 直连（欧洲节点） | 德国线路
+  # 西班牙 | IP 直连（西班牙节点） | 西班牙线路
   - IP-CIDR,172.110.219.254/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,181.233.125.146/32
@@ -1033,7 +1033,7 @@ payload:
   - IP-CIDR,194.59.155.235/32
   # 德国 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,194.59.155.243/32
-  # 西班牙 | IP 直连（欧洲节点） | 德国线路
+  # 西班牙 | IP 直连（西班牙节点） | 西班牙线路
   - IP-CIDR,194.76.0.50/32
   # 美国 | IP 直连（北美节点） | 美国线路
   - IP-CIDR,199.245.176.43/32
