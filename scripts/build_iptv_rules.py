@@ -38,7 +38,8 @@ RULE_TYPES = (
     "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6", "PROCESS-NAME"
 )
 TYPE_ORDER = {t: i for i, t in enumerate(RULE_TYPES)}
-VALID_LINES = {"美国线路", "德国线路", "暂不分配"}
+VALID_LINES = {"美国线路", "德国线路", "西班牙线路", "暂不分配"}
+ES_CODES = {"ES"}
 
 # 国家/地区代码 → 中文名（只覆盖本规则库可能出现的地区）
 COUNTRY_CN = {
@@ -57,7 +58,7 @@ COUNTRY_CN = {
 }
 US_CODES = {"US", "CA"}
 EU_CODES = {
-    "DE", "NL", "GB", "IE", "FR", "ES", "IT", "SE", "NO", "FI", "DK", "AT",
+    "DE", "NL", "GB", "IE", "FR", "IT", "SE", "NO", "FI", "DK", "AT",
     "CH", "BE", "PL", "CZ", "PT", "GR", "HU", "RO", "SK", "SI", "HR", "BG",
     "EE", "LV", "LT", "LU", "IS", "MT", "CY",
 }
@@ -84,7 +85,7 @@ DOMAIN_PATTERNS = [
 
     # --- Amagi：先按具体频道/地区标记，后按平台通用域名 ---
     (r"amg[0-9]+.*(?:samsung(?:uk|gb)|-gb-|samsunguk)", "英国", "Amagi / Samsung TV Plus UK", "德国线路", "英国播控标记"),
-    (r"amg[0-9]+.*samsungspain|-es-", "西班牙", "Amagi / Samsung TV Plus ES", "德国线路", "西班牙播控标记"),
+    (r"amg[0-9]+.*samsungspain|-es-", "西班牙", "Amagi / Samsung TV Plus ES", "西班牙线路", "西班牙播控标记"),
     (r"amg[0-9]+.*samsung-in-|-in-", "印度", "Amagi / Samsung TV Plus IN", "暂不分配", "印度播控标记，美欧出口均无法可靠判断"),
     (r"amg[0-9]+.*(?:lgus|lg-us|-us-|xumo-us|usatodaynews)", "美国", "Amagi / Xumo 美国 FAST", "美国线路", "域名含美国播控标记"),
     (r"amg[0-9]+.*(?:lgca|-ca-)", "加拿大", "Amagi / 加拿大 FAST", "美国线路", "北美播控标记，按北美出口归类"),
@@ -93,6 +94,7 @@ DOMAIN_PATTERNS = [
     # 无 amg 数字前缀、但带明确区域标记的 Amagi 播控域名（此前会被通用规则吞掉）。
     (r"samsung(?:uk|gb)|-uk\.a\.run\.app$|-gb(?:-|news)", "英国", "Amagi / 英国 FAST 频道", "德国线路", "域名显式英国播控标记，欧洲出口更适配"),
     (r"usatodaynews|samsungus|-lgus(?:-|$)", "美国", "Amagi / 美国 FAST 频道", "美国线路", "域名显式美国播控标记"),
+    (r"samsungspain|tracelatinaes|-es-|\.es$", "西班牙", "Amagi / 西班牙 FAST 频道", "西班牙线路", "域名显式西班牙播控标记"),
     (r"(?:\.amagi\.tv|amagi\.tv)", "未知媒体", "Amagi 云端播控", "暂不分配", "共享播控平台，无明确区域标记"),
 
     # --- 欧洲媒体 / 区域标记 ---
@@ -253,6 +255,8 @@ def classify(rule: str, geo_map: dict, allow_live_geo: bool) -> tuple[str, str, 
         country = COUNTRY_CN.get(code, info.get("country") or "未知媒体")
         if code in US_CODES:
             return country, "IP 直连（北美节点）", "美国线路", "公开 GeoIP 归属为北美"
+        if code in ES_CODES:
+            return country, "IP 直连（西班牙节点）", "西班牙线路", "公开 GeoIP 归属为西班牙"
         if code in EU_CODES:
             return country, "IP 直连（欧洲节点）", "德国线路", "公开 GeoIP 归属为欧洲"
         return country, "IP 直连（非美欧节点）", "暂不分配", "公开 GeoIP 归属非美欧或查询失败"
@@ -336,13 +340,19 @@ def validate_files(files: dict[str, str]) -> list[str]:
                 errors.append(f"{name}: 出现非美国线路规则 {rule}")
             if name == "Gary_DE.yaml" and fields[2] != "德国线路":
                 errors.append(f"{name}: 出现非德国线路规则 {rule}")
+            if name == "Gary_ES.yaml" and fields[2] != "西班牙线路":
+                errors.append(f"{name}: 出现非西班牙线路规则 {rule}")
 
-    if "Gary_ALL.yaml" in parsed and "Gary_US.yaml" in parsed and "Gary_DE.yaml" in parsed:
-        us, de, all_ = set(parsed["Gary_US.yaml"]), set(parsed["Gary_DE.yaml"]), set(parsed["Gary_ALL.yaml"])
-        overlap = us & de
-        if overlap:
-            errors.append(f"US/DE 线路重复规则 {len(overlap)} 条: {sorted(overlap)[:5]}")
-        for name, subset in (("Gary_US.yaml", us), ("Gary_DE.yaml", de)):
+    if all(n in parsed for n in ("Gary_ALL.yaml", "Gary_US.yaml", "Gary_DE.yaml", "Gary_ES.yaml")):
+        us = set(parsed["Gary_US.yaml"])
+        de = set(parsed["Gary_DE.yaml"])
+        es = set(parsed["Gary_ES.yaml"])
+        all_ = set(parsed["Gary_ALL.yaml"])
+        for label, a, b in (("US/DE", us, de), ("US/ES", us, es), ("DE/ES", de, es)):
+            overlap = a & b
+            if overlap:
+                errors.append(f"{label} 线路重复规则 {len(overlap)} 条: {sorted(overlap)[:5]}")
+        for name, subset in (("Gary_US.yaml", us), ("Gary_DE.yaml", de), ("Gary_ES.yaml", es)):
             missing = subset - all_
             if missing:
                 errors.append(f"{name}: 存在不包含在总库中的规则 {sorted(missing)[:5]}")
@@ -397,6 +407,7 @@ def main() -> int:
 
         us_rules = [r for r in combined if meta[r][2] == "美国线路"]
         de_rules = [r for r in combined if meta[r][2] == "德国线路"]
+        es_rules = [r for r in combined if meta[r][2] == "西班牙线路"]
         unassigned = [r for r in combined if meta[r][2] == "暂不分配"]
 
         files = {
@@ -405,21 +416,28 @@ def main() -> int:
                 ["# Gary_ALL.yaml — IPTV 规则总库"] + common_header + [
                     f"# 来源规则数: {len(rules_gary)} + {len(rules_cathy)} = {len(rules_gary) + len(rules_cathy)}",
                     f"# 精确重复: {dedup_info['exact_dups']}；包含关系去重: {dedup_info['containment_dups']}；最终规则数: {len(combined)}",
-                    "# 说明: 无法可靠判断线路的规则仅保留在本文件，不进入 US / DE 子库。",
+                    "# 说明: 无法可靠判断线路的规则仅保留在本文件，不进入 US / DE / ES 子库。",
                 ],
             ),
             "Gary_US.yaml": build_payload(
                 us_rules, meta,
                 ["# Gary_US.yaml — 美国出口 IPTV 规则"] + common_header + [
-                    f"# 规则数: {len(us_rules)}；与 Gary_DE.yaml 互斥。",
+                    f"# 规则数: {len(us_rules)}；与 Gary_DE.yaml / Gary_ES.yaml 互斥。",
                     "# 收录依据: 美国区源站、北美 IP 归属、美国平台自有域名或显式 -us 区域标记。",
                 ],
             ),
             "Gary_DE.yaml": build_payload(
                 de_rules, meta,
                 ["# Gary_DE.yaml — 德国出口 IPTV 规则"] + common_header + [
-                    f"# 规则数: {len(de_rules)}；与 Gary_US.yaml 互斥。",
-                    "# 收录依据: 欧洲区源站（含 eu-central-1）、欧洲 IP 归属、欧洲媒体自有域名或显式欧洲区域标记。",
+                    f"# 规则数: {len(de_rules)}；与 Gary_US.yaml / Gary_ES.yaml 互斥。",
+                    "# 收录依据: 欧洲区源站（含 eu-central-1）、欧洲 IP 归属（不含西班牙）、欧洲媒体自有域名或显式欧洲区域标记。",
+                ],
+            ),
+            "Gary_ES.yaml": build_payload(
+                es_rules, meta,
+                ["# Gary_ES.yaml — 西班牙出口 IPTV 规则"] + common_header + [
+                    f"# 规则数: {len(es_rules)}；与 Gary_US.yaml / Gary_DE.yaml 互斥。",
+                    "# 收录依据: 西班牙播控标记（samsungspain / tracelatinaes / -es-）或 GeoIP 归属西班牙的直连 IP。",
                 ],
             ),
         }
@@ -448,7 +466,7 @@ def main() -> int:
             "last_success": stamp,
             "last_rules": {
                 "source_gary": len(rules_gary), "source_cathy": len(rules_cathy),
-                "all": len(combined), "us": len(us_rules), "de": len(de_rules),
+                "all": len(combined), "us": len(us_rules), "de": len(de_rules), "es": len(es_rules),
                 "unassigned": len(unassigned), "exact_dups": dedup_info["exact_dups"],
                 "containment_dups": dedup_info["containment_dups"],
             },
@@ -480,6 +498,7 @@ def main() -> int:
 | Gary_ALL.yaml | {len(combined)} |
 | Gary_US.yaml | {len(us_rules)} |
 | Gary_DE.yaml | {len(de_rules)} |
+| Gary_ES.yaml | {len(es_rules)} |
 | 未分配（仅存于总库） | {len(unassigned)} |
 
 包含关系去重明细：{', '.join(f'`{a}` → `{b}`' for a, b in dedup_info['containment_pairs']) or '无'}。
@@ -495,7 +514,8 @@ def main() -> int:
 本次**没有实际线路测速条件**，所有分配均为基于域名语义、CDN 区域标记、公开 GeoIP 归属和网络架构的推断，不包含任何虚构的延迟、带宽或丢包数据。
 
 - **美国线路**：域名含明确美国区标记（`us-west-2` / `us-east-1` / `-us` / `xumo` / `pluto` / `localnow` / `nbcuni` 等），或 IP 经公开 GeoIP 查询归属美国/加拿大，且源站与 CDN 均位于北美。
-- **德国线路**：域名含明确欧洲区标记（`eu-central-1` / `-gb` / `uk` / `samsungspain` / `funke` 等），或 IP 经公开 GeoIP 查询归属德国、荷兰、英国、法国等欧洲国家，欧洲出口在 CDN 调度和区域策略上明显更适配。
+- **德国线路**：域名含明确欧洲区标记（`eu-central-1` / `-gb` / `uk` / `funke` 等），或 IP 经公开 GeoIP 查询归属德国、荷兰、英国、法国等欧洲国家（不含西班牙），德国出口在 CDN 调度和区域策略上明显更适配。
+- **西班牙线路**：域名含明确西班牙播控标记（`samsungspain` / `tracelatinaes` / `-es-`）或 IP 经公开 GeoIP 查询归属西班牙，西班牙本地出口比美国或德国出口更适配。该类规则不再进入 Gary_DE.yaml。
 - **暂不分配**：CloudFront / Akamai / bunny.net 等共享 CDN、亚洲及港澳台源站、认证/EPG/广告接口、无法识别或存在区域限制的域名。这类规则不从域名名称推断线路，不做强行归类，只保留在 Gary_ALL.yaml。
 - 同一媒体不同用途分别判断，例如美国平台的认证/CDN 共用域名若缺少区域标记，仍按“暂不分配”处理。
 
@@ -504,9 +524,9 @@ def main() -> int:
 - YAML 语法与结构：通过（PyYAML 可用时执行 `safe_load`，否则执行结构校验）。
 - 规则格式与 IP 网段合法性：通过。
 - 每条规则中文注释（地区 | 媒体 | 线路）：通过。
-- Gary_US.yaml 与 Gary_DE.yaml 重复规则检查：**0 条重复**。
+- Gary_US.yaml / Gary_DE.yaml / Gary_ES.yaml 两两重复规则检查：**0 条重复**。
 - 子库规则均包含于 Gary_ALL.yaml：通过。
-- 本次三个规则文件是否发生内容变化：{'是' if changed else '否'}；仅内容变化时才产生 Git 提交。
+- 本次四个规则文件是否发生内容变化：{'是' if changed else '否'}；仅内容变化时才产生 Git 提交。
 """
         report_path = root / REPORT_REL
         report_path.write_text(report, encoding="utf-8")
@@ -516,7 +536,7 @@ def main() -> int:
         print(json.dumps({
             "changed": changed,
             "source_gary": len(rules_gary), "source_cathy": len(rules_cathy),
-            "all": len(combined), "us": len(us_rules), "de": len(de_rules),
+            "all": len(combined), "us": len(us_rules), "de": len(de_rules), "es": len(es_rules),
             "unassigned": len(unassigned), "validation": "passed",
         }, ensure_ascii=False))
         return 0
