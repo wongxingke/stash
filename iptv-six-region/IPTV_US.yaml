@@ -1,0 +1,185 @@
+# -*- coding: utf-8 -*-
+# IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
+# 地区: US | 生成时间: 2026-12-06 12:43:02 (UTC)
+# 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
+# 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
+# 规则数: 88
+# 说明: 仅收录可可靠归属本地区的域名/IP；共享CDN父域与跨国共用域名不归属任何地区。
+#       香港/台湾/日本在五个源中无对应频道，文件为空属正常。
+payload:
+  # 美国 | Fubo | Fubo Sports Network HD
+  - IP-CIDR,107.167.16.138
+  # 美国 | ESPN | ESPN Deportes HD
+  - IP-CIDR,168.228.44.241
+  # 美国 | USA Network | USA Network (720p)
+  - IP-CIDR,200.32.231.178
+  # 美国 | NBA | NBA TV
+  - IP-CIDR,23.237.104.106
+  # 美国 | 30A TV | 30A Golf Kingdom
+  - DOMAIN-SUFFIX,30a-tv.com
+  # 美国 | Monster Jam | Monster Jam (720p)
+  - DOMAIN-SUFFIX,4b9627c7.wurl.com
+  # 美国 | ESPN / FOX | ESPN、ESPN2、ESPNU、Fox Sports 1 美国版
+  - IP-CIDR,85.237.89.160
+  # 美国 | PFL MMA | PFL MMA (720p)
+  - DOMAIN-SUFFIX,a883593c.wurl.com
+  # 美国 | World Poker Tour | World Poker Tour (720p)
+  - DOMAIN-SUFFIX,amg00218-wptenterprisesi-worldpokertour-klowdtv-5619e.amagi.tv
+  # 美国 | World Poker Tour | World Poker Tour (1080p)
+  - DOMAIN-SUFFIX,amg00218-wptenterprisesi-worldpokertour-vizious-higoh.amagi.tv
+  # 美国 | Xumo Play | World Poker Tour (1080p)
+  - DOMAIN-SUFFIX,amg00218-wptenterprisesi-worldpokertour-xumo-us.amagi.tv
+  # 美国 | Amagi 分发 | SportsGrid (1080p)
+  - DOMAIN-SUFFIX,amg00315-sportsgrid-firetv.amagi.tv
+  # 美国 | Amagi 分发 | RACER Select (1080p)
+  - DOMAIN-SUFFIX,amg00378-maverickenterta-mavtv-vizious-y216k.amagi.tv
+  # 美国 | NBA | NBA TV (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,amg00556-amg00556c3-firetv-us-6060.playouts.now.amagi.tv
+  # 美国 | Amagi 分发 | ACC Digital Network (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,amg01258-raycom-amg01258c6-vizio-us-2847.playouts.now.amagi.tv
+  # 美国 | Amagi 分发 | Willow Sports (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv
+  # 美国 | Amagi 分发 | Willow Sports (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,amg01269-amg01269c1-firetv-us-5377.playouts.now.amagi.tv
+  # 美国 | Amagi 分发 | Tennis Channel 2 (1080p)
+  - DOMAIN-SUFFIX,amg01444-tennischannel-amg01444c2-vizio-us-2327.playouts.now.amagi.tv
+  # 美国 | Amagi 分发 | Padel Time TV
+  - DOMAIN-SUFFIX,amg01715-amg01715c1-amgplt0002.playout.now3.amagi.tv
+  # 美国 | Amagi 分发 | PBR Ride Pass (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,amg17573-pbr-amg17573c1-vizio-us-6909.playouts.now.amagi.tv
+  # 美国 | Amagi 分发 | Pickleball TV (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,amg27547-amg27547c1-amgplt0022.playout.now3.amagi.tv
+  # 美国 | beIN Sports | BeIN Sports XTRA (1080p)
+  - DOMAIN-SUFFIX,bein-beinxtrasports-firetv.amagi.tv
+  # 美国 | beIN Sports | beIN SPORTS XTRA (1080p)
+  - DOMAIN-SUFFIX,bein-xtra-bein.amagi.tv
+  # 美国 | Xumo Play | BeIN Sports XTRA (1080p)
+  - DOMAIN-SUFFIX,bein-xtra-xumo.amagi.tv
+  # 美国 | 购物频道 | ShopLC
+  - DOMAIN-SUFFIX,cdn-shop-lc-01.akamaized.net
+  # 美国 | Amagi 分发 | Tennis Channel (1080p)
+  - DOMAIN-SUFFIX,cdn-ue1-prod.tsv2.amagi.tv
+  # 美国 | Amagi 分发 | Tennis Channel (1080p)
+  - DOMAIN-SUFFIX,cdn-uw2-prod.tsv2.amagi.tv
+  # 美国 | beIN Sports | 50 Cent Action、A&E Alaska State Troopers、A&E Crime 360、Business Insider 等10频道
+  - DOMAIN-SUFFIX,d10xbgdha1yz8s.cloudfront.net
+  # 美国 | 高尔夫频道 | PGA TOUR
+  - DOMAIN-SUFFIX,d1195tnygmyfvk.cloudfront.net
+  # 美国 | 高尔夫频道 | PGA Tour (1080p)
+  - DOMAIN-SUFFIX,d11k1mnrgfposz.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | Overtime (1080p)
+  - DOMAIN-SUFFIX,d1a8aq6t30gkqj.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | NBC Sports NOW (1080p)
+  - DOMAIN-SUFFIX,d1m1xk35ma8qfl.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | Cook's Country
+  - DOMAIN-SUFFIX,d1s6rvbgqjbf6a.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | Adventure Sports Network
+  - DOMAIN-SUFFIX,d1si3n1st4nkgb.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | Unbeaten (1080p)、Unbeaten Sports Channel (1080p)
+  - DOMAIN-SUFFIX,d1t5afz6qed3xk.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | NHRA TV (1080p)
+  - DOMAIN-SUFFIX,d265y4sk8257lt.cloudfront.net
+  # 美国 | World Poker Tour | World Poker Tour (1080p)
+  - DOMAIN-SUFFIX,d2e00kr7m9coe4.cloudfront.net
+  # 美国 | PBS | PBS Antiques Roadshow、PBS Nature、Trinity Broadcast Network
+  - DOMAIN-SUFFIX,d2irko5f9gt1c5.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | DraftKings Network (1080p)
+  - DOMAIN-SUFFIX,d2obyvq5go60aw.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | Willow Sports (1080p)
+  - DOMAIN-SUFFIX,d36r8jifhgsk5j.cloudfront.net
+  # 美国 | Xumo/Pluto 多频道分发 | Ghosts、LOL Network、Lionsgate Network、PBS Food 等15频道
+  - DOMAIN-SUFFIX,d38d8jwr5u7ckx.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | Complex TV、El Rey Rebel、Fluffy TV、OUTflix Movies 等5频道
+  - DOMAIN-SUFFIX,d3a6p9masi26ag.cloudfront.net
+  # 美国 | ESPN | ESPN8 The Ocho (1080p)、ESPN8: The Ocho (1080p)
+  - DOMAIN-SUFFIX,d3b6q2ou5kp8ke.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | FITE 24/7 (1080p)
+  - DOMAIN-SUFFIX,d3d85c7qkywguj.cloudfront.net
+  # 美国 | Xumo/Pluto 多频道分发 | ALLBLK Gems、AMC Thrillers、Acorn TV Mysteries、All Reality We TV 等12频道
+  - DOMAIN-SUFFIX,d3pxo1qcgzxtxs.cloudfront.net
+  # 美国 | Xumo/Pluto 多频道分发 | Alfred Hitchcock Presents、American Crimes、American Ninja Warrior、American Ninja Warrior (1080p) 等55频道
+  - DOMAIN-SUFFIX,d4whmvwm0rdvi.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | ACC Digital Network (1080p)
+  - DOMAIN-SUFFIX,d53csymoczzde.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | RACER Select (1080p)
+  - DOMAIN-SUFFIX,d85qrcmltdfp8.cloudfront.net
+  # 美国 | beIN Sports | beIN SPORTS XTRA (1080p)
+  - DOMAIN-SUFFIX,d9ssxzmclhfo4.cloudfront.net
+  # 美国 | Xumo/Pluto 多频道分发 | 20/20、A&E Live PD: Greatest Shifts、ABC News Live、ACC Digital Network 等246频道
+  - DOMAIN-SUFFIX,dbrb49pjoymg4.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | Rally TV (1080p)
+  - DOMAIN-SUFFIX,di4fb7mbsq3nf.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | Fubo Sports Network (1080p)、fubo Sports Network (1080p)
+  - DOMAIN-SUFFIX,dnf08l6u6uxnz.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | Sports First TV (1080p)
+  - DOMAIN-SUFFIX,do5w74cshknmq.cloudfront.net
+  # 美国 | World Poker Tour | Discovery Turbo TV、ElectricNOW、WSB Atlanta、World Poker Tour
+  - DOMAIN-SUFFIX,dtqutq7lmcchv.cloudfront.net
+  # 美国 | Xumo Play | JTV Jewelry Love
+  - DOMAIN-SUFFIX,jewelrytv-xumo.amagi.tv
+  # 美国 | Xumo Play | Xumo Play 系列频道(72)
+  - DOMAIN-SUFFIX,live-content.xumo.com
+  # 美国 | Tubi / FOX | Fox Deportes
+  - DOMAIN-SUFFIX,live-manifest.production-public.tubi.io
+  # 美国 | Xumo Play | Magnolia Selects
+  - DOMAIN-SUFFIX,magnolia-xumo-us.amagi.tv
+  # 美国 | NHL | NHL Network (1080p)
+  - DOMAIN-SUFFIX,nhl-firetv.amagi.tv
+  # 美国 | Weather Group | Local Now
+  - DOMAIN-SUFFIX,ottcms.weathergroup.com
+  # 美国 | Amagi 分发 | Pac-12 Insider (1080p)
+  - DOMAIN-SUFFIX,pac12-firetv.amagi.tv
+  # 美国 | Akamai 分发 | Combate Global MMA
+  - DOMAIN-SUFFIX,pb-06rg8mwf6ydr0.akamaized.net
+  # 美国 | MLB | MLB Channel (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,pb-2y9ox4r1fy550.akamaized.net
+  # 美国 | World Poker Tour | World Poker Tour (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,pb-41uwb26l8gvwx.akamaized.net
+  # 美国 | NBA | The NBA Channel (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,pb-5pdyic0cu7tri.akamaized.net
+  # 美国 | 高尔夫频道 | PGA Tour (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,pb-783hpus5r91wv.akamaized.net
+  # 美国 | 高尔夫频道 | GolfPass
+  - DOMAIN-SUFFIX,pb-93xmtlvo3bjmn.akamaized.net
+  # 美国 | Akamai 分发 | Scripps Sports Network
+  - DOMAIN-SUFFIX,pb-diekcm5ed48kk.akamaized.net
+  # 美国 | Akamai 分发 | MotoAmerica TV
+  - DOMAIN-SUFFIX,pb-jjmwqzt1vs8r3.akamaized.net
+  # 美国 | Akamai 分发 | CBS Sports Golazo Network
+  - DOMAIN-SUFFIX,pb-k71qdbyvm4gcs.akamaized.net
+  # 美国 | UFC | UFC
+  - DOMAIN-SUFFIX,pb-ljudrmfw5j68n.akamaized.net
+  # 美国 | NASCAR | NASCAR Channel
+  - DOMAIN-SUFFIX,pb-uomfuf48efmu7.akamaized.net
+  # 美国 | Akamai 分发 | NFL Channel (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,pb-we3ltka9xobj6.akamaized.net
+  # 美国 | Akamai 分发 | Billiard TV (1080p) [Geo-blocked]
+  - DOMAIN-SUFFIX,pb-wm04vonaerv0k.akamaized.net
+  # 美国 | 购物频道 | HSN、QVC、QVC2
+  - DOMAIN-SUFFIX,qvc-amd-live.akamaized.net
+  # 美国 | Akamai 分发 | Rally TV (1080p)
+  - DOMAIN-SUFFIX,rally-tv-live.akamaized.net
+  # 美国 | Amagi 分发 | ACC Digital Network (1080p)、ACCDN (1080p)
+  - DOMAIN-SUFFIX,raycom-accdn-firetv.amagi.tv
+  # 美国 | RPN / TVS | TVS Bowling、Boxing、Classic 等美国体育频道
+  - DOMAIN-SUFFIX,rpn.bozztv.com
+  # 美国 | Amagi 分发 | SportsGrid (720p)
+  - DOMAIN-SUFFIX,sportsgrid-klowdtv.amagi.tv
+  # 美国 | Amagi 分发 | SportsGrid (1080p)
+  - DOMAIN-SUFFIX,sportsgrid-plex.amagi.tv
+  # 美国 | Amagi 分发 | SportsGrid (1080p)
+  - DOMAIN-SUFFIX,sportsgrid-samsungus.amagi.tv
+  # 美国 | Amagi 分发 | SportsGrid (1080p)
+  - DOMAIN-SUFFIX,sportsgrid-tribal.amagi.tv
+  # 美国 | Amagi 分发 | Tennis Channel (720p)
+  - DOMAIN-SUFFIX,tennischannelintl-rakuten.amagi.tv
+  # 美国 | Ayna OTT | Willow
+  - DOMAIN-SUFFIX,tvsen5.aynascope.net
+  # 美国 | Ayna OTT | Golf Channel US、Marquee、NFL Network、beIN USA
+  - DOMAIN-SUFFIX,tvsen6.aynaott.com
+  # 美国 | Ayna OTT | ESPN US、Fox Sports 2
+  - DOMAIN-SUFFIX,tvsen7.aynascope.net
+  # 美国 | Amagi 分发 | Unbeaten (1080p)
+  - DOMAIN-SUFFIX,unbeaten-tcl.amagi.tv
+  # 美国 | Amagi 分发 | SportsGrid (1080p)
+  - DOMAIN-SUFFIX,vizioaaaa-sportsgrid-vizio-ugub0.amagi.tv

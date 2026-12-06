@@ -1,0 +1,17 @@
+# -*- coding: utf-8 -*-
+# IPTV 德国 播放域名规则库 (Stash / Clash Rule Provider)
+# 地区: DE | 生成时间: 2026-12-06 12:43:02 (UTC)
+# 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
+# 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
+# 规则数: 4
+# 说明: 仅收录可可靠归属本地区的域名/IP；共享CDN父域与跨国共用域名不归属任何地区。
+#       香港/台湾/日本在五个源中无对应频道，文件为空属正常。
+payload:
+  # 德国 | Sky Sport 德国 | Sky Sport F1/Golf/Mix/News/Tennis/Top Event
+  - IP-CIDR,94.130.48.67
+  # 德国 | Xumo/Pluto 分发 | DF1
+  - DOMAIN-SUFFIX,d1snch6okm0se7.cloudfront.net
+  # 德国 | More Than Sports TV | More Than Sports TV
+  - DOMAIN-SUFFIX,mts1.iptv-playoutcenter.de
+  # 德国 | Akamai 分发 | More Than Sports TV
+  - DOMAIN-SUFFIX,pb-j74yl07dvbd7a.akamaized.net
