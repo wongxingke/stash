@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: US | 生成时间: 2026-12-06 12:43:02 (UTC)
+# 地区: US | 生成时间: 2026-12-06 21:09:56 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
 # 规则数: 88
@@ -79,6 +79,8 @@ payload:
   - DOMAIN-SUFFIX,d1t5afz6qed3xk.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | NHRA TV (1080p)
   - DOMAIN-SUFFIX,d265y4sk8257lt.cloudfront.net
+  # 美国 | 高尔夫频道 | GolfPass
+  - DOMAIN-SUFFIX,d2dl5hyees914s.cloudfront.net
   # 美国 | World Poker Tour | World Poker Tour (1080p)
   - DOMAIN-SUFFIX,d2e00kr7m9coe4.cloudfront.net
   # 美国 | PBS | PBS Antiques Roadshow、PBS Nature、Trinity Broadcast Network
@@ -139,8 +141,6 @@ payload:
   - DOMAIN-SUFFIX,pb-5pdyic0cu7tri.akamaized.net
   # 美国 | 高尔夫频道 | PGA Tour (1080p) [Geo-blocked]
   - DOMAIN-SUFFIX,pb-783hpus5r91wv.akamaized.net
-  # 美国 | 高尔夫频道 | GolfPass
-  - DOMAIN-SUFFIX,pb-93xmtlvo3bjmn.akamaized.net
   # 美国 | Akamai 分发 | Scripps Sports Network
   - DOMAIN-SUFFIX,pb-diekcm5ed48kk.akamaized.net
   # 美国 | Akamai 分发 | MotoAmerica TV

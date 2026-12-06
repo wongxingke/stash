@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # IPTV 西班牙 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: ES | 生成时间: 2026-12-06 12:43:02 (UTC)
+# 地区: ES | 生成时间: 2026-12-06 21:09:56 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
 # 规则数: 7
@@ -11,12 +11,12 @@ payload:
   - DOMAIN-SUFFIX,3catdirectes.cat
   # 西班牙 | Real Madrid TV | Real Madrid TV
   - IP-CIDR,90.163.85.113
-  # 西班牙 | Xumo/Pluto 分发 | MotoGP Channel
-  - DOMAIN-SUFFIX,d1960ycpj2gl8j.cloudfront.net
   # 西班牙 | Vinx TV | Vinx TV
   - DOMAIN-SUFFIX,live.enfoque.media
   # 西班牙 | Akamai 分发 | Olympic Channel (1080p) [Geo-blocked]、Olympic Channel [Geo-blocked]、Olympics Channel (1080p) [Geo-blocked]、Olympics Channel (720p) [Geo-blocked]
   - DOMAIN-SUFFIX,ocshls-2-olympicchannel.akamaized.net
+  # 西班牙 | Akamai 分发 | MotoGP Channel
+  - DOMAIN-SUFFIX,pb-4b4a04z5s3yyo.akamaized.net
   # 西班牙 | Real Madrid TV | Real Madrid TV / English
   - DOMAIN-SUFFIX,rmtv.akamaized.net
   # 西班牙 | RTVE 西班牙国家台 | Teledeporte
