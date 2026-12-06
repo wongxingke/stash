@@ -1,0 +1,56 @@
+name: IPTV 六地区 Stash 规则库每小时自动更新
+
+# GitHub Actions 定时使用 UTC；cron 可能延迟执行，脚本以来源内容 SHA-256 为唯一判断依据。
+on:
+  schedule:
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iptv-six-region-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装 YAML 校验依赖
+        run: python -m pip install --quiet pyyaml
+
+      - name: 生成并校验六个规则文件
+        id: build
+        working-directory: iptv-six-region
+        run: python update.py
+
+      - name: 失败时保留错误日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iptv-six-region-error-log
+          path: iptv-six-region/reports/report.json
+          if-no-files-found: ignore
+
+      - name: 仅在内容实际变化时提交
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 仅暂存六地区目录，绝不触碰 Gary 系列及其他文件
+          git add iptv-six-region/
+          if git diff --cached --quiet; then
+            echo "五个来源哈希未变化或生成内容一致，跳过提交。"
+          else
+            git commit -m "chore: 更新 IPTV 六地区规则库（五源哈希变更）"
+            git push
+          fi
