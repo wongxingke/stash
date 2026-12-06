@@ -1,13 +1,15 @@
 # Gary_DE.yaml — 德国出口 IPTV 规则
 # 本文件由 build_iptv_rules.py 自动生成，请勿手动编辑。
-# 生成时间: 2026-12-05 16:56:24 +0800
-# 来源1 SHA-256: be9a6bde8a1c99b61d83b520abd97e9b25472af9781e81b3fb462f129dea5cf2
+# 生成时间: 2026-12-06 14:31:20 +0800
+# 来源1 SHA-256: cf6f341f674a7b4dbc60343c19889cac360f56622ec6f4a8298691cd48e1422f
 # 来源2 SHA-256: 83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9
 # 线路判定: 无实际测速条件，基于域名语义、CDN 区域标记、IP 归属与网络架构推断，未虚构测速结果。
 # 注释格式: 国家/地区 | 媒体/平台 | 推荐线路（暂不分配表示无法可靠判断）。
-# 规则数: 166；与 Gary_US.yaml 互斥。
+# 规则数: 167；与 Gary_US.yaml 互斥。
 # 收录依据: 欧洲区源站（含 eu-central-1）、欧洲 IP 归属、欧洲媒体自有域名或显式欧洲区域标记。
 payload:
+  # 德国 | AWS MediaTailor（法兰克福区） | 德国线路
+  - DOMAIN-SUFFIX,3b2e4bb903c844b19644082fd2c9c096.mediatailor.eu-central-1.amazonaws.com
   # 英国 | 英国 IPTV 服务 | 德国线路
   - DOMAIN-SUFFIX,amd-mediator-eolq3tk4la-uk.a.run.app
   # 英国 | Amagi / Samsung TV Plus UK | 德国线路

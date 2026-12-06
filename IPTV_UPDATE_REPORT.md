@@ -1,8 +1,8 @@
 # IPTV 规则库更新报告
 
-- 生成时间：2026-12-05 16:56:24 +0800
+- 生成时间：2026-12-06 14:31:20 +0800
 - 来源一：https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_clash.yaml
-- 来源一 SHA-256：`be9a6bde8a1c99b61d83b520abd97e9b25472af9781e81b3fb462f129dea5cf2`
+- 来源一 SHA-256：`cf6f341f674a7b4dbc60343c19889cac360f56622ec6f4a8298691cd48e1422f`
 - 来源二：https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_clash.yaml
 - 来源二 SHA-256：`83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9`
 
@@ -10,15 +10,15 @@
 
 | 项目 | 数量 |
 | --- | --- |
-| 来源一规则数 | 342 |
+| 来源一规则数 | 352 |
 | 来源二规则数 | 208 |
-| 原始合计 | 550 |
+| 原始合计 | 560 |
 | 精确重复去除 | 27 |
 | 域名包含关系去重 | 3 |
-| Gary_ALL.yaml | 520 |
+| Gary_ALL.yaml | 530 |
 | Gary_US.yaml | 107 |
-| Gary_DE.yaml | 166 |
-| 未分配（仅存于总库） | 247 |
+| Gary_DE.yaml | 167 |
+| 未分配（仅存于总库） | 256 |
 
 包含关系去重明细：`10.fast.hidns.vip` → `fast.hidns.vip`, `2.fast.hidns.vip` → `fast.hidns.vip`, `8.fast.hidns.vip` → `fast.hidns.vip`。
 
@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | 德国 | IP 直连（欧洲节点） | 101 |
 | 全球 | AWS CloudFront（共享 CDN） | 78 |
-| 未知媒体 | 待验证 | 41 |
+| 未知媒体 | 待验证 | 50 |
 | 美国 | IP 直连（北美节点） | 39 |
 | 荷兰 | IP 直连（欧洲节点） | 35 |
 | 全球 | Akamai（共享 CDN） | 31 |
@@ -55,7 +55,7 @@
 | 中国 | 华语 IPTV / EPG 聚合 | 3 |
 | 全球 | TikTok | 3 |
 | 中国香港 | 香港电台 RTHK | 3 |
-| 美国 | Roku Channel | 2 |
+| 德国 | AWS MediaTailor（法兰克福区） | 2 |
 
 ## 线路划分依据
 
