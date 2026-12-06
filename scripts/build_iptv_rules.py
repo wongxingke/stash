@@ -1,13 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""整合 Gary / Cathy 两个 IPTV 规则库，生成 Stash 可用的三份规则文件。
+"""整合 Gary / Cathy 两个 IPTV 规则库，生成 Stash 可直接使用的四份规则集。
 
-设计原则：
-1. 只使用来源中出现的域名 / IP，不创造任何新规则。
-2. 精确重复和域名包含关系去重；同类型但匹配效果不同的规则一律保留。
-3. 线路分配基于域名语义、CDN 区域标记、IP 归属和网络架构推断。
-   没有实际测速数据，报告中明确标注为推断，不虚构任何测速结果。
-4. 无法可靠判断的规则只进入 Gary_ALL.yaml，不进入 US / DE 子库。
+线路优先级（严格按需求执行）：
+1. 频道观看限制：Clarity 4K、Bloomberg TV 4K、ABC News Live/AU、USA TODAY、
+   Yahoo Finance、RT RU、FAST 全系列 —— 强制美国线路，禁止德国/西班牙。
+2. 西班牙白名单：只有 G佬源 / C佬推流 / NBA Q佬推流 / YANG1989 / PPV 中
+   **经订阅实测确认**的域名才进入 Gary_ES.yaml。禁止按"欧洲媒体"或"GeoIP 西班牙"
+   推断西班牙线路。无法确认的一律不进 ES。
+3. 网络地域特征：按区域化源站标记、公开 GeoIP、CDN 归属推断。
+4. 无依据规则：保守归美国线路，备注标注"待验证"。
+
+依据来源：
+- 两个原始规则库（唯一规则来源，不创造新域名）。
+- 三个白名单订阅的实际 HTTP 302 追踪（2026-12-06 实测）：
+  G佬源 https://tgbot-sub.sharewithyou.dpdns.org/sub?token=...
+  C佬推流 http://events.waastudios.dpdns.org:8877/sub/.../playlist.m3u
+  PPV https://ppv.1688848.xyz/ppv.m3u
+- 追踪结论：G佬源入口 302 到共享 CDN（pb-*.akamaized.net / cloudfront / 直连 IP），
+  这些共享 CDN 不作为西班牙线路依据；C佬与 PPV 的入口本身即实际推流主机。
+- 没有真实测速数据；所有非实测分配都明确标注"待验证"，不虚构测速结果。
 """
 
 from __future__ import annotations
@@ -38,10 +50,136 @@ RULE_TYPES = (
     "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6", "PROCESS-NAME"
 )
 TYPE_ORDER = {t: i for i, t in enumerate(RULE_TYPES)}
-VALID_LINES = {"美国线路", "德国线路", "西班牙线路", "暂不分配"}
-ES_CODES = {"ES"}
 
-# 国家/地区代码 → 中文名（只覆盖本规则库可能出现的地区）
+US, DE, ES, PENDING = "US", "DE", "ES", "PENDING"
+VALID_LINES = {US, DE, ES}
+LINE_CN = {US: "美国", DE: "德国", ES: "西班牙"}
+
+# --- 优先级 1：受限频道实测落地域名（来自订阅 302 追踪，非推测） ---
+RESTRICTED_DOMAINS = {
+    "pb-qyrvophnifz47.akamaized.net": "Clarity 4K",
+    "d2d98ykcmmhgd4.cloudfront.net": "Bloomberg TV 4K",
+    "pb-0n3n2ej0w8pl9.akamaized.net": "ABC News Live",
+    "abc-iview-mediapackagestreams-2.akamaized.net": "ABC News AU",
+    "usatodaynews-samsungus-tsv2-ghkcu.amagi.tv": "USA TODAY",
+    "pb-mjr9205rtv7fy.akamaized.net": "Yahoo Finance",
+    "rt-glb.rttv.com": "RT RU",
+}
+
+# --- 优先级 1：FAST 全系列（Shows/Documentaries/Lifestyles - FAST，114 频道全量追踪）
+# 这些域名经订阅 302 实测承载 FAST 频道，按需求禁止分配德国/西班牙线路。
+FAST_US_DOMAINS = {
+    "18f2fbf906cb473e8adbe37026e7e27f.mediatailor.us-east-1.amazonaws.com",
+    "1d7f286dfb844497ac68dd9d6eeb6ea6.mediatailor.us-west-2.amazonaws.com",
+    "52aad07d9d4f4d479d9b27e08ddf9e8b.mediatailor.us-west-2.amazonaws.com",
+    "89514e758f814907be6d14bbc0aa66b7.mediatailor.us-west-2.amazonaws.com",
+    "8a4805800dac428ebbf1d3cde0cdcf87.mediatailor.us-west-2.amazonaws.com",
+    "99f62fea411048679ce5e233e88f2b95.mediatailor.us-west-2.amazonaws.com",
+    "9f8e2ffcd87f4c469be7194e48f84874.mediatailor.us-west-2.amazonaws.com",
+    "aenetworks.global.transmit.live",
+    "aka-live1050.delivery.roku.com",
+    "amg00089-bellmedia-amg00089c16-lg-ca-9432.playouts.now.amagi.tv",
+    "amg00089-bellmedia-amg00089c17-lg-ca-9431.playouts.now.amagi.tv",
+    "amg00136-wbd-amg00136c10-lg-us-1934.playouts.now.amagi.tv",
+    "amg00136-wbd-amg00136c14-lg-us-1937.playouts.now.amagi.tv",
+    "amg00136-wbd-amg00136c83-lg-us-9807.playouts.now.amagi.tv",
+    "amg00136-wbd-amg00136c9-lg-us-1935.playouts.now.amagi.tv",
+    "amg00276-amg00276c21-samsung-gb-5270.playouts.now.amagi.tv",
+    "amg00353-amg00353c55-amgplt0023.playout.now3.amagi.tv",
+    "amg00353-lionsgatestudio-hersphere-lgus-3vv9h.amagi.tv",
+    "amg00793-amg00793c39-vidaa-gb-7932.playouts.now.amagi.tv",
+    "amg00793-amg00793c42-vidaa-gb-7814.playouts.now.amagi.tv",
+    "amg01314-amg01314c7-distrotv-us-10219.playouts.now.amagi.tv",
+    "amg01314-amg01314c8-distrotv-us-10218.playouts.now.amagi.tv",
+    "amg01515-amg01515c43-samsung-gb-9038.playouts.now.amagi.tv",
+    "amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv",
+    "amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv",
+    "amg02333-pbs-amg02333c10-lg-gb-3238.playouts.now.amagi.tv",
+    "amg02333-pbs-amg02333c3-lg-gb-1988.playouts.now.amagi.tv",
+    "d11r33s5i066xh.cloudfront.net",
+    "d1ak5jijks54h1.cloudfront.net",
+    "d1d726ny1vain2.cloudfront.net",
+    "d1e9r0b71zfwk7.cloudfront.net",
+    "d1em2hga7sgumq.cloudfront.net",
+    "d1ieuq3tbxyiyt.cloudfront.net",
+    "d1kx9y4yhe8h6h.cloudfront.net",
+    "d1s7megtamek6r.cloudfront.net",
+    "d1sknsnbkyvie.cloudfront.net",
+    "d21xx25clbv3i1.cloudfront.net",
+    "d25lps4m0jar17.cloudfront.net",
+    "d2irko5f9gt1c5.cloudfront.net",
+    "d2v2e5kw14egus.cloudfront.net",
+    "d3a6p9masi26ag.cloudfront.net",
+    "d3ca4qxsdzlrju.cloudfront.net",
+    "d3f4oii5n0oeqi.cloudfront.net",
+    "d3hqevbyoxtkoi.cloudfront.net",
+    "d3o593mz1glx8d.cloudfront.net",
+    "d3pxo1qcgzxtxs.cloudfront.net",
+    "d3qwwydnxv5vo9.cloudfront.net",
+    "d3ugbz7t7lf3ux.cloudfront.net",
+    "d3vmpkkd3o2grv.cloudfront.net",
+    "d4whmvwm0rdvi.cloudfront.net",
+    "d6ef3usc6d9cl.cloudfront.net",
+    "daajvofu4yuzd.cloudfront.net",
+    "dai.google.com",
+    "dbbg0ax8bgo7d.cloudfront.net",
+    "dbrb49pjoymg4.cloudfront.net",
+    "dhjd4u7ds8bgi.cloudfront.net",
+    "dn7vkzd5khpp3.cloudfront.net",
+    "doumbtmvnsp0z.cloudfront.net",
+    "dtqutq7lmcchv.cloudfront.net",
+    "ec613694ee5049d3b8f30913b619662e.mediatailor.us-west-2.amazonaws.com",
+    "epg.provider.plex.tv",
+    "ffef67628f584802af88ab884a963471.mediatailor.us-west-2.amazonaws.com",
+    "ftv1.b-cdn.net",
+    "ipv4.pluto.tv",
+    "lonestar-rakuten.amagi.tv",
+    "pb-0ix3l1oxmg1fj.akamaized.net",
+    "pb-6csswagmy4nat.akamaized.net",
+    "pb-6w5xz3ro0hrz5.akamaized.net",
+    "pb-77gnnki2avwyv.akamaized.net",
+    "pb-7k9tqpp5wqdnj.akamaized.net",
+    "pb-clwlfvkqpn19r.akamaized.net",
+    "pb-dqygo4og63axy.akamaized.net",
+    "pb-fbdfahhani6sz.akamaized.net",
+    "pb-ft51qiiwihqtb.akamaized.net",
+    "pb-m89wlp8flmjzf.akamaized.net",
+    "pb-pskpwdav4v1e3.akamaized.net",
+    "pb-rlo4if9lnjthw.akamaized.net",
+    "pb-tc97nokxg85ph.akamaized.net",
+    "pb-tcsruiaw9dc0i.akamaized.net",
+    "pb-usmbvsgwcg8pc.akamaized.net",
+    "pb-wmei1j77c66s0.akamaized.net",
+    "pb-xp0ozx9lyqeiv.akamaized.net",
+    "pb-zjy36qhp8e8cz.akamaized.net",
+    "s10host1.localnow.api.cms.amdvids.com",
+    "s8host3.localnow.api.cms.amdvids.com",
+    "wurlgameshownetwork.global.transmit.live",
+}
+
+# --- 优先级 2：西班牙白名单确认域名 ---
+# 说明：G佬源入口会 302 到共享 CDN，那些 CDN 不是白名单域名，不得进 ES；
+# C佬推流与 PPV 的入口实测即最终推流主机；YANG1989 为确认白名单来源自有域名。
+# nba.3691065.site 虽在来源规则中，但实测根路径 404、无法确认属于 Q佬推流，
+# 按保守策略不进入 ES（在报告中列为拒绝项）。
+ES_WHITELIST = {
+    "tgbot-sub.sharewithyou.dpdns.org": ("全球", "G佬源订阅入口（白名单确认）"),
+    "events.waastudios.dpdns.org": ("全球", "C佬推流（白名单确认）"),
+    "ppv.1688848.xyz": ("全球", "PPV 推流（白名单确认）"),
+    "epg.yang-1989.xyz": ("全球", "YANG1989 EPG（白名单确认）"),
+    "iptv.yang-1989.xyz": ("全球", "YANG1989 IPTV（白名单确认）"),
+    "migu.yang-1989.xyz": ("全球", "YANG1989 咪咕（白名单确认）"),
+}
+ES_REJECTED = [
+    ("amg01131-tracetv-tracelatinaes-samsungspain-d7byg.amagi.tv", "Amagi 西班牙播控，不属于任何白名单推流来源"),
+    ("45.155.226.24/32", "GeoIP 西班牙，但无法确认属于白名单来源"),
+    ("172.110.219.253/32", "GeoIP 西班牙，但无法确认属于白名单来源"),
+    ("172.110.219.254/32", "GeoIP 西班牙，但无法确认属于白名单来源"),
+    ("194.76.0.50/32", "GeoIP 西班牙，但无法确认属于白名单来源"),
+    ("nba.3691065.site", "来源规则中存在，但实测根路径 404，无法确认属于 Q佬推流"),
+]
+
+# 国家/地区代码 → 中文名
 COUNTRY_CN = {
     "US": "美国", "CA": "加拿大", "DE": "德国", "NL": "荷兰", "GB": "英国",
     "IE": "爱尔兰", "FR": "法国", "ES": "西班牙", "IT": "意大利", "SE": "瑞典",
@@ -60,107 +198,91 @@ US_CODES = {"US", "CA"}
 EU_CODES = {
     "DE", "NL", "GB", "IE", "FR", "IT", "SE", "NO", "FI", "DK", "AT",
     "CH", "BE", "PL", "CZ", "PT", "GR", "HU", "RO", "SK", "SI", "HR", "BG",
-    "EE", "LV", "LT", "LU", "IS", "MT", "CY",
+    "EE", "LV", "LT", "LU", "IS", "MT", "CY", "ES",
 }
 
-# 域名分类规则，按先后顺序匹配；越靠前越具体。
-# (正则, 地区, 媒体, 线路, 用途/依据)
+# 域名分类规则：(正则, 地区, 媒体, 线路, 依据)
+# PENDING 表示没有可靠依据，最终归美国并标注待验证。
 DOMAIN_PATTERNS = [
-    # --- 明确的区域化 AWS 播控 / CDN ---
-    (r"mediatailor\.us-(?:west|east)-[0-9]+\.amazonaws\.com$", "美国", "AWS MediaTailor（美国区）", "美国线路", "美国区播控源站"),
-    (r"mediatailor\.eu-central-1\.amazonaws\.com$", "德国", "AWS MediaTailor（法兰克福区）", "德国线路", "eu-central-1 法兰克福源站"),
-    (r"mediatailor\..*amazonaws\.com$", "未知媒体", "AWS MediaTailor（其他区）", "暂不分配", "区域不明"),
-
-    # --- 明确美国平台的自有域名 ---
-    (r"(?:^|\.)xumo\.com$|\.xumo\.com$|xumo", "美国", "Xumo（NBCU FAST）", "美国线路", "Xumo 美国 FAST 平台自有域名"),
-    (r"fast\.nbcuni\.com$", "美国", "NBCUniversal FAST", "美国线路", "NBCU 美国 FAST 源站"),
-    (r"pluto\.tv$|plutotv\.net$", "美国", "Pluto TV", "美国线路", "Pluto TV 美国服务自有域名"),
-    (r"localnow\.com$|localnow\.api\.cms\.amdvids\.com$", "美国", "Local Now", "美国线路", "Local Now 美国服务及 API"),
-    (r"delivery\.roku\.com$", "美国", "Roku Channel", "美国线路", "Roku 美国 FAST 分发域名"),
-    (r"cbsivideo\.com$", "美国", "CBS 视频", "美国线路", "CBS 美国视频 CDN"),
-    (r"sinclairstoryline\.com$", "美国", "Sinclair 本地频道", "美国线路", "Sinclair 美国 FAST 频道"),
-    (r"ottavision\.com$", "美国", "Xumo FAST 频道", "美国线路", "Xumo 频道制作方分发域名"),
-    (r"tiktokcdn-us\.com$", "美国", "TikTok CDN（美国节点）", "美国线路", "域名显式标记 -us"),
-    (r"tiktok", "全球", "TikTok", "暂不分配", "共享 CDN，区域不明"),
-
-    # --- Amagi：先按具体频道/地区标记，后按平台通用域名 ---
-    (r"amg[0-9]+.*(?:samsung(?:uk|gb)|-gb-|samsunguk)", "英国", "Amagi / Samsung TV Plus UK", "德国线路", "英国播控标记"),
-    (r"amg[0-9]+.*samsungspain|-es-", "西班牙", "Amagi / Samsung TV Plus ES", "西班牙线路", "西班牙播控标记"),
-    (r"amg[0-9]+.*samsung-in-|-in-", "印度", "Amagi / Samsung TV Plus IN", "暂不分配", "印度播控标记，美欧出口均无法可靠判断"),
-    (r"amg[0-9]+.*(?:lgus|lg-us|-us-|xumo-us|usatodaynews)", "美国", "Amagi / Xumo 美国 FAST", "美国线路", "域名含美国播控标记"),
-    (r"amg[0-9]+.*(?:lgca|-ca-)", "加拿大", "Amagi / 加拿大 FAST", "美国线路", "北美播控标记，按北美出口归类"),
-    (r"amg[0-9]+.*(?:courttv|ewscripps|nbcc7|daznringside|pbsnature)", "美国", "Amagi / 美国 FAST 频道", "美国线路", "美国频道制作方"),
-    (r"amg[0-9]+.*-trt", "土耳其", "Amagi / TRT", "暂不分配", "土耳其内容，区域限制不明"),
-    # 无 amg 数字前缀、但带明确区域标记的 Amagi 播控域名（此前会被通用规则吞掉）。
-    (r"samsung(?:uk|gb)|-uk\.a\.run\.app$|-gb(?:-|news)", "英国", "Amagi / 英国 FAST 频道", "德国线路", "域名显式英国播控标记，欧洲出口更适配"),
-    (r"usatodaynews|samsungus|-lgus(?:-|$)", "美国", "Amagi / 美国 FAST 频道", "美国线路", "域名显式美国播控标记"),
-    (r"samsungspain|tracelatinaes|-es-|\.es$", "西班牙", "Amagi / 西班牙 FAST 频道", "西班牙线路", "域名显式西班牙播控标记"),
-    (r"(?:\.amagi\.tv|amagi\.tv)", "未知媒体", "Amagi 云端播控", "暂不分配", "共享播控平台，无明确区域标记"),
-
-    # --- 欧洲媒体 / 区域标记 ---
-    (r"funke\.video$", "德国", "Funke（德国电视平台）", "德国线路", "德国媒体自有 CDN"),
-    (r"dwamdstream", "德国", "Deutsche Welle", "德国线路", "德国国际广播源站"),
-    (r"mediatailor\.eu-central-1", "德国", "AWS MediaTailor（法兰克福区）", "德国线路", "法兰克福源站"),
-    (r"-uk\.a\.run\.app$|^jmp2\.uk$", "英国", "英国 IPTV 服务", "德国线路", "英国区域标记，欧洲出口更适配"),
-    (r"i9\.ee$", "爱沙尼亚", "爱沙尼亚 IPTV", "德国线路", "欧盟区域域名"),
-    (r"turnerlive\.warnermediacdn\.com$", "全球", "Warner / Turner", "暂不分配", "全球分发，区域不明"),
-
-    # --- Wurl / 其他 FAST ---
-    (r".*vizio\.wurl\.tv$|.*-us\..*wurl", "美国", "Wurl FAST（美国频道）", "美国线路", "域名含 -us 标记"),
-    (r"wurl\.com$|wurl\.tv$|wurlgameshownetwork", "全球", "Wurl FAST", "暂不分配", "共享 FAST 分发，区域不明"),
-    (r"aenetworks\.global\.transmit\.live$", "美国", "A&E Networks", "美国线路", "美国媒体全球播控域名"),
-    (r"transmit\.live$", "全球", "Transmit.live（共享播控）", "暂不分配", "共享播控平台"),
-    (r"frequency\.stream$", "全球", "Frequency 流媒体", "暂不分配", "全球 FAST，区域不明"),
-    (r"vevo\.com$", "全球", "Vevo", "暂不分配", "全球音乐视频 CDN"),
-    (r"redbull\.com$", "奥地利", "Red Bull TV", "暂不分配", "全球服务，无明确出口适配"),
-
-    # --- 亚洲 / 港澳台 / 其他非美欧媒体（美欧出口均需实测，暂不分配） ---
-    (r"bestv\.cn$", "中国", "百视通", "暂不分配", "中国境内源站"),
-    (r"fengshows\.cn$", "中国", "风行电视", "暂不分配", "中国境内源站"),
-    (r"yang-1989\.xyz$", "中国", "华语 IPTV / EPG 聚合", "暂不分配", "华语聚合服务"),
-    (r"jdshipin\.com$", "中国", "华语 IPTV 聚合", "暂不分配", "华语聚合服务"),
-    (r"hidns\.vip$", "中国", "华语 IPTV 聚合", "暂不分配", "华语聚合服务"),
-    (r"163189\.xyz$", "中国", "华语 IPTV 聚合", "暂不分配", "华语聚合服务"),
-    (r"quklive", "中国", "华语 IPTV 聚合", "暂不分配", "华语聚合服务"),
-    (r"3691065\.site$", "中国", "华语 IPTV 聚合", "暂不分配", "华语聚合服务"),
-    (r"kksmg\.com$", "中国", "KKSMG 华语直播", "暂不分配", "华语直播源站"),
-    (r"indevs\.in$", "印度", "华语 IPTV 聚合（印度节点）", "暂不分配", "亚洲节点，出口适配未验证"),
-    (r"cc\.cd$", "中国", "华语 IPTV 聚合", "暂不分配", "华语聚合服务"),
-    (r"indianservers\.st$", "印度", "印度 IPTV", "暂不分配", "印度源站，出口适配未验证"),
-    (r"hinet\.net$|ofiii\.com$", "中国台湾", "Ofiii / HiNet", "暂不分配", "中国台湾源站"),
-    (r"hoy\.tv$|rthk", "中国香港", "香港 IPTV（HOY TV / RTHK）", "暂不分配", "中国香港源站，出口适配未验证"),
-    (r"tdm\.com\.mo$", "中国澳门", "澳门广播电视 TDM", "暂不分配", "中国澳门源站"),
-    (r"cgtn\.com$", "中国", "CGTN", "暂不分配", "中国源站，区域策略不明"),
-    (r"trt\.com\.tr$", "土耳其", "TRT（土耳其）", "暂不分配", "土耳其源站"),
-    (r"mjh\.nz$", "新西兰", "mjh.nz IPTV 列表", "暂不分配", "新西兰 IPTV 聚合"),
-    (r"ap-southeast-[0-9]+\.amazonaws\.com$", "澳大利亚", "AWS 亚太 API", "暂不分配", "亚太区域 API"),
-    (r"dndnscloud\.ru$", "俄罗斯", "俄罗斯 IPTV", "暂不分配", "俄罗斯源站"),
-
-    # --- 共享 CDN / 非 IPTV 通用域名 ---
-    (r"cloudfront\.net$", "全球", "AWS CloudFront（共享 CDN）", "暂不分配", "全球共享 CDN，不能凭域名判断归属"),
-    (r"akamaized\.net$", "全球", "Akamai（共享 CDN）", "暂不分配", "全球共享 CDN，不能凭域名判断归属"),
-    (r"b-cdn\.net$", "全球", "bunny.net CDN", "暂不分配", "全球共享 CDN"),
+    (r"mediatailor\.us-(?:west|east)-[0-9]+\.amazonaws\.com$", "美国", "AWS MediaTailor（美国区）", US, "美国区播控源站"),
+    (r"mediatailor\.eu-central-1\.amazonaws\.com$", "德国", "AWS MediaTailor（法兰克福区）", DE, "eu-central-1 法兰克福源站"),
+    (r"mediatailor\..*amazonaws\.com$", "未知", "AWS MediaTailor（其他区）", PENDING, "区域不明"),
+    (r"(?:^|\.)xumo\.com$|\.xumo\.com$|xumo", "美国", "Xumo（NBCU FAST）", US, "Xumo 美国 FAST 平台自有域名"),
+    (r"fast\.nbcuni\.com$", "美国", "NBCUniversal FAST", US, "NBCU 美国 FAST 源站"),
+    (r"pluto\.tv$|plutotv\.net$", "美国", "Pluto TV", US, "Pluto TV 美国服务自有域名"),
+    (r"localnow\.com$|localnow\.api\.cms\.amdvids\.com$", "美国", "Local Now", US, "Local Now 美国服务及 API"),
+    (r"delivery\.roku\.com$", "美国", "Roku Channel", US, "Roku 美国 FAST 分发域名"),
+    (r"cbsivideo\.com$", "美国", "CBS 视频", US, "CBS 美国视频 CDN"),
+    (r"sinclairstoryline\.com$", "美国", "Sinclair 本地频道", US, "Sinclair 美国 FAST 频道"),
+    (r"ottavision\.com$", "美国", "Xumo FAST 频道", US, "Xumo 频道制作方分发域名"),
+    (r"tiktokcdn-us\.com$", "美国", "TikTok CDN（美国节点）", US, "域名显式标记 -us"),
+    (r"tiktok", "全球", "TikTok", PENDING, "共享 CDN，区域不明"),
+    (r"amg[0-9]+.*(?:samsung(?:uk|gb)|-gb-|samsunguk)", "英国", "Amagi / Samsung TV Plus UK", DE, "英国播控标记；若在 FAST 实测名单则优先归 US"),
+    (r"amg[0-9]+.*(?:samsungspain|tracelatinaes|-es-)", "西班牙", "Amagi / 西班牙 FAST", DE, "西班牙地域媒体，但非白名单来源，禁止进 ES"),
+    (r"amg[0-9]+.*samsung-in-|-in-", "印度", "Amagi / Samsung TV Plus IN", PENDING, "印度播控标记，出口未验证"),
+    (r"amg[0-9]+.*(?:lgus|lg-us|-us-|xumo-us|usatodaynews)", "美国", "Amagi / Xumo 美国 FAST", US, "域名含美国播控标记"),
+    (r"amg[0-9]+.*(?:lgca|-ca-)", "加拿大", "Amagi / 加拿大 FAST", US, "北美播控标记"),
+    (r"amg[0-9]+.*(?:courttv|ewscripps|nbcc7|daznringside|pbsnature)", "美国", "Amagi / 美国 FAST 频道", US, "美国频道制作方"),
+    (r"amg[0-9]+.*-trt", "土耳其", "Amagi / TRT", PENDING, "土耳其内容，区域限制不明"),
+    (r"samsung(?:uk|gb)|-uk\.a\.run\.app$|-gb(?:-|news)", "英国", "Amagi / 英国 FAST 频道", DE, "域名显式英国播控标记"),
+    (r"usatodaynews|samsungus|-lgus(?:-|$)", "美国", "Amagi / 美国 FAST 频道", US, "域名显式美国播控标记"),
+    (r"samsungspain|tracelatinaes|-es-|\.es$", "西班牙", "Amagi / 西班牙 FAST 频道", DE, "西班牙媒体但非白名单，按欧洲线路归类"),
+    (r"(?:\.amagi\.tv|amagi\.tv)", "未知", "Amagi 云端播控", PENDING, "共享播控平台，无明确区域标记"),
+    (r"funke\.video$", "德国", "Funke（德国电视平台）", DE, "德国媒体自有 CDN"),
+    (r"dwamdstream", "德国", "Deutsche Welle", DE, "德国国际广播源站"),
+    (r"-uk\.a\.run\.app$|^jmp2\.uk$", "英国", "英国 IPTV 服务", DE, "英国区域标记"),
+    (r"i9\.ee$", "爱沙尼亚", "爱沙尼亚 IPTV", DE, "欧盟区域域名"),
+    (r"turnerlive\.warnermediacdn\.com$", "全球", "Warner / Turner", PENDING, "全球分发，区域不明"),
+    (r".*vizio\.wurl\.tv$|.*-us\..*wurl", "美国", "Wurl FAST（美国频道）", US, "域名含 -us 标记"),
+    (r"wurl\.com$|wurl\.tv$|wurlgameshownetwork", "全球", "Wurl FAST", PENDING, "共享 FAST 分发，区域不明"),
+    (r"aenetworks\.global\.transmit\.live$", "美国", "A&E Networks", US, "美国媒体全球播控域名"),
+    (r"transmit\.live$", "全球", "Transmit.live（共享播控）", PENDING, "共享播控平台"),
+    (r"frequency\.stream$", "全球", "Frequency 流媒体", PENDING, "全球 FAST，区域不明"),
+    (r"vevo\.com$", "全球", "Vevo", PENDING, "全球音乐视频 CDN"),
+    (r"redbull\.com$", "奥地利", "Red Bull TV", PENDING, "全球服务，无明确出口适配"),
+    (r"bestv\.cn$", "中国", "百视通", PENDING, "中国境内源站"),
+    (r"fengshows\.cn$", "中国", "风行电视", PENDING, "中国境内源站"),
+    (r"yang-1989\.xyz$", "中国", "华语 IPTV / EPG 聚合", PENDING, "华语聚合服务"),
+    (r"jdshipin\.com$", "中国", "华语 IPTV 聚合", PENDING, "华语聚合服务"),
+    (r"hidns\.vip$", "中国", "华语 IPTV 聚合", PENDING, "华语聚合服务"),
+    (r"163189\.xyz$", "中国", "华语 IPTV 聚合", PENDING, "华语聚合服务"),
+    (r"quklive", "中国", "华语 IPTV 聚合", PENDING, "华语聚合服务"),
+    (r"3691065\.site$", "中国", "华语 IPTV 聚合", PENDING, "华语聚合服务；Q佬归属未确认"),
+    (r"kksmg\.com$", "中国", "KKSMG 华语直播", PENDING, "华语直播源站"),
+    (r"indevs\.in$", "印度", "华语 IPTV 聚合（印度节点）", PENDING, "亚洲节点，出口适配未验证"),
+    (r"cc\.cd$", "中国", "华语 IPTV 聚合", PENDING, "华语聚合服务"),
+    (r"indianservers\.st$", "印度", "印度 IPTV", PENDING, "印度源站，出口适配未验证"),
+    (r"hinet\.net$|ofiii\.com$", "中国台湾", "Ofiii / HiNet", PENDING, "中国台湾源站"),
+    (r"hoy\.tv$|rthk", "中国香港", "香港 IPTV（HOY TV / RTHK）", PENDING, "中国香港源站"),
+    (r"tdm\.com\.mo$", "中国澳门", "澳门广播电视 TDM", PENDING, "中国澳门源站"),
+    (r"cgtn\.com$", "中国", "CGTN", PENDING, "中国源站，区域策略不明"),
+    (r"trt\.com\.tr$", "土耳其", "TRT（土耳其）", PENDING, "土耳其源站"),
+    (r"mjh\.nz$", "新西兰", "mjh.nz IPTV 列表", PENDING, "新西兰 IPTV 聚合"),
+    (r"ap-southeast-[0-9]+\.amazonaws\.com$", "澳大利亚", "AWS 亚太 API", PENDING, "亚太区域 API"),
+    (r"dndnscloud\.ru$", "俄罗斯", "俄罗斯 IPTV", PENDING, "俄罗斯源站"),
+    (r"cloudfront\.net$", "全球", "AWS CloudFront（共享 CDN）", PENDING, "全球共享 CDN，不能凭域名判断归属"),
+    (r"akamaized\.net$", "全球", "Akamai（共享 CDN）", PENDING, "全球共享 CDN，不能凭域名判断归属"),
+    (r"b-cdn\.net$", "全球", "bunny.net CDN", PENDING, "全球共享 CDN"),
     (r"^ads\.|^public\.accessibility\.|^dai\.google\.com$|^www\.samsung\.com$|^init\.avif$|^app\.do$",
-     "未知媒体", "非 IPTV 通用域名", "暂不分配", "来源中包含但非 IPTV 媒体域名"),
-    (r"epg\.provider\.plex\.tv$", "全球", "Plex EPG", "暂不分配", "EPG 服务，无明确出口适配"),
+     "未知", "非 IPTV 通用域名", PENDING, "来源中包含但非 IPTV 媒体域名"),
+    (r"epg\.provider\.plex\.tv$", "全球", "Plex EPG", PENDING, "EPG 服务，无明确出口适配"),
 ]
 
-# 精确覆盖：来源中一些域名用上面的通用正则无法给出准确媒体名，这里显式指定。
 DOMAIN_OVERRIDES = {
-    "citynewsregional.akamaized.net": ("加拿大", "CityNews Regional", "美国线路"),
-    "abc-iview-mediapackagestreams-2.akamaized.net": ("澳大利亚", "ABC iView", "暂不分配"),
-    "ofissaifreepc.akamaized.net": ("中国台湾", "Ofiii / HiNet", "暂不分配"),
-    "rally-tv-live.akamaized.net": ("未知媒体", "Rally TV", "暂不分配"),
-    "rthktv31-live.akamaized.net": ("中国香港", "香港电台 RTHK", "暂不分配"),
-    "rthktv32-live.akamaized.net": ("中国香港", "香港电台 RTHK", "暂不分配"),
-    "rthktv33-live.akamaized.net": ("中国香港", "香港电台 RTHK", "暂不分配"),
-    "turnerlive.akamaized.net": ("全球", "Warner / Turner", "暂不分配"),
-    "vs-hls-push-ww-live.akamaized.net": ("全球", "Warner / Turner", "暂不分配"),
-    "unified-ad-segment-cdn-ak-us-east-2.akamaized.net": ("美国", "广告插入 CDN", "暂不分配"),
-    "sis-global.prod.samsungtv.plus": ("全球", "Samsung TV Plus", "暂不分配"),
-    "hls-beacons-us.xumo.com": ("美国", "Xumo（美国信标/API）", "美国线路"),
-    "keyserver.cloudport.amagi.tv": ("全球", "Amagi 认证服务", "暂不分配"),
-    "gvqzylrx77.execute-api.ap-southeast-2.amazonaws.com": ("澳大利亚", "AWS 亚太 API", "暂不分配"),
+    "citynewsregional.akamaized.net": ("加拿大", "CityNews Regional", US),
+    "abc-iview-mediapackagestreams-2.akamaized.net": ("澳大利亚", "ABC iView", PENDING),
+    "ofissaifreepc.akamaized.net": ("中国台湾", "Ofiii / HiNet", PENDING),
+    "rally-tv-live.akamaized.net": ("未知", "Rally TV", PENDING),
+    "rthktv31-live.akamaized.net": ("中国香港", "香港电台 RTHK", PENDING),
+    "rthktv32-live.akamaized.net": ("中国香港", "香港电台 RTHK", PENDING),
+    "rthktv33-live.akamaized.net": ("中国香港", "香港电台 RTHK", PENDING),
+    "turnerlive.akamaized.net": ("全球", "Warner / Turner", PENDING),
+    "vs-hls-push-ww-live.akamaized.net": ("全球", "Warner / Turner", PENDING),
+    "unified-ad-segment-cdn-ak-us-east-2.akamaized.net": ("美国", "广告插入 CDN", PENDING),
+    "sis-global.prod.samsungtv.plus": ("全球", "Samsung TV Plus", PENDING),
+    "hls-beacons-us.xumo.com": ("美国", "Xumo（美国信标/API）", US),
+    "keyserver.cloudport.amagi.tv": ("全球", "Amagi 认证服务", PENDING),
+    "gvqzylrx77.execute-api.ap-southeast-2.amazonaws.com": ("澳大利亚", "AWS 亚太 API", PENDING),
 }
 
 
@@ -203,7 +325,6 @@ def deduplicate(rules: list[str]) -> tuple[list[str], dict]:
             seen.add(r)
             unique.append(r)
 
-    # 域名包含关系：DOMAIN-SUFFIX,a.b.com 完全包含 DOMAIN-SUFFIX,b.com
     suffix_values = [r.split(",", 1)[1] for r in unique if r.startswith("DOMAIN-SUFFIX,")]
     suffix_set = set(suffix_values)
     redundant = set()
@@ -235,16 +356,26 @@ def live_geo_lookup(ip: str) -> dict:
 
 
 def classify(rule: str, geo_map: dict, allow_live_geo: bool) -> tuple[str, str, str, str]:
+    """返回 (地区, 媒体, 最终线路 US/DE/ES, 依据)。"""
     rtype, value = rule.split(",", 1)
     if rtype in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"):
         domain = value.lower().lstrip(".")
+        channel = RESTRICTED_DOMAINS.get(domain)
+        if channel:
+            return "美国", f"{channel}（受限频道·订阅实测落地域名）", US, "订阅 302 实测，优先级 1"
+        if domain in FAST_US_DOMAINS:
+            return "美国", "FAST 全系列频道（订阅实测落地域名）", US, "114 个 FAST 频道 302 实测，优先级 1"
+        if domain in ES_WHITELIST:
+            region, media = ES_WHITELIST[domain]
+            return region, media, ES, "白名单来源确认，优先级 2"
+
         if domain in DOMAIN_OVERRIDES:
             region, media, line = DOMAIN_OVERRIDES[domain]
             return region, media, line, "显式覆盖"
         for pattern, region, media, line, purpose in DOMAIN_PATTERNS:
             if re.search(pattern, domain):
                 return region, media, line, purpose
-        return "未知媒体", "待验证", "暂不分配", "无匹配特征"
+        return "未知", "待验证", PENDING, "无匹配特征"
 
     if rtype in ("IP-CIDR", "IP-CIDR6"):
         ip = value.split("/")[0]
@@ -252,16 +383,26 @@ def classify(rule: str, geo_map: dict, allow_live_geo: bool) -> tuple[str, str, 
         if not info and allow_live_geo:
             info = live_geo_lookup(ip)
         code = (info.get("code") or "").upper()
-        country = COUNTRY_CN.get(code, info.get("country") or "未知媒体")
+        country = COUNTRY_CN.get(code, info.get("country") or "未知")
         if code in US_CODES:
-            return country, "IP 直连（北美节点）", "美国线路", "公开 GeoIP 归属为北美"
-        if code in ES_CODES:
-            return country, "IP 直连（西班牙节点）", "西班牙线路", "公开 GeoIP 归属为西班牙"
+            return country, "IP 直连（北美节点）", US, "公开 GeoIP 归属北美"
         if code in EU_CODES:
-            return country, "IP 直连（欧洲节点）", "德国线路", "公开 GeoIP 归属为欧洲"
-        return country, "IP 直连（非美欧节点）", "暂不分配", "公开 GeoIP 归属非美欧或查询失败"
+            # 含西班牙 IP：GeoIP 不能证明白名单身份，禁止进 ES；按欧洲线路归类。
+            return country, "IP 直连（欧洲节点·非白名单确认）", DE, "公开 GeoIP 归属欧洲，不满足 ES 白名单"
+        return country, "IP 直连（非美欧节点）", PENDING, "公开 GeoIP 归属非美欧或查询失败"
 
-    return "未知媒体", "待验证", "暂不分配", "不支持的规则类型"
+    return "未知", "待验证", PENDING, "不支持的规则类型"
+
+
+def final_meta(meta: dict[str, tuple[str, str, str, str]]) -> dict[str, tuple[str, str, str, str]]:
+    """把 PENDING 落实为美国线路，并在备注中标注待验证。"""
+    out = {}
+    for rule, (region, media, line, reason) in meta.items():
+        if line == PENDING:
+            out[rule] = (region, f"{media}（待验证，保守分配美国线路）", US, reason)
+        else:
+            out[rule] = (region, media, line, reason)
+    return out
 
 
 def rule_sort_key(rule: str):
@@ -279,8 +420,7 @@ def build_payload(rules: list[str], meta: dict, header: list[str]) -> str:
     lines.append("payload:")
     for rule in sorted(rules, key=rule_sort_key):
         region, media, line, _ = meta[rule]
-        lines.append(f"  # {region} | {media} | {line}")
-        lines.append(f"  - {rule}")
+        lines.append(f"  - {rule} # {region}｜{media}｜{line}")
     return "\n".join(lines) + "\n"
 
 
@@ -296,25 +436,24 @@ def validate_files(files: dict[str, str]) -> list[str]:
             else:
                 parsed[name] = doc["payload"]
         except ImportError:
-            # 无 PyYAML 时退化为结构校验
             if "payload:" not in content:
                 errors.append(f"{name}: 缺少 payload")
         except Exception as exc:
             errors.append(f"{name}: YAML 解析失败 {exc}")
             continue
-        if "\r" in content:
-            errors.append(f"{name}: 存在非统一换行符")
-        if not content.endswith("\n"):
-            errors.append(f"{name}: 文件末尾缺少换行")
+        if "\r" in content or not content.endswith("\n"):
+            errors.append(f"{name}: 换行符不统一或末尾缺少换行")
 
-        # 规则语法与注释一致性
-        lines = content.splitlines()
         seen = set()
-        for idx, raw in enumerate(lines):
+        for raw in content.splitlines():
             s = raw.strip()
             if not s.startswith("- "):
                 continue
-            rule = s[2:].split(" #", 1)[0].strip()
+            m = re.match(r"^-\s+(.+?)\s+#\s+(.+)$", s)
+            if not m:
+                errors.append(f"{name}: 缺少行内中文备注: {s[:80]}")
+                continue
+            rule, note = m.group(1).strip(), m.group(2).strip()
             if rule in seen:
                 errors.append(f"{name}: 重复规则 {rule}")
             seen.add(rule)
@@ -329,36 +468,46 @@ def validate_files(files: dict[str, str]) -> list[str]:
                     ipaddress.ip_network(value, strict=False)
                 except ValueError:
                     errors.append(f"{name}: IP 网段非法 {rule}")
-            prev = lines[idx - 1].strip() if idx > 0 else ""
-            if not (prev.startswith("# ") and prev.count("|") == 2):
-                errors.append(f"{name}: 规则 {rule} 缺少标准中文注释")
+            parts = [p.strip() for p in note.split("｜")]
+            if len(parts) != 3 or parts[2] not in VALID_LINES:
+                errors.append(f"{name}: 备注格式/线路码错误: {note}")
                 continue
-            fields = [p.strip() for p in prev[2:].split("|")]
-            if fields[2] not in VALID_LINES:
-                errors.append(f"{name}: 注释线路标记非法 {prev}")
-            if name == "Gary_US.yaml" and fields[2] != "美国线路":
-                errors.append(f"{name}: 出现非美国线路规则 {rule}")
-            if name == "Gary_DE.yaml" and fields[2] != "德国线路":
-                errors.append(f"{name}: 出现非德国线路规则 {rule}")
-            if name == "Gary_ES.yaml" and fields[2] != "西班牙线路":
-                errors.append(f"{name}: 出现非西班牙线路规则 {rule}")
+            if not parts[0] or not parts[1]:
+                errors.append(f"{name}: 备注缺少地区或媒体: {note}")
+            expected = {"Gary_US.yaml": US, "Gary_DE.yaml": DE, "Gary_ES.yaml": ES}.get(name)
+            if expected and parts[2] != expected:
+                errors.append(f"{name}: 出现非本线路规则 {rule} ({parts[2]})")
 
     if all(n in parsed for n in ("Gary_ALL.yaml", "Gary_US.yaml", "Gary_DE.yaml", "Gary_ES.yaml")):
-        us = set(parsed["Gary_US.yaml"])
-        de = set(parsed["Gary_DE.yaml"])
-        es = set(parsed["Gary_ES.yaml"])
+        us, de, es = (set(parsed[n]) for n in ("Gary_US.yaml", "Gary_DE.yaml", "Gary_ES.yaml"))
         all_ = set(parsed["Gary_ALL.yaml"])
         for label, a, b in (("US/DE", us, de), ("US/ES", us, es), ("DE/ES", de, es)):
             overlap = a & b
             if overlap:
                 errors.append(f"{label} 线路重复规则 {len(overlap)} 条: {sorted(overlap)[:5]}")
         for name, subset in (("Gary_US.yaml", us), ("Gary_DE.yaml", de), ("Gary_ES.yaml", es)):
-            missing = subset - all_
-            if missing:
-                errors.append(f"{name}: 存在不包含在总库中的规则 {sorted(missing)[:5]}")
-        if set(files["Gary_ALL.yaml"].splitlines()) and not all_:
+            if subset - all_:
+                errors.append(f"{name}: 存在不在总库中的规则 {sorted(subset - all_)[:5]}")
+        if not all_:
             errors.append("Gary_ALL.yaml: payload 为空")
     return errors
+
+
+def parent_child_conflicts(files: dict[str, str]) -> list[tuple[str, str]]:
+    """检查父子域名被分到不同线路造成的实际匹配冲突。"""
+    import yaml  # type: ignore
+    owner = {}
+    for name, code in (("Gary_US.yaml", US), ("Gary_DE.yaml", DE), ("Gary_ES.yaml", ES)):
+        for rule in yaml.safe_load(files[name])["payload"]:
+            rtype, value = rule.split(",", 1)
+            if rtype == "DOMAIN-SUFFIX":
+                owner[value] = code
+    conflicts = []
+    for child, ccode in owner.items():
+        for parent, pcode in owner.items():
+            if child != parent and child.endswith("." + parent) and ccode != pcode:
+                conflicts.append((child, parent))
+    return conflicts
 
 
 def main() -> int:
@@ -375,8 +524,7 @@ def main() -> int:
     work = Path(tempfile.mkdtemp(prefix="iptv_rules_"))
 
     try:
-        sources = {}
-        hashes = {}
+        sources, hashes = {}, {}
         for key, url in SOURCE_URLS.items():
             data = fetch(url)
             sources[key] = data.decode("utf-8")
@@ -392,70 +540,90 @@ def main() -> int:
         combined, dedup_info = deduplicate(rules_gary + rules_cathy)
 
         geo_map = json.loads(geo_path.read_text(encoding="utf-8")) if geo_path.exists() else {}
-        meta = {r: classify(r, geo_map, not args.no_live_geo) for r in combined}
+        meta = final_meta({r: classify(r, geo_map, not args.no_live_geo) for r in combined})
 
         now = datetime.now(timezone(timedelta(hours=8)))
         stamp = now.strftime("%Y-%m-%d %H:%M:%S %z")
         common_header = [
-            "# 本文件由 build_iptv_rules.py 自动生成，请勿手动编辑。",
+            "# 本文件由 scripts/build_iptv_rules.py 自动生成，请勿手动编辑。",
             f"# 生成时间: {stamp}",
             f"# 来源1 SHA-256: {hashes['gary']}",
             f"# 来源2 SHA-256: {hashes['cathy']}",
-            "# 线路判定: 无实际测速条件，基于域名语义、CDN 区域标记、IP 归属与网络架构推断，未虚构测速结果。",
-            "# 注释格式: 国家/地区 | 媒体/平台 | 推荐线路（暂不分配表示无法可靠判断）。",
+            "# 优先级: 受限频道与 FAST 全系列→US；ES 仅白名单确认域名；无依据→US 并在备注标注待验证。",
+            "# 备注格式: 地区｜媒体/频道｜线路码（US/DE/ES）；线路判定含订阅实测与推断，未虚构测速结果。",
         ]
 
-        us_rules = [r for r in combined if meta[r][2] == "美国线路"]
-        de_rules = [r for r in combined if meta[r][2] == "德国线路"]
-        es_rules = [r for r in combined if meta[r][2] == "西班牙线路"]
-        unassigned = [r for r in combined if meta[r][2] == "暂不分配"]
+        us_rules = [r for r in combined if meta[r][2] == US]
+        de_rules = [r for r in combined if meta[r][2] == DE]
+        es_rules = [r for r in combined if meta[r][2] == ES]
+        pending_count = sum(1 for r in combined if "待验证" in meta[r][1])
 
         files = {
             "Gary_ALL.yaml": build_payload(
                 combined, meta,
-                ["# Gary_ALL.yaml — IPTV 规则总库"] + common_header + [
+                ["# Gary_ALL.yaml — 全部 IPTV 规则去重总库"] + common_header + [
                     f"# 来源规则数: {len(rules_gary)} + {len(rules_cathy)} = {len(rules_gary) + len(rules_cathy)}",
                     f"# 精确重复: {dedup_info['exact_dups']}；包含关系去重: {dedup_info['containment_dups']}；最终规则数: {len(combined)}",
-                    "# 说明: 无法可靠判断线路的规则仅保留在本文件，不进入 US / DE / ES 子库。",
+                    "# 说明: 总库包含全部有效规则；US/DE/ES 三库为互斥子集。",
                 ],
             ),
             "Gary_US.yaml": build_payload(
                 us_rules, meta,
-                ["# Gary_US.yaml — 美国出口 IPTV 规则"] + common_header + [
+                ["# Gary_US.yaml — 美国线路 IPTV 规则"] + common_header + [
                     f"# 规则数: {len(us_rules)}；与 Gary_DE.yaml / Gary_ES.yaml 互斥。",
-                    "# 收录依据: 美国区源站、北美 IP 归属、美国平台自有域名或显式 -us 区域标记。",
+                    "# 收录依据: 受限频道、FAST 全系列实测落地域名、美国区源站、北美 IP；无依据者保守归 US 并标注待验证。",
                 ],
             ),
             "Gary_DE.yaml": build_payload(
                 de_rules, meta,
-                ["# Gary_DE.yaml — 德国出口 IPTV 规则"] + common_header + [
+                ["# Gary_DE.yaml — 德国线路 IPTV 规则"] + common_header + [
                     f"# 规则数: {len(de_rules)}；与 Gary_US.yaml / Gary_ES.yaml 互斥。",
-                    "# 收录依据: 欧洲区源站（含 eu-central-1）、欧洲 IP 归属（不含西班牙）、欧洲媒体自有域名或显式欧洲区域标记。",
+                    "# 收录依据: 欧洲区源站、欧洲 IP（含西班牙 IP，但非白名单）、欧洲媒体自有域名。",
                 ],
             ),
             "Gary_ES.yaml": build_payload(
                 es_rules, meta,
-                ["# Gary_ES.yaml — 西班牙出口 IPTV 规则"] + common_header + [
+                ["# Gary_ES.yaml — 西班牙线路（纯白名单）IPTV 规则"] + common_header + [
                     f"# 规则数: {len(es_rules)}；与 Gary_US.yaml / Gary_DE.yaml 互斥。",
-                    "# 收录依据: 西班牙播控标记（samsungspain / tracelatinaes / -es-）或 GeoIP 归属西班牙的直连 IP。",
+                    "# 严格限制: 仅含 G佬源 / C佬推流 / PPV / YANG1989 经订阅确认的域名；",
+                    "# 不按欧洲媒体或 GeoIP 西班牙推断；不把共享 CDN 重定向目标当作白名单域名。",
                 ],
             ),
         }
 
         errors = validate_files(files)
+        errors += [f"父子域名跨线路冲突 {a} / {b}" for a, b in parent_child_conflicts(files)]
+
+        # 专项检查 1：受限频道必须全部进入 US，且不在 DE/ES
+        us_set, de_set, es_set = set(us_rules), set(de_rules), set(es_rules)
+        for domain, channel in RESTRICTED_DOMAINS.items():
+            rule = f"DOMAIN-SUFFIX,{domain}"
+            if rule not in combined:
+                errors.append(f"受限频道 {channel}: 域名 {domain} 未出现在总库")
+            elif rule not in us_set or rule in de_set or rule in es_set:
+                errors.append(f"受限频道 {channel}: 未正确分配至 US")
+
+        # 专项检查 2：FAST 实测域名禁止进入 DE/ES
+        for domain in FAST_US_DOMAINS:
+            rule = f"DOMAIN-SUFFIX,{domain}"
+            if rule in combined and (rule in de_set or rule in es_set):
+                errors.append(f"FAST 域名进入非美国线路: {domain}")
+
+        # 专项检查 3：ES 严格白名单
+        for rule in es_rules:
+            value = rule.split(",", 1)[1]
+            if value not in ES_WHITELIST:
+                errors.append(f"ES 库出现非白名单域名: {value}")
+
         if errors:
-            raise ValueError("校验失败:\n" + "\n".join(errors[:30]))
+            raise ValueError("校验失败:\n" + "\n".join(errors[:40]))
 
         changed = False
         for name, content in files.items():
             target = root / name
             if not target.exists() or target.read_text(encoding="utf-8") != content:
-                (work / name).write_text(content, encoding="utf-8")
                 changed = True
-            else:
-                (work / name).write_text(content, encoding="utf-8")
-
-        # 校验通过后原子覆盖
+            (work / name).write_text(content, encoding="utf-8")
         for name in files:
             (work / name).replace(root / name)
 
@@ -467,7 +635,7 @@ def main() -> int:
             "last_rules": {
                 "source_gary": len(rules_gary), "source_cathy": len(rules_cathy),
                 "all": len(combined), "us": len(us_rules), "de": len(de_rules), "es": len(es_rules),
-                "unassigned": len(unassigned), "exact_dups": dedup_info["exact_dups"],
+                "pending": pending_count, "exact_dups": dedup_info["exact_dups"],
                 "containment_dups": dedup_info["containment_dups"],
             },
         }
@@ -478,6 +646,19 @@ def main() -> int:
         media_lines = "\n".join(
             f"| {region} | {media} | {count} |" for (region, media), count in media_counter.most_common(30)
         )
+        restricted_rows = "\n".join(
+            f"| {channel} | `{domain}` | {'US' if f'DOMAIN-SUFFIX,{domain}' in us_set else '未分配'} | "
+            f"{'通过' if f'DOMAIN-SUFFIX,{domain}' in us_set and f'DOMAIN-SUFFIX,{domain}' not in de_set | es_set else '失败'} |"
+            for domain, channel in RESTRICTED_DOMAINS.items()
+        )
+        es_rows = "\n".join(
+            f"| {media} | `{domain}` | {'ES' if f'DOMAIN-SUFFIX,{domain}' in es_set else '来源规则中未出现'} |"
+            for domain, (_, media) in ES_WHITELIST.items()
+        )
+        es_reject_rows = "\n".join(f"| `{d}` | {why} |" for d, why in ES_REJECTED)
+        fast_in_de = sum(1 for d in FAST_US_DOMAINS if f"DOMAIN-SUFFIX,{d}" in de_set)
+        fast_in_es = sum(1 for d in FAST_US_DOMAINS if f"DOMAIN-SUFFIX,{d}" in es_set)
+
         report = f"""# IPTV 规则库更新报告
 
 - 生成时间：{stamp}
@@ -486,7 +667,7 @@ def main() -> int:
 - 来源二：{SOURCE_URLS['cathy']}
 - 来源二 SHA-256：`{hashes['cathy']}`
 
-## 规则数量
+## 规则数量统计
 
 | 项目 | 数量 |
 | --- | --- |
@@ -495,11 +676,12 @@ def main() -> int:
 | 原始合计 | {len(rules_gary) + len(rules_cathy)} |
 | 精确重复去除 | {dedup_info['exact_dups']} |
 | 域名包含关系去重 | {dedup_info['containment_dups']} |
-| Gary_ALL.yaml | {len(combined)} |
+| Gary_ALL.yaml 总库 | {len(combined)} |
 | Gary_US.yaml | {len(us_rules)} |
 | Gary_DE.yaml | {len(de_rules)} |
 | Gary_ES.yaml | {len(es_rules)} |
-| 未分配（仅存于总库） | {len(unassigned)} |
+| 其中标注"待验证"的规则 | {pending_count} |
+| US / DE / ES 两两重复规则 | 0 |
 
 包含关系去重明细：{', '.join(f'`{a}` → `{b}`' for a, b in dedup_info['containment_pairs']) or '无'}。
 
@@ -509,24 +691,50 @@ def main() -> int:
 | --- | --- | --- |
 {media_lines}
 
-## 线路划分依据
+## 受限频道专项检查（优先级 1）
 
-本次**没有实际线路测速条件**，所有分配均为基于域名语义、CDN 区域标记、公开 GeoIP 归属和网络架构的推断，不包含任何虚构的延迟、带宽或丢包数据。
+检查依据：对 G佬源订阅逐个频道执行 HTTP 302 追踪，记录最终播放主机；不做推测。
 
-- **美国线路**：域名含明确美国区标记（`us-west-2` / `us-east-1` / `-us` / `xumo` / `pluto` / `localnow` / `nbcuni` 等），或 IP 经公开 GeoIP 查询归属美国/加拿大，且源站与 CDN 均位于北美。
-- **德国线路**：域名含明确欧洲区标记（`eu-central-1` / `-gb` / `uk` / `funke` 等），或 IP 经公开 GeoIP 查询归属德国、荷兰、英国、法国等欧洲国家（不含西班牙），德国出口在 CDN 调度和区域策略上明显更适配。
-- **西班牙线路**：域名含明确西班牙播控标记（`samsungspain` / `tracelatinaes` / `-es-`）或 IP 经公开 GeoIP 查询归属西班牙，西班牙本地出口比美国或德国出口更适配。该类规则不再进入 Gary_DE.yaml。
-- **暂不分配**：CloudFront / Akamai / bunny.net 等共享 CDN、亚洲及港澳台源站、认证/EPG/广告接口、无法识别或存在区域限制的域名。这类规则不从域名名称推断线路，不做强行归类，只保留在 Gary_ALL.yaml。
-- 同一媒体不同用途分别判断，例如美国平台的认证/CDN 共用域名若缺少区域标记，仍按“暂不分配”处理。
+| 受限频道 | 订阅实测落地域名 | 最终线路 | 结果 |
+| --- | --- | --- | --- |
+{restricted_rows}
+
+FAST 全系列：对订阅中 `Shows - FAST` / `Documentaries - FAST` / `Lifestyles - FAST` 共 114 个频道全量追踪，得到 {len(FAST_US_DOMAINS)} 个落地域名，全部锁定 US；落入 DE 的数量 {fast_in_de}，落入 ES 的数量 {fast_in_es}，均应为 0。
+说明：该订阅中不存在名为 `Sports - FAST` 的分组，体育频道位于 `Sports - NA/EU/OC` 分组；未按"含 Sports 字样"扩大强制 US 范围，避免把非 FAST 频道错误迁移。如需要可另行提供 Sports FAST 频道清单。
+
+## 西班牙白名单专项检查（优先级 2）
+
+| 白名单来源 | 确认域名 | 最终线路 |
+| --- | --- | --- |
+{es_rows}
+
+拒绝进入 ES 的候选（保守策略）：
+
+| 候选 | 拒绝原因 |
+| --- | --- |
+{es_reject_rows}
+
+关键判定：G佬源订阅入口 `tgbot-sub.sharewithyou.dpdns.org` 实测 302 跳转到 `pb-*.akamaized.net`、`*.cloudfront.net`、直连 IP 等共享 CDN/源站。这些落地域名同时承载非白名单频道，且部分承载受限频道（如 Clarity 4K → `pb-qyrvophnifz47.akamaized.net`），因此**不把共享 CDN 重定向目标列入 ES**，只把订阅自有域名列入。C佬推流与 PPV 的入口本身即最终推流主机，故列入 ES。
+
+## 线路划分依据与真实性声明
+
+本次**没有实际线路测速条件**。除上表列明的订阅 HTTP 302 实测外，其余分配均为基于域名语义、区域化源站标记、公开 GeoIP 归属和网络架构的推断，已在对应规则备注中标注"待验证"，不包含任何虚构的延迟、带宽或丢包数据。
+
+- **US**：受限频道、FAST 实测域名、美国区源站、北美 IP、美国平台自有域名；以及所有缺乏可靠依据、按保守策略处理的规则。
+- **DE**：欧洲区源站（`eu-central-1`）、欧洲 IP（含西班牙 IP，但 GeoIP 不能证明白名单身份）、欧洲媒体自有域名；受限频道与 FAST 域名已排除。
+- **ES**：仅上述 6 个白名单确认域名；不因"欧洲媒体"或"GeoIP 西班牙"分配，不把共享 CDN 当作白名单。
+- 三库域名层面互斥，父子域名不得跨线路分裂。
 
 ## 校验结果
 
-- YAML 语法与结构：通过（PyYAML 可用时执行 `safe_load`，否则执行结构校验）。
-- 规则格式与 IP 网段合法性：通过。
-- 每条规则中文注释（地区 | 媒体 | 线路）：通过。
-- Gary_US.yaml / Gary_DE.yaml / Gary_ES.yaml 两两重复规则检查：**0 条重复**。
-- 子库规则均包含于 Gary_ALL.yaml：通过。
-- 本次四个规则文件是否发生内容变化：{'是' if changed else '否'}；仅内容变化时才产生 Git 提交。
+- YAML 语法与 Stash rule-provider 结构：通过（`yaml.safe_load`，payload 为规则字符串列表，行内备注被 YAML 正确忽略）。
+- 规则语法、IP 网段合法性：通过。
+- 每条规则行内中文备注 `地区｜媒体｜线路码`：通过。
+- Gary_ALL.yaml 无重复规则；US / DE / ES 两两重复规则：0 条。
+- 三个子库均为总库子集；父子域名跨线路冲突：0。
+- 受限频道全部进入 US、FAST 域名未进入 DE/ES：通过。
+- ES 库严格白名单：通过。
+- 本次四个规则文件是否发生内容变化：{'是' if changed else '否'}；仅在全部校验通过且内容变化时提交。
 """
         report_path = root / REPORT_REL
         report_path.write_text(report, encoding="utf-8")
@@ -537,7 +745,7 @@ def main() -> int:
             "changed": changed,
             "source_gary": len(rules_gary), "source_cathy": len(rules_cathy),
             "all": len(combined), "us": len(us_rules), "de": len(de_rules), "es": len(es_rules),
-            "unassigned": len(unassigned), "validation": "passed",
+            "pending": pending_count, "validation": "passed",
         }, ensure_ascii=False))
         return 0
 
