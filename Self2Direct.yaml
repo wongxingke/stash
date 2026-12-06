@@ -1,9 +1,38 @@
 payload:
-  - +.svip.czzyplay.com #厂长资源
-  - +.jimxtc.com
-  - +.ffzy-online6.com
-  - +.tv.piqy.top #闲鱼IPTV
-  - +.stluma.com #拾光Emby
-  - +.catbox.moe 
-  - +.c-net.org
-  - +.uguu.se
+  - DOMAIN-SUFFIX,svip.czzyplay.com #厂长资源
+  - DOMAIN-SUFFIX,jimxtc.com
+  - DOMAIN-SUFFIX,ffzy-online6.com
+  - DOMAIN-SUFFIX,tv.piqy.top #闲鱼IPTV
+  - DOMAIN-SUFFIX,stluma.com #拾光Emby
+  - DOMAIN-SUFFIX,catbox.moe
+  - DOMAIN-SUFFIX,c-net.org
+  - DOMAIN-SUFFIX,uguu.se
+  
+  # Airport Security Protection
+  # IMAP
+  - DST-PORT,143
+  - DST-PORT,993
+  # SMTP
+  - DST-PORT,25
+  - DST-PORT,465
+  - DST-PORT,587
+  # POP3
+  - DST-PORT,110
+  - DST-PORT,995
+  # FTP
+  - DST-PORT,20
+  - DST-PORT,21
+  # SSH
+  - DST-PORT,22
+  # BT/PT Traffic - Direct
+  - DST-PORT,6881
+  - DST-PORT,6882
+  - DST-PORT,6883
+  - DST-PORT,6884
+  - DST-PORT,6885
+  - DST-PORT,6886
+  - DST-PORT,6887
+  - DST-PORT,6888
+  - DST-PORT,6889
+  - DST-PORT,51413
+  - DST-PORT,16881
