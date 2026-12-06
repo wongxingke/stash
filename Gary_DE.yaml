@@ -1,12 +1,12 @@
 # Gary_DE.yaml — 德国出口 IPTV 规则
 # 本文件由 build_iptv_rules.py 自动生成，请勿手动编辑。
-# 生成时间: 2026-12-06 19:38:02 +0800
+# 生成时间: 2026-12-06 19:49:05 +0800
 # 来源1 SHA-256: cf6f341f674a7b4dbc60343c19889cac360f56622ec6f4a8298691cd48e1422f
 # 来源2 SHA-256: 83ebb163066edb8922d21f50b3f26fc82ebf41850a28bd3953b4dd0528cedfb9
 # 线路判定: 无实际测速条件，基于域名语义、CDN 区域标记、IP 归属与网络架构推断，未虚构测速结果。
 # 注释格式: 国家/地区 | 媒体/平台 | 推荐线路（暂不分配表示无法可靠判断）。
-# 规则数: 167；与 Gary_US.yaml 互斥。
-# 收录依据: 欧洲区源站（含 eu-central-1）、欧洲 IP 归属、欧洲媒体自有域名或显式欧洲区域标记。
+# 规则数: 162；与 Gary_US.yaml / Gary_ES.yaml 互斥。
+# 收录依据: 欧洲区源站（含 eu-central-1）、欧洲 IP 归属（不含西班牙）、欧洲媒体自有域名或显式欧洲区域标记。
 payload:
   # 德国 | AWS MediaTailor（法兰克福区） | 德国线路
   - DOMAIN-SUFFIX,3b2e4bb903c844b19644082fd2c9c096.mediatailor.eu-central-1.amazonaws.com
@@ -26,8 +26,6 @@ payload:
   - DOMAIN-SUFFIX,amg01076-amg01076c19-samsung-gb-6683.playouts.now.amagi.tv
   # 英国 | Amagi / Samsung TV Plus UK | 德国线路
   - DOMAIN-SUFFIX,amg01076-lightningintern-gbnews-samsunguk-0lu52.amagi.tv
-  # 西班牙 | Amagi / Samsung TV Plus ES | 德国线路
-  - DOMAIN-SUFFIX,amg01131-tracetv-tracelatinaes-samsungspain-d7byg.amagi.tv
   # 英国 | Amagi / Samsung TV Plus UK | 德国线路
   - DOMAIN-SUFFIX,amg01131-tracetv-traceurbanuk-samsunguk-6r213.amagi.tv
   # 英国 | Amagi / Samsung TV Plus UK | 德国线路
@@ -104,8 +102,6 @@ payload:
   - IP-CIDR,41.180.140.146/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,45.139.122.199/32
-  # 西班牙 | IP 直连（欧洲节点） | 德国线路
-  - IP-CIDR,45.155.226.24/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,46.249.110.160/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
@@ -248,10 +244,6 @@ payload:
   - IP-CIDR,148.224.26.151/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,161.129.60.242/32
-  # 西班牙 | IP 直连（欧洲节点） | 德国线路
-  - IP-CIDR,172.110.219.253/32
-  # 西班牙 | IP 直连（欧洲节点） | 德国线路
-  - IP-CIDR,172.110.219.254/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,181.233.125.146/32
   # 荷兰 | IP 直连（欧洲节点） | 德国线路
@@ -318,8 +310,6 @@ payload:
   - IP-CIDR,194.59.155.235/32
   # 德国 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,194.59.155.243/32
-  # 西班牙 | IP 直连（欧洲节点） | 德国线路
-  - IP-CIDR,194.76.0.50/32
   # 德国 | IP 直连（欧洲节点） | 德国线路
   - IP-CIDR,212.23.200.146/32
   # 德国 | IP 直连（欧洲节点） | 德国线路
