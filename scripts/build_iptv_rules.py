@@ -4,21 +4,22 @@
 
 线路优先级（严格按需求执行）：
 1. 频道观看限制：Clarity 4K、Bloomberg TV 4K、ABC News Live/AU、USA TODAY、
-   Yahoo Finance、RT RU、FAST 全系列 —— 强制美国线路，禁止德国/西班牙。
-2. 西班牙白名单：只有 G佬源 / C佬推流 / NBA Q佬推流 / YANG1989 / PPV 中
-   **经订阅实测确认**的域名才进入 Gary_ES.yaml。禁止按"欧洲媒体"或"GeoIP 西班牙"
-   推断西班牙线路。无法确认的一律不进 ES。
+   Yahoo Finance、RT RU、FAST 全系列 —— 强制美国线路，禁止德国线路。
+2. 西班牙线路：按用户后续明确要求，**不再以白名单作为准入条件**，
+   只按"西班牙域名"或"西班牙 IP"判定。白名单身份既不是充分条件也不是必要条件。
 3. 网络地域特征：按区域化源站标记、公开 GeoIP、CDN 归属推断。
 4. 无依据规则：保守归美国线路，备注标注"待验证"。
 
+西班牙域名判定标准：
+- ccTLD `.es` / `*.es`（如 foo.es、foo.com.es）
+- 明确西班牙播控标记：samsungspain、tracelatinaes、-es-
+西班牙 IP 判定标准：公开 GeoIP 的 country_code 为 ES（本地 data/ip_geo.json，
+该文件由公开 GeoIP 实测结果固化，不伪造）。
+
 依据来源：
 - 两个原始规则库（唯一规则来源，不创造新域名）。
-- 三个白名单订阅的实际 HTTP 302 追踪（2026-12-06 实测）：
-  G佬源 https://tgbot-sub.sharewithyou.dpdns.org/sub?token=...
-  C佬推流 http://events.waastudios.dpdns.org:8877/sub/.../playlist.m3u
-  PPV https://ppv.1688848.xyz/ppv.m3u
-- 追踪结论：G佬源入口 302 到共享 CDN（pb-*.akamaized.net / cloudfront / 直连 IP），
-  这些共享 CDN 不作为西班牙线路依据；C佬与 PPV 的入口本身即实际推流主机。
+- 2026-12-06 对白名单订阅做过 HTTP 302 追踪，用于受限频道与 FAST 域名判定；
+  该追踪结果不再用于 ES 准入。
 - 没有真实测速数据；所有非实测分配都明确标注"待验证"，不虚构测速结果。
 """
 
@@ -157,27 +158,22 @@ FAST_US_DOMAINS = {
     "wurlgameshownetwork.global.transmit.live",
 }
 
-# --- 优先级 2：西班牙白名单确认域名 ---
-# 说明：G佬源入口会 302 到共享 CDN，那些 CDN 不是白名单域名，不得进 ES；
-# C佬推流与 PPV 的入口实测即最终推流主机；YANG1989 为确认白名单来源自有域名。
-# nba.3691065.site 虽在来源规则中，但实测根路径 404、无法确认属于 Q佬推流，
-# 按保守策略不进入 ES（在报告中列为拒绝项）。
-ES_WHITELIST = {
-    "tgbot-sub.sharewithyou.dpdns.org": ("全球", "G佬源订阅入口（白名单确认）"),
-    "events.waastudios.dpdns.org": ("全球", "C佬推流（白名单确认）"),
-    "ppv.1688848.xyz": ("全球", "PPV 推流（白名单确认）"),
-    "epg.yang-1989.xyz": ("全球", "YANG1989 EPG（白名单确认）"),
-    "iptv.yang-1989.xyz": ("全球", "YANG1989 IPTV（白名单确认）"),
-    "migu.yang-1989.xyz": ("全球", "YANG1989 咪咕（白名单确认）"),
-}
-ES_REJECTED = [
-    ("amg01131-tracetv-tracelatinaes-samsungspain-d7byg.amagi.tv", "Amagi 西班牙播控，不属于任何白名单推流来源"),
-    ("45.155.226.24/32", "GeoIP 西班牙，但无法确认属于白名单来源"),
-    ("172.110.219.253/32", "GeoIP 西班牙，但无法确认属于白名单来源"),
-    ("172.110.219.254/32", "GeoIP 西班牙，但无法确认属于白名单来源"),
-    ("194.76.0.50/32", "GeoIP 西班牙，但无法确认属于白名单来源"),
-    ("nba.3691065.site", "来源规则中存在，但实测根路径 404，无法确认属于 Q佬推流"),
-]
+# --- 优先级 2：西班牙线路判定（只看域名/IP 是否属于西班牙） ---
+# 白名单身份不再参与判定：G佬源、C佬推流、PPV、YANG1989 等订阅域名本身
+# 不是西班牙域名/IP，按新规则一律不进 Gary_ES.yaml（仍保留在 ALL 中）。
+ES_DOMAIN_MARKERS = ("samsungspain", "tracelatinaes", "-es-")
+
+
+def is_spanish_domain(value: str) -> bool:
+    """按域名本身判定是否属于西班牙：.es / *.es 或明确西班牙播控标记。"""
+    d = value.lower().lstrip(".")
+    return d.endswith(".es") or any(marker in d for marker in ES_DOMAIN_MARKERS)
+
+
+def is_spanish_ip(value: str, geo_map: dict) -> bool:
+    ip = value.split("/")[0]
+    info = geo_map.get(ip) or {}
+    return (info.get("code") or "").upper() == "ES"
 
 # 国家/地区代码 → 中文名
 COUNTRY_CN = {
@@ -218,7 +214,7 @@ DOMAIN_PATTERNS = [
     (r"tiktokcdn-us\.com$", "美国", "TikTok CDN（美国节点）", US, "域名显式标记 -us"),
     (r"tiktok", "全球", "TikTok", PENDING, "共享 CDN，区域不明"),
     (r"amg[0-9]+.*(?:samsung(?:uk|gb)|-gb-|samsunguk)", "英国", "Amagi / Samsung TV Plus UK", DE, "英国播控标记；若在 FAST 实测名单则优先归 US"),
-    (r"amg[0-9]+.*(?:samsungspain|tracelatinaes|-es-)", "西班牙", "Amagi / 西班牙 FAST", DE, "西班牙地域媒体，但非白名单来源，禁止进 ES"),
+    (r"amg[0-9]+.*(?:samsungspain|tracelatinaes|-es-)", "西班牙", "Amagi / 西班牙 FAST", ES, "西班牙域名标记"),
     (r"amg[0-9]+.*samsung-in-|-in-", "印度", "Amagi / Samsung TV Plus IN", PENDING, "印度播控标记，出口未验证"),
     (r"amg[0-9]+.*(?:lgus|lg-us|-us-|xumo-us|usatodaynews)", "美国", "Amagi / Xumo 美国 FAST", US, "域名含美国播控标记"),
     (r"amg[0-9]+.*(?:lgca|-ca-)", "加拿大", "Amagi / 加拿大 FAST", US, "北美播控标记"),
@@ -226,7 +222,7 @@ DOMAIN_PATTERNS = [
     (r"amg[0-9]+.*-trt", "土耳其", "Amagi / TRT", PENDING, "土耳其内容，区域限制不明"),
     (r"samsung(?:uk|gb)|-uk\.a\.run\.app$|-gb(?:-|news)", "英国", "Amagi / 英国 FAST 频道", DE, "域名显式英国播控标记"),
     (r"usatodaynews|samsungus|-lgus(?:-|$)", "美国", "Amagi / 美国 FAST 频道", US, "域名显式美国播控标记"),
-    (r"samsungspain|tracelatinaes|-es-|\.es$", "西班牙", "Amagi / 西班牙 FAST 频道", DE, "西班牙媒体但非白名单，按欧洲线路归类"),
+    (r"samsungspain|tracelatinaes|-es-|\.es$", "西班牙", "西班牙域名/ccTLD", ES, "域名属于西班牙"),
     (r"(?:\.amagi\.tv|amagi\.tv)", "未知", "Amagi 云端播控", PENDING, "共享播控平台，无明确区域标记"),
     (r"funke\.video$", "德国", "Funke（德国电视平台）", DE, "德国媒体自有 CDN"),
     (r"dwamdstream", "德国", "Deutsche Welle", DE, "德国国际广播源站"),
@@ -365,9 +361,8 @@ def classify(rule: str, geo_map: dict, allow_live_geo: bool) -> tuple[str, str, 
             return "美国", f"{channel}（受限频道·订阅实测落地域名）", US, "订阅 302 实测，优先级 1"
         if domain in FAST_US_DOMAINS:
             return "美国", "FAST 全系列频道（订阅实测落地域名）", US, "114 个 FAST 频道 302 实测，优先级 1"
-        if domain in ES_WHITELIST:
-            region, media = ES_WHITELIST[domain]
-            return region, media, ES, "白名单来源确认，优先级 2"
+        if is_spanish_domain(domain):
+            return "西班牙", "西班牙域名（.es 或西班牙播控标记）", ES, "按域名本身判定，优先级 2"
 
         if domain in DOMAIN_OVERRIDES:
             region, media, line = DOMAIN_OVERRIDES[domain]
@@ -386,9 +381,10 @@ def classify(rule: str, geo_map: dict, allow_live_geo: bool) -> tuple[str, str, 
         country = COUNTRY_CN.get(code, info.get("country") or "未知")
         if code in US_CODES:
             return country, "IP 直连（北美节点）", US, "公开 GeoIP 归属北美"
+        if code == "ES":
+            return country, "IP 直连（西班牙节点）", ES, "公开 GeoIP 归属西班牙，优先级 2"
         if code in EU_CODES:
-            # 含西班牙 IP：GeoIP 不能证明白名单身份，禁止进 ES；按欧洲线路归类。
-            return country, "IP 直连（欧洲节点·非白名单确认）", DE, "公开 GeoIP 归属欧洲，不满足 ES 白名单"
+            return country, "IP 直连（欧洲节点）", DE, "公开 GeoIP 归属欧洲"
         return country, "IP 直连（非美欧节点）", PENDING, "公开 GeoIP 归属非美欧或查询失败"
 
     return "未知", "待验证", PENDING, "不支持的规则类型"
@@ -549,7 +545,7 @@ def main() -> int:
             f"# 生成时间: {stamp}",
             f"# 来源1 SHA-256: {hashes['gary']}",
             f"# 来源2 SHA-256: {hashes['cathy']}",
-            "# 优先级: 受限频道与 FAST 全系列→US；ES 仅白名单确认域名；无依据→US 并在备注标注待验证。",
+            "# 优先级: 受限频道与 FAST 全系列→US；ES 仅按西班牙域名/IP 判定；无依据→US 并在备注标注待验证。",
             "# 备注格式: 地区｜媒体/频道｜线路码（US/DE/ES）；线路判定含订阅实测与推断，未虚构测速结果。",
         ]
 
@@ -578,15 +574,15 @@ def main() -> int:
                 de_rules, meta,
                 ["# Gary_DE.yaml — 德国线路 IPTV 规则"] + common_header + [
                     f"# 规则数: {len(de_rules)}；与 Gary_US.yaml / Gary_ES.yaml 互斥。",
-                    "# 收录依据: 欧洲区源站、欧洲 IP（含西班牙 IP，但非白名单）、欧洲媒体自有域名。",
+                    "# 收录依据: 欧洲区源站、欧洲 IP（不含西班牙 IP）、欧洲媒体自有域名。",
                 ],
             ),
             "Gary_ES.yaml": build_payload(
                 es_rules, meta,
-                ["# Gary_ES.yaml — 西班牙线路（纯白名单）IPTV 规则"] + common_header + [
+                ["# Gary_ES.yaml — 西班牙线路 IPTV 规则（仅西班牙域名/IP）"] + common_header + [
                     f"# 规则数: {len(es_rules)}；与 Gary_US.yaml / Gary_DE.yaml 互斥。",
-                    "# 严格限制: 仅含 G佬源 / C佬推流 / PPV / YANG1989 经订阅确认的域名；",
-                    "# 不按欧洲媒体或 GeoIP 西班牙推断；不把共享 CDN 重定向目标当作白名单域名。",
+                    "# 判定标准: 域名后缀 .es / 西班牙播控标记（samsungspain / tracelatinaes / -es-），",
+                    "# 或公开 GeoIP country_code=ES 的直连 IP。白名单身份不参与判定。",
                 ],
             ),
         }
@@ -609,11 +605,26 @@ def main() -> int:
             if rule in combined and (rule in de_set or rule in es_set):
                 errors.append(f"FAST 域名进入非美国线路: {domain}")
 
-        # 专项检查 3：ES 严格白名单
+        # 专项检查 3：ES 库每条必须是西班牙域名或西班牙 IP
         for rule in es_rules:
-            value = rule.split(",", 1)[1]
-            if value not in ES_WHITELIST:
-                errors.append(f"ES 库出现非白名单域名: {value}")
+            rtype, value = rule.split(",", 1)
+            if rtype in ("IP-CIDR", "IP-CIDR6"):
+                if not is_spanish_ip(value, geo_map):
+                    errors.append(f"ES 库出现非西班牙 IP: {value}")
+            elif not is_spanish_domain(value):
+                errors.append(f"ES 库出现非西班牙域名: {value}")
+
+        # 反向检查：总库中所有西班牙域名/IP 必须全部进入 ES（受限频道/FAST 优先规则除外）
+        missing_es = []
+        for rule in combined:
+            rtype, value = rule.split(",", 1)
+            spanish = (rtype in ("IP-CIDR", "IP-CIDR6") and is_spanish_ip(value, geo_map)) or (
+                rtype in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD") and is_spanish_domain(value)
+            )
+            if spanish and rule in us_set | de_set:
+                missing_es.append(rule)
+        if missing_es:
+            errors.append(f"西班牙域名/IP 未进入 ES: {missing_es[:10]}")
 
         if errors:
             raise ValueError("校验失败:\n" + "\n".join(errors[:40]))
@@ -652,10 +663,19 @@ def main() -> int:
             for domain, channel in RESTRICTED_DOMAINS.items()
         )
         es_rows = "\n".join(
-            f"| {media} | `{domain}` | {'ES' if f'DOMAIN-SUFFIX,{domain}' in es_set else '来源规则中未出现'} |"
-            for domain, (_, media) in ES_WHITELIST.items()
+            f"| `{r.split(',', 1)[1]}` | {meta[r][1]} | ES |"
+            for r in sorted(es_rules, key=rule_sort_key)
         )
-        es_reject_rows = "\n".join(f"| `{d}` | {why} |" for d, why in ES_REJECTED)
+        # 仅用于报告说明：此前按白名单进入 ES、但按新标准不属于西班牙域名/IP 的域名。
+        former_es_domains = [
+            "tgbot-sub.sharewithyou.dpdns.org", "events.waastudios.dpdns.org",
+            "ppv.1688848.xyz", "epg.yang-1989.xyz", "iptv.yang-1989.xyz",
+            "migu.yang-1989.xyz",
+        ]
+        former_es_rows = "\n".join(
+            f"| `{d}` | {'US' if f'DOMAIN-SUFFIX,{d}' in us_set else 'DE' if f'DOMAIN-SUFFIX,{d}' in de_set else '仅总库'} | 非西班牙域名/IP |"
+            for d in former_es_domains
+        )
         fast_in_de = sum(1 for d in FAST_US_DOMAINS if f"DOMAIN-SUFFIX,{d}" in de_set)
         fast_in_es = sum(1 for d in FAST_US_DOMAINS if f"DOMAIN-SUFFIX,{d}" in es_set)
 
@@ -702,27 +722,34 @@ def main() -> int:
 FAST 全系列：对订阅中 `Shows - FAST` / `Documentaries - FAST` / `Lifestyles - FAST` 共 114 个频道全量追踪，得到 {len(FAST_US_DOMAINS)} 个落地域名，全部锁定 US；落入 DE 的数量 {fast_in_de}，落入 ES 的数量 {fast_in_es}，均应为 0。
 说明：该订阅中不存在名为 `Sports - FAST` 的分组，体育频道位于 `Sports - NA/EU/OC` 分组；未按"含 Sports 字样"扩大强制 US 范围，避免把非 FAST 频道错误迁移。如需要可另行提供 Sports FAST 频道清单。
 
-## 西班牙白名单专项检查（优先级 2）
+## 西班牙域名/IP 专项检查（优先级 2）
 
-| 白名单来源 | 确认域名 | 最终线路 |
+判定标准已按最新要求调整：**只看域名/IP 是否属于西班牙**，白名单身份既不是充分条件也不是必要条件。
+
+- 西班牙域名：`.es` / `*.es` ccTLD，或含 `samsungspain` / `tracelatinaes` / `-es-` 播控标记。
+- 西班牙 IP：公开 GeoIP `country_code = ES` 的直连 IP（本地 `data/ip_geo.json` 固化实测结果）。
+
+### 进入 Gary_ES.yaml 的规则（共 {len(es_rules)} 条）
+
+| 域名/IP | 判定依据 | 线路 |
 | --- | --- | --- |
 {es_rows}
 
-拒绝进入 ES 的候选（保守策略）：
+### 已移出 ES 的订阅域名（非西班牙域名/IP，仅作说明）
 
-| 候选 | 拒绝原因 |
-| --- | --- |
-{es_reject_rows}
+| 域名 | 当前线路 | 移出原因 |
+| --- | --- | --- |
+{former_es_rows}
 
-关键判定：G佬源订阅入口 `tgbot-sub.sharewithyou.dpdns.org` 实测 302 跳转到 `pb-*.akamaized.net`、`*.cloudfront.net`、直连 IP 等共享 CDN/源站。这些落地域名同时承载非白名单频道，且部分承载受限频道（如 Clarity 4K → `pb-qyrvophnifz47.akamaized.net`），因此**不把共享 CDN 重定向目标列入 ES**，只把订阅自有域名列入。C佬推流与 PPV 的入口本身即最终推流主机，故列入 ES。
+说明：这些域名虽属 G佬源 / C佬推流 / PPV / YANG1989 等订阅来源，但域名本身不是西班牙域名，也不是西班牙 IP。按新规则不得占用西班牙线路，已改由美国线路承载（仍保留在 ALL 总库中）。受限频道与 FAST 实测域名仍优先走美国线路；当前西班牙域名/IP 与这两类无交集。
 
 ## 线路划分依据与真实性声明
 
-本次**没有实际线路测速条件**。除上表列明的订阅 HTTP 302 实测外，其余分配均为基于域名语义、区域化源站标记、公开 GeoIP 归属和网络架构的推断，已在对应规则备注中标注"待验证"，不包含任何虚构的延迟、带宽或丢包数据。
+本次**没有实际线路测速条件**。除受限频道与 FAST 的订阅 HTTP 302 实测、以及公开 GeoIP 归属数据外，其余分配均为基于域名语义、区域化源站标记和网络架构的推断，已在对应规则备注中标注"待验证"，不包含任何虚构的延迟、带宽或丢包数据。
 
-- **US**：受限频道、FAST 实测域名、美国区源站、北美 IP、美国平台自有域名；以及所有缺乏可靠依据、按保守策略处理的规则。
-- **DE**：欧洲区源站（`eu-central-1`）、欧洲 IP（含西班牙 IP，但 GeoIP 不能证明白名单身份）、欧洲媒体自有域名；受限频道与 FAST 域名已排除。
-- **ES**：仅上述 6 个白名单确认域名；不因"欧洲媒体"或"GeoIP 西班牙"分配，不把共享 CDN 当作白名单。
+- **US**：受限频道、FAST 实测域名、美国区源站、北美 IP、美国平台自有域名；以及所有缺乏可靠依据、按保守策略处理的规则（含非西班牙的订阅域名）。
+- **DE**：欧洲区源站（`eu-central-1`）、欧洲 IP（不含西班牙 IP）、欧洲媒体自有域名；受限频道与 FAST 域名已排除。
+- **ES**：仅西班牙域名（`.es` ccTLD 或西班牙播控标记）与 GeoIP 归属西班牙的 IP；不因白名单身份分配。
 - 三库域名层面互斥，父子域名不得跨线路分裂。
 
 ## 校验结果
@@ -733,7 +760,7 @@ FAST 全系列：对订阅中 `Shows - FAST` / `Documentaries - FAST` / `Lifesty
 - Gary_ALL.yaml 无重复规则；US / DE / ES 两两重复规则：0 条。
 - 三个子库均为总库子集；父子域名跨线路冲突：0。
 - 受限频道全部进入 US、FAST 域名未进入 DE/ES：通过。
-- ES 库严格白名单：通过。
+- ES 库每条均为西班牙域名/IP，且总库中西班牙域名/IP 全部进入 ES：通过。
 - 本次四个规则文件是否发生内容变化：{'是' if changed else '否'}；仅在全部校验通过且内容变化时提交。
 """
         report_path = root / REPORT_REL
