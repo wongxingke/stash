@@ -17,7 +17,7 @@ https://raw.githubusercontent.com/wongxingke/stash/main/GLOBAL_NEWS.m3u
 | 媒体频道 | 147 |
 | 播放线路 | 315 |
 | 多语言频道 | 11 |
-| 覆盖国家/地区 | 44 |
+| 覆盖国家/地区 | 47（+3 个跨国机构：欧盟、非洲区域、独联体） |
 | GDP 前 30 经济体覆盖 | 26 / 30 |
 
 分类收录（按媒体权威性排序，非字母/国家）：
