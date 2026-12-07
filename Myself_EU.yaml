@@ -29,7 +29,7 @@ payload:
   - DOMAIN-SUFFIX,rpprod.hbbtv.cdn.cra.cz # 欧洲｜IPTV-org｜EU
   - DOMAIN,rtvelivestream.rtve.es # 欧洲｜Streamline IPTV｜EU
   - DOMAIN,stream.realitatea.net # 欧洲｜IPTV-org｜EU
-  - DOMAIN-SUFFIX,stream1.antenaplay.ro # 欧洲｜IPTV-org｜EU
+  - DOMAIN-SUFFIX,stream1.antenaplay.ro # 欧洲｜Streamline IPTV｜EU
   - DOMAIN,test02.mdn.ors.at # 欧洲｜IPTV-org｜EU
   - DOMAIN,tv.streambox.fr # 欧洲｜IPTV-org｜EU
   - DOMAIN,vavoo.alwaysdata.net # 欧洲｜IPTV-org｜EU
