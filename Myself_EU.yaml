@@ -1,0 +1,37 @@
+payload:
+  # 欧洲出口｜英国/欧洲区域频道及 CDN
+  - IP-CIDR,141.94.193.53/32 # 欧洲｜IPTV-org｜EU
+  - IP-CIDR,185.228.163.146/32 # 欧洲｜IPTV-org｜EU
+  - IP-CIDR,213.91.179.28/32 # 欧洲｜IPTV-org｜EU
+  - IP-CIDR,45.142.104.86/32 # 欧洲｜IPTV-org｜EU
+  - IP-CIDR,46.149.222.219/32 # 欧洲｜IPTV-org｜EU
+  - IP-CIDR,90.183.52.46/32 # 欧洲｜IPTV-org｜EU
+  - IP-CIDR,91.235.165.117/32 # 欧洲｜IPTV-org｜EU
+  - IP-CIDR,94.130.48.67/32 # 欧洲｜IPTV-org｜EU
+  - DOMAIN,africa24.vedge.infomaniak.com # 欧洲｜IPTV-org｜EU
+  - DOMAIN,amg00861-amg00861c6-rlaxx-uk-3951.playouts.now.amagi.tv # 欧洲｜Streamline IPTV｜EU
+  - DOMAIN,cdn.stmify.com # 欧洲｜IPTV-org｜EU
+  - DOMAIN,dash2.antik.sk # 欧洲｜IPTV-org｜EU
+  - DOMAIN,dash3.antik.sk # 欧洲｜IPTV-org｜EU
+  - DOMAIN,dash4.antik.sk # 欧洲｜IPTV-org｜EU
+  - DOMAIN-SUFFIX,directes-tv-es.3catdirectes.cat # 欧洲｜Streamline IPTV｜EU
+  - DOMAIN,distribution.sportitalialive.it # 欧洲｜IPTV-org｜EU
+  - DOMAIN,edge-001.streamup.eu # 欧洲｜IPTV-org｜EU
+  - DOMAIN,fighthls.persiana.live # 欧洲｜IPTV-org｜EU
+  - DOMAIN,legaseriea-live-prd.cdn.netrw.it # 欧洲｜IPTV-org｜EU
+  - DOMAIN-SUFFIX,live77cdn2.antenaplay.ro # 欧洲｜IPTV-org｜EU
+  - DOMAIN,livesptfm.com # 欧洲｜IPTV-org｜EU
+  - DOMAIN,livetr.teleromagna.it # 欧洲｜Streamline IPTV｜EU
+  - DOMAIN-SUFFIX,mediapolis.rai.it # 欧洲｜Streamline IPTV｜EU
+  - DOMAIN,mts1.iptv-playoutcenter.de # 欧洲｜IPTV-org｜EU
+  - DOMAIN-SUFFIX,nosignal1.antenaplay.ro # 欧洲｜IPTV-org｜EU
+  - DOMAIN,rightsboosterltd-scl-1-nl.samsung.wurl.tv # 欧洲｜Streamline IPTV｜EU
+  - DOMAIN-SUFFIX,rpprod.hbbtv.cdn.cra.cz # 欧洲｜IPTV-org｜EU
+  - DOMAIN,rtvelivestream.rtve.es # 欧洲｜Streamline IPTV｜EU
+  - DOMAIN,stream.realitatea.net # 欧洲｜IPTV-org｜EU
+  - DOMAIN-SUFFIX,stream1.antenaplay.ro # 欧洲｜IPTV-org｜EU
+  - DOMAIN,test02.mdn.ors.at # 欧洲｜IPTV-org｜EU
+  - DOMAIN,tv.streambox.fr # 欧洲｜IPTV-org｜EU
+  - DOMAIN,vavoo.alwaysdata.net # 欧洲｜IPTV-org｜EU
+  - DOMAIN,webstream.multistream.it # 欧洲｜IPTV-org｜EU
+  - DOMAIN,znty.dyndns.org # 欧洲｜IPTV-org｜EU
