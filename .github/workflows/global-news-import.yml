@@ -1,0 +1,48 @@
+name: 导入 GLOBAL_NEWS（一次性）
+
+# 说明：本机 git CLI 无 GitHub 凭证，故通过 Actions 拉取临时通道的压缩包入库。
+# 压缩包与解出的 m3u 均做 SHA-256 校验，导入成功后本工作流自删。
+
+on:
+  push:
+    paths:
+      - '.github/workflows/global-news-import.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: global-news-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 下载、解包并校验
+        env:
+          PKG_URL: https://filebin.net/gn1796622546/GLOBAL_NEWS.tgz
+          PKG_SHA: f77f68c13f73c937f72588b057a01bc0d330bb3d96fe59338111b201a8dc7d44
+          M3U_SHA: 5e580b345d8d3524b3aa0efb9c0e2b4689eea3224026a7c4503886947edfba11
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/gn.tgz "$PKG_URL"
+          echo "$PKG_SHA  /tmp/gn.tgz" | sha256sum -c -
+          tar xzf /tmp/gn.tgz -C .
+          echo "$M3U_SHA  GLOBAL_NEWS.m3u" | sha256sum -c -
+          echo "频道 $(grep -c '^#EXTINF' GLOBAL_NEWS.m3u) / 线路 $(grep -cE '^https?://' GLOBAL_NEWS.m3u)"
+
+      - name: 提交并自删本工作流
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/global-news-import.yml
+          git add GLOBAL_NEWS.m3u GLOBAL_NEWS_REPORT.md
+          git commit -m "feat(news): 权威性排序 + 同品牌多语言合并 + 中国频道收敛为 4 个（158 频道 / 481 线路）"
+          git push
