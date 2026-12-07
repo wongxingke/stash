@@ -1,0 +1,115 @@
+payload:
+  # 美国出口｜Pluto TV/Samsung TV Plus US/Xumo/Streamline 美国频道
+  - IP-CIDR,107.167.16.138/32 # 美国｜IPTV-org｜US
+  - IP-CIDR,109.104.153.220/32 # 美国｜IPTV-org｜US
+  - IP-CIDR,149.100.11.252/32 # 美国｜IPTV-org｜US
+  - IP-CIDR,15.204.246.24/32 # 美国｜IPTV-org｜US
+  - DOMAIN,1593604785.rsc.cdn77.org # 美国｜IPTV-org｜US
+  - IP-CIDR,181.78.12.119/32 # 美国｜IPTV-org｜US
+  - IP-CIDR,181.78.211.244/32 # 美国｜IPTV-org｜US
+  - DOMAIN,1a3566cb46914c5499fbc86fbc4ac87e.mediatailor.us-west-2.amazonaws.com # 美国｜Streamline IPTV｜US
+  - DOMAIN,30a-tv.com # 美国｜IPTV-org｜US
+  - IP-CIDR,38.211.118.56/32 # 美国｜IPTV-org｜US
+  - DOMAIN,46cfeb23c7f74853bba7a256655a3119.mediatailor.us-west-2.amazonaws.com # 美国｜Streamline IPTV｜US
+  - DOMAIN,4b9627c7.wurl.com # 美国｜Streamline IPTV｜US
+  - DOMAIN,6f972d29.wurl.com # 美国｜Streamline IPTV｜US
+  - IP-CIDR,74.91.26.218/32 # 美国｜IPTV-org｜US
+  - DOMAIN,76b17ec8b2424026b8e1523836cc90e7.mediatailor.us-west-2.amazonaws.com # 美国｜Streamline IPTV｜US
+  - IP-CIDR,85.237.89.160/32 # 美国｜IPTV-org｜US
+  - DOMAIN,886bd3fbc782459f8de7555d32d7e9ce.mediatailor.us-west-2.amazonaws.com # 美国｜Streamline IPTV｜US
+  - DOMAIN,a883593c.wurl.com # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00218-wptenterprisesi-worldpokertour-klowdtv-5619e.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00218-wptenterprisesi-worldpokertour-vizious-higoh.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00218-wptenterprisesi-worldpokertour-xumo-us.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00315-sportsgrid-firetv.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00378-amg00378c4-freelivesports-emea-5637.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00378-maverickenterta-mavtv-vizious-y216k.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00378-mavtv-amg00378c2-rakuten-us-1048.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00378-mavtv-amg00378c2-samsung-au-1790.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00378-mavtv-amg00378c2-samsung-nz-1791.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00378-mavtv-amg00378c3-sportstribal-emea-1325.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00477-samsungelectron-worldpokertour-samsunguk-81igb.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00556-amg00556c3-firetv-us-6060.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00861-amg00861c6-stirr-us-8229.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg00861-terncloud-amg00861c6-cineverse-us-964.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg01074-fueltv-amg01074c1-firetv-us-3150.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg01074-fueltv-amg01074c1-stirr-us-4214.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg01131-tracetv-amg01131c2-stirr-us-4392.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg01258-raycom-amg01258c6-vizio-us-2847.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg01269-amg01269c1-distrotv-us-5379.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg01269-amg01269c1-firetv-us-5377.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg01269-amg01269c1-sportstribal-emea-5204.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg01444-tennischannel-amg01444c2-vizio-us-2327.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg01715-amg01715c1-amgplt0002.playout.now3.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg02278-amg02278c2-flosports-worldwide-9916.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg17573-pbr-amg17573c1-vizio-us-6909.playouts.now.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,amg27547-amg27547c1-amgplt0022.playout.now3.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,bbb-aclco-victoryplus.otteravision.com # 美国｜IPTV-org｜US
+  - DOMAIN,bein-beinxtrasports-firetv.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,bein-esp-xumo.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,bein-xtra-bein.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,bein-xtra-xumo.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,cast.talenttv.lk # 美国｜Streamline IPTV｜US
+  - DOMAIN,cb4748b76e2c4b11bb5790666256964b.mediatailor.us-east-1.amazonaws.com # 美国｜Streamline IPTV｜US
+  - DOMAIN,cdn-ue1-prod.tsv2.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,cdn-uw2-prod.tsv2.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,cdn3.wowza.com # 美国｜Streamline IPTV｜US
+  - DOMAIN,d03ae6b5c6724c24867e97a3dc04934a.mediatailor.us-west-2.amazonaws.com # 美国｜Streamline IPTV｜US
+  - DOMAIN,d11k1mnrgfposz.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d1m1xk35ma8qfl.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d1t5afz6qed3xk.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d265y4sk8257lt.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d2e00kr7m9coe4.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d2obyvq5go60aw.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d36r8jifhgsk5j.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d39g1vxj2ef6in.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d3d85c7qkywguj.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d3uyzhwvmemdyf.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d53csymoczzde.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d85qrcmltdfp8.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,d9ssxzmclhfo4.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,db34cc6127ac459db55cab5f97cd66b9.mediatailor.us-west-2.amazonaws.com # 美国｜Streamline IPTV｜US
+  - DOMAIN,dc1644a9jazgj.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,di4fb7mbsq3nf.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,do5w74cshknmq.cloudfront.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,edge.livestreaminggroup.info # 美国｜IPTV-org｜US
+  - DOMAIN,freecast-lukentvlive.vgcdn.net # 美国｜IPTV-org｜US
+  - DOMAIN,h.jcp.live.opencaster.com # 美国｜IPTV-org｜US
+  - DOMAIN,jrtv-live.ercdn.net # 美国｜IPTV-org｜US
+  - DOMAIN,linear-253.frequency.stream # 美国｜Streamline IPTV｜US
+  - DOMAIN,live-manifest.production-public.tubi.io # 美国｜IPTV-org｜US
+  - DOMAIN,livestream.lumpentv.com.ar # 美国｜IPTV-org｜US
+  - DOMAIN,magnolia-xumo-us.amagi.tv # 美国｜Xumo Play｜US
+  - DOMAIN,mumbai-edge.smartplaytv.in # 美国｜IPTV-org｜US
+  - DOMAIN,na.linear.zype.com # 美国｜IPTV-org｜US
+  - DOMAIN,nhl-firetv.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,pac12-firetv.amagi.tv # 美国｜IPTV-org｜US
+  - DOMAIN,pb-06rg8mwf6ydr0.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-2y9ox4r1fy550.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-5pdyic0cu7tri.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-783hpus5r91wv.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-93xmtlvo3bjmn.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-diekcm5ed48kk.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-jjmwqzt1vs8r3.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-ljudrmfw5j68n.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-uomfuf48efmu7.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-we3ltka9xobj6.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,pb-wm04vonaerv0k.akamaized.net # 美国｜Streamline IPTV｜US
+  - DOMAIN,raycom-accdn-firetv.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,rightsboosterltd-scl-1-eu.rakuten.wurl.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,rightsboosterltd-scl-1-gb.samsung.wurl.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,rightsboosterltd-scl-2-eu.rakuten.wurl.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN-SUFFIX,rpn.bozztv.com # 美国｜IPTV-org｜US
+  - DOMAIN,sportsgrid-klowdtv.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,sportsgrid-plex.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,sportsgrid-samsungus.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,sportsgrid-tribal.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,stmv2.voxtvhd.com.br # 美国｜IPTV-org｜US
+  - DOMAIN,stream-us-east-1.getpublica.com # 美国｜IPTV-org｜US
+  - DOMAIN,streamtv.as3sport.online # 美国｜IPTV-org｜US
+  - DOMAIN,tennischannelintl-rakuten.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,tjktv-live.tjk.org # 美国｜Streamline IPTV｜US
+  - DOMAIN,unbeaten-tcl.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,vizioaaaa-sportsgrid-vizio-ugub0.amagi.tv # 美国｜Streamline IPTV｜US
+  - DOMAIN,wurl120sports.global.transmit.live # 美国｜IPTV-org｜US
+  - DOMAIN,wurlspacemob.global.transmit.live # 美国｜IPTV-org｜US
