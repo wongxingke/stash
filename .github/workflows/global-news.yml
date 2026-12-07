@@ -1,6 +1,10 @@
 name: GLOBAL_NEWS 播放列表构建
 
 on:
+  push:
+    paths:
+      - 'scripts/global_news/**'
+      - '.github/workflows/global-news.yml'
   schedule:
     - cron: '20 3 * * *'
   workflow_dispatch:
@@ -57,10 +61,10 @@ jobs:
           python - <<'PY'
           import json
           s = json.load(open('scripts/global_news/stats.json'))
-          open('.global_news_stats.txt', 'w').write(
-              f"{s['channels']} channels / {s['lines']} streams "
-              f"(G{s['by_cat'].get('G',0)} R{s['by_cat'].get('R',0)} B{s['by_cat'].get('B',0)})")
-          print(open('.global_news_stats.txt').read())
+          msg = (f"{s['channels']} channels / {s['lines']} streams "
+                 f"(G{s['by_cat'].get('G',0)} R{s['by_cat'].get('R',0)} B{s['by_cat'].get('B',0)})")
+          open('.global_news_stats.txt', 'w').write(msg)
+          print(msg)
           PY
 
       - name: 内容有变化才提交
