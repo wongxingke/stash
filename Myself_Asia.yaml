@@ -1,0 +1,12 @@
+payload:
+  # 亚洲出口｜亚洲区域频道及 CDN
+  - IP-CIDR,183.207.248.71/32 # 亚洲｜IPTV-org｜Asia
+  - IP-CIDR,202.150.172.59/32 # 亚洲｜IPTV-org｜Asia
+  - DOMAIN,antm.dynu.net # 亚洲｜IPTV-org｜Asia
+  - DOMAIN,cdn.pishow.tv # 亚洲｜IPTV-org｜Asia
+  - DOMAIN,dethich.pw # 亚洲｜IPTV-org｜Asia
+  - DOMAIN,live.mnb.mn # 亚洲｜Streamline IPTV｜Asia
+  - DOMAIN,live3.tdm.com.mo # 亚洲｜IPTV-org｜Asia
+  - DOMAIN-SUFFIX,r.il.cdn-redge.media # 亚洲｜IPTV-org｜Asia
+  - DOMAIN,samitaorigin.tangotv.in # 亚洲｜IPTV-org｜Asia
+  - DOMAIN,stream3.cinerama.uz # 亚洲｜IPTV-org｜Asia
