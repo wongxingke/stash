@@ -1,15 +1,171 @@
+# Gary_DE.yaml — 德国线路 IPTV 规则
+# 本文件由 scripts/build_iptv_rules.py 自动生成，请勿手动编辑。
+# 生成时间: 2026-12-07 15:00:02 +0800
+# 来源1 SHA-256: 443905191a955db5ecf7a86f971aa2cf78cdb1455ef779bf889f6f099694e39d
+# 来源2 SHA-256: ea95bb2799a5716b5b89a7f8d334378ae163077f6a55e88892c8c5939abeb40e
+# 优先级: 受限频道与 FAST 全系列→US；ES 仅白名单确认域名；无依据→US 并在备注标注待验证。
+# 备注格式: 地区｜媒体/频道｜线路码（US/DE/ES）；线路判定含订阅实测与推断，未虚构测速结果。
+# 规则数: 161；与 Gary_US.yaml / Gary_ES.yaml 互斥。
+# 收录依据: 欧洲区源站、欧洲 IP（含西班牙 IP，但非白名单）、欧洲媒体自有域名。
 payload:
-  # 德国线路 Gary01/02｜常规 IPTV
-  - DOMAIN-SUFFIX,3b2e4bb903c844b19644082fd2c9c096.mediatailor.eu-central-1.amazonaws.com # 欧洲｜Deluxe Lounge DE｜DE
-  - DOMAIN-SUFFIX,amg01076-amg01076c1-samsung-gb-6682.playouts.now.amagi.tv # 欧洲｜Amagi｜DE
-  - DOMAIN-SUFFIX,amg01076-amg01076c19-samsung-gb-6683.playouts.now.amagi.tv # 欧洲｜Amagi｜DE
-  - DOMAIN-SUFFIX,amg01131-tracetv-traceurbanuk-samsunguk-6r213.amagi.tv # 欧洲｜Trace Urban UK｜DE
-  - DOMAIN-SUFFIX,cdn.pegasus.funkechannels.de # 欧洲｜未标注媒体｜DE
-  - DOMAIN-SUFFIX,cdn.prod.funke.video # 欧洲｜未标注媒体｜DE
-  - DOMAIN-SUFFIX,d2bbbc1corbwv1.cloudfront.net # 欧洲｜Super Tennis IT｜DE
-  - DOMAIN-SUFFIX,d46c0ebf9ef94053848fdd7b1f2f6b90.mediatailor.eu-central-1.amazonaws.com # 欧洲｜AWS MediaTailor｜DE
-  - DOMAIN-SUFFIX,live-uk.s4c-cdn.co.uk # 欧洲｜S4C UK｜DE
-  - DOMAIN-SUFFIX,n-2-1.eu.cdn-redge.media # 欧洲｜Eurosport 1 FR｜DE
-  - DOMAIN-SUFFIX,playout.pegasus.funkechannels.de # 欧洲｜未标注媒体｜DE
-  - DOMAIN-SUFFIX,samsunguk-lightning-now80s-samsunguk-n908q.amagi.tv # 欧洲｜NOW 80s UK｜DE
-  - DOMAIN-SUFFIX,tvplus-cdn.www.funke.video # 欧洲｜未标注媒体｜DE
+  - DOMAIN-SUFFIX,3b2e4bb903c844b19644082fd2c9c096.mediatailor.eu-central-1.amazonaws.com # 德国｜AWS MediaTailor（法兰克福区）｜DE
+  - DOMAIN-SUFFIX,amd-mediator-eolq3tk4la-uk.a.run.app # 英国｜Amagi / 英国 FAST 频道｜DE
+  - DOMAIN-SUFFIX,amg00106-france24-france24-samsunguk-qvpp8.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,amg01076-amg01076c1-samsung-gb-6682.playouts.now.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,amg01076-amg01076c19-samsung-gb-6683.playouts.now.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,amg01076-lightningintern-gbnews-samsunguk-0lu52.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,amg01131-tracetv-tracelatinaes-samsungspain-d7byg.amagi.tv # 西班牙｜Amagi / 西班牙 FAST｜DE
+  - DOMAIN-SUFFIX,amg01131-tracetv-traceurbanuk-samsunguk-6r213.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,cdn.prod.funke.video # 德国｜Funke（德国电视平台）｜DE
+  - DOMAIN-SUFFIX,d46c0ebf9ef94053848fdd7b1f2f6b90.mediatailor.eu-central-1.amazonaws.com # 德国｜AWS MediaTailor（法兰克福区）｜DE
+  - DOMAIN-SUFFIX,dwamdstream102.akamaized.net # 德国｜Deutsche Welle｜DE
+  - DOMAIN-SUFFIX,jmp2.uk # 英国｜英国 IPTV 服务｜DE
+  - DOMAIN-SUFFIX,samsunguk-lightning-now80s-samsunguk-n908q.amagi.tv # 英国｜Amagi / 英国 FAST 频道｜DE
+  - DOMAIN-SUFFIX,tsb-mega.i9.ee # 爱沙尼亚｜爱沙尼亚 IPTV｜DE
+  - DOMAIN-SUFFIX,tvplus-cdn.www.funke.video # 德国｜Funke（德国电视平台）｜DE
+  - IP-CIDR,5.182.228.11/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.20/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.35/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.43/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.59/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.67/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.76/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.106/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.115/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.131/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.139/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.147/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.163/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.171/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.203/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.211/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.219/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.227/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.243/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.251/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.229.3/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.229.27/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.231.61/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,41.180.140.146/32 # 爱尔兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,45.139.122.199/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,45.155.226.24/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.160/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.171/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.173/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.174/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.176/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.242/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.245/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.144.98/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.216.162/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.236.114/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.238.2/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.240.98/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.10/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.26/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.34/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.42/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.122/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.131/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.139/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.180/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.187/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.218/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.226/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.242/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.22.3/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.22.90/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.22.163/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.22.172/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.4/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.43/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.226/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.234/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.242/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.250/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,80.244.4.14/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,87.120.127.52/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,88.24.158.226/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,88.210.39.35/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.91/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.99/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.107/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.156/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.203/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.251/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.89.139/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.89.147/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.89.235/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.246.87.70/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.50/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.59/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.67/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.75/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.92/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.115/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.42/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.138/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.154/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.162/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.179/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.186/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.194/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,94.156.167.112/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,94.249.177.84/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.176.90.131/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.209.129.94/32 # 瑞典｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.211.103.216/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.211.103.238/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.253.37.122/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,148.224.24.81/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,148.224.24.84/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,148.224.24.226/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,148.224.26.151/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,161.129.60.242/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,172.110.219.253/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,172.110.219.254/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,181.233.125.146/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,181.233.127.95/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.6.14.43/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.6.14.51/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.6.14.67/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.149.233.98/32 # 法国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.149.233.121/32 # 法国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.243.7.161/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.109.138.240/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.24.102/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.25.48/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.6/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.8/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.9/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.14/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.220/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.57.233/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.43/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.85/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.88/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.89/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.90/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.91/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.171/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.179/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.187/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.195/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.203/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.211/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.219/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.227/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.235/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.243/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.76.0.50/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,212.23.200.146/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.11/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.27/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.51/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.59/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.147/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.227/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.235/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.47.66/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.47.74/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.47.82/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE

@@ -1,521 +1,548 @@
+# Gary_ALL.yaml — 全部 IPTV 规则去重总库
+# 本文件由 scripts/build_iptv_rules.py 自动生成，请勿手动编辑。
+# 生成时间: 2026-12-07 15:00:02 +0800
+# 来源1 SHA-256: 443905191a955db5ecf7a86f971aa2cf78cdb1455ef779bf889f6f099694e39d
+# 来源2 SHA-256: ea95bb2799a5716b5b89a7f8d334378ae163077f6a55e88892c8c5939abeb40e
+# 优先级: 受限频道与 FAST 全系列→US；ES 仅白名单确认域名；无依据→US 并在备注标注待验证。
+# 备注格式: 地区｜媒体/频道｜线路码（US/DE/ES）；线路判定含订阅实测与推断，未虚构测速结果。
+# 来源规则数: 356 + 211 = 567
+# 精确重复: 27；包含关系去重: 3；最终规则数: 537
+# 说明: 总库包含全部有效规则；US/DE/ES 三库为互斥子集。
 payload:
-  # Gary+Cathy 全量 IPTV 规则（已规范化去重；非法域名/IP已剔除）
-  - DOMAIN-SUFFIX,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com # 美国｜Red Bull TV｜待确认
-  - DOMAIN-SUFFIX,10.fast.hidns.vip # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,168.sryze.cc # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,18f2fbf906cb473e8adbe37026e7e27f.mediatailor.us-east-1.amazonaws.com # 美国｜AMC Thrillers｜待确认
-  - DOMAIN-SUFFIX,1d7f286dfb844497ac68dd9d6eeb6ea6.mediatailor.us-west-2.amazonaws.com # 美国｜BritBox Mysteries UK｜待确认
-  - DOMAIN-SUFFIX,2.fast.hidns.vip # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,3b2e4bb903c844b19644082fd2c9c096.mediatailor.eu-central-1.amazonaws.com # 欧洲｜Deluxe Lounge DE｜待确认
-  - DOMAIN-SUFFIX,3fbf38fe.wurl.com # 美国｜Wurl｜待确认
-  - DOMAIN-SUFFIX,4kgood.org # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,4kkp.k-20.xyz # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,52aad07d9d4f4d479d9b27e08ddf9e8b.mediatailor.us-west-2.amazonaws.com # 美国｜Sony One Thriller TV UK｜待确认
-  - DOMAIN-SUFFIX,7004081.c23s.cc # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,7004081.s08s.cc # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,7004081.w13s.cc # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,7004081.w18s.cc # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,7447975b.wurl.com # 美国｜Wurl｜待确认
-  - DOMAIN-SUFFIX,75943f25.wurl.com # 美国｜Wurl｜待确认
-  - DOMAIN-SUFFIX,8.fast.hidns.vip # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,89514e758f814907be6d14bbc0aa66b7.mediatailor.us-west-2.amazonaws.com # 美国｜Sony One Action HITS UK｜待确认
-  - DOMAIN-SUFFIX,8a4805800dac428ebbf1d3cde0cdcf87.mediatailor.us-west-2.amazonaws.com # 美国｜Sony One FAVES UK｜待确认
-  - DOMAIN-SUFFIX,926e3f43.wurl.com # 美国｜Wurl｜待确认
-  - DOMAIN-SUFFIX,967d9da6.wurl.com # 美国｜Wurl｜待确认
-  - DOMAIN-SUFFIX,99f62fea411048679ce5e233e88f2b95.mediatailor.us-west-2.amazonaws.com # 美国｜MGM Present Horror｜待确认
-  - DOMAIN-SUFFIX,9d3b46a9.wurl.com # 美国｜Wurl｜待确认
-  - DOMAIN-SUFFIX,9f8e2ffcd87f4c469be7194e48f84874.mediatailor.us-west-2.amazonaws.com # 美国｜Sony One Comedy HITS UK｜待确认
-  - DOMAIN-SUFFIX,abc-iview-mediapackagestreams-2.akamaized.net # 美国｜ABC News AU｜待确认
-  - DOMAIN-SUFFIX,aenetworks.global.transmit.live # 美国｜A&E Crime 360 CA｜待确认
-  - DOMAIN-SUFFIX,aka-live1050.delivery.roku.com # 美国｜CBC News Network CA｜待确认
-  - DOMAIN-SUFFIX,amc-amcpresents-1-us.xumo.wurl.tv # 美国｜Wurl｜待确认
-  - DOMAIN-SUFFIX,amc-rushbyamc-1-us.vizio.wurl.tv # 美国｜Wurl｜待确认
-  - DOMAIN-SUFFIX,amd-mediator-eolq3tk4la-uk.a.run.app # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg00089-bellmedia-amg00089c16-lg-ca-9432.playouts.now.amagi.tv # 美国｜CTV Crime CA｜待确认
-  - DOMAIN-SUFFIX,amg00089-bellmedia-amg00089c17-lg-ca-9431.playouts.now.amagi.tv # 美国｜CTV Movies｜待确认
-  - DOMAIN-SUFFIX,amg00106-france24-france24-samsunguk-qvpp8.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c10-lg-us-1934.playouts.now.amagi.tv # 美国｜Sweet Escapes｜待确认
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c14-lg-us-1937.playouts.now.amagi.tv # 美国｜Mysterious Worlds｜待确认
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c16-xumo-us-6502.playouts.now.amagi.tv # 美国｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c41-lg-us-3570.playouts.now.amagi.tv # 美国｜HBO Boxing｜待确认
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c83-lg-us-9807.playouts.now.amagi.tv # 美国｜Space & Beyond｜待确认
-  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c9-lg-us-1935.playouts.now.amagi.tv # 美国｜Welcome Home｜待确认
-  - DOMAIN-SUFFIX,amg00163-amg00163c15-xumo-us-7487.playouts.now.amagi.tv # 美国｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg00170-amg00170c1-xumo-us-5462.playouts.now.amagi.tv # 美国｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg00222-amg00222c4-amgplt0002.playout.now3.amagi.tv # 美国｜Al Jazeera QA｜待确认
-  - DOMAIN-SUFFIX,amg00276-amg00276c21-samsung-gb-5270.playouts.now.amagi.tv # 美国｜Lifetime Movies UK｜待确认
-  - DOMAIN-SUFFIX,amg00353-amg00353c55-amgplt0023.playout.now3.amagi.tv # 美国｜The Wicked Tuna Channel｜待确认
-  - DOMAIN-SUFFIX,amg00353-lionsgatestudio-hersphere-lgus-3vv9h.amagi.tv # 美国｜HerSphere by Lionsgate｜待确认
-  - DOMAIN-SUFFIX,amg00375-amg00375c7-xumo-us-10111.playouts.now.amagi.tv # 美国｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg00451-dazn-daznringside-lgus-2f6xc.amagi.tv # 美国｜DAZN Ringside｜待确认
-  - DOMAIN-SUFFIX,amg00453-reuters-amg00453c1-xumo-us-2073.playouts.now.amagi.tv # 美国｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg00793-amg00793c39-vidaa-gb-7932.playouts.now.amagi.tv # 美国｜BBC History DE｜待确认
-  - DOMAIN-SUFFIX,amg00793-amg00793c42-vidaa-gb-7814.playouts.now.amagi.tv # 美国｜BBC Series FR｜待确认
-  - DOMAIN-SUFFIX,amg01076-amg01076c1-samsung-gb-6682.playouts.now.amagi.tv # 欧洲｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg01076-amg01076c1-samsung-in-7053.playouts.now.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg01076-amg01076c19-samsung-gb-6683.playouts.now.amagi.tv # 欧洲｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg01076-amg01076c19-samsung-in-7054.playouts.now.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg01076-amg01076c2-samsung-in-7056.playouts.now.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg01076-amg01076c3-samsung-in-7063.playouts.now.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg01076-lightningintern-gbnews-samsunguk-0lu52.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg01131-tracetv-amg01131c5-rlaxx-us-6616.playouts.now.amagi.tv # 美国｜Trace UK UK｜待确认
-  - DOMAIN-SUFFIX,amg01131-tracetv-tracelatinaes-samsungspain-d7byg.amagi.tv # 中国/亚洲｜Trace Latina FR｜待确认
-  - DOMAIN-SUFFIX,amg01131-tracetv-traceurbanuk-samsunguk-6r213.amagi.tv # 欧洲｜Trace Urban UK｜待确认
-  - DOMAIN-SUFFIX,amg01314-amg01314c7-distrotv-us-10219.playouts.now.amagi.tv # 美国｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg01314-amg01314c8-distrotv-us-10218.playouts.now.amagi.tv # 美国｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg01442-pelmorexcorp-theweathernetwork-lgca-f0v2i.amagi.tv # 美国｜The Weather Network CA｜待确认
-  - DOMAIN-SUFFIX,amg01448-samsungin-ndtv24x7-samsungin-ad.amagi.tv # 美国｜NDTV 24x7 IN｜待确认
-  - DOMAIN-SUFFIX,amg01515-amg01515c43-samsung-gb-9038.playouts.now.amagi.tv # 美国｜Nature Time UK｜待确认
-  - DOMAIN-SUFFIX,amg01597-wnetnewyorkpubl-pbsnature-xumo-8xorq.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg01605-amg01605c4-amgplt0016.playout.now3.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv # 美国｜Great! Romance UK｜待确认
-  - DOMAIN-SUFFIX,amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv # 美国｜Great! Movies UK｜待确认
-  - DOMAIN-SUFFIX,amg01918-cnnus-amg01918c2-xumo-us-6436.playouts.now.amagi.tv # 美国｜Amagi｜待确认
-  - DOMAIN-SUFFIX,amg02278-amg02278c1-flosports-worldwide-7592.playouts.now.amagi.tv # 美国｜FloRacing 24/7｜待确认
-  - DOMAIN-SUFFIX,amg02333-pbs-amg02333c10-lg-gb-3238.playouts.now.amagi.tv # 美国｜PBS Science｜待确认
-  - DOMAIN-SUFFIX,amg02333-pbs-amg02333c3-lg-gb-1988.playouts.now.amagi.tv # 美国｜PBS History｜待确认
-  - DOMAIN-SUFFIX,amg02333-pbs-amg02333c6-lg-us-3175.playouts.now.amagi.tv # 美国｜PBS Retro｜待确认
-  - DOMAIN-SUFFIX,amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv # 美国｜F1 TV｜待确认
-  - DOMAIN-SUFFIX,amg16186-amg16186c1-amgplt0055.playout.now3.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,api.filegarden.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,app.do # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,atlanticflixtv.online # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,bbb-billi-xumo.otteravision.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,bbb-bowl-xumo.otteravision.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,bgdc.live # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,bharat.indianservers.st # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,bp-live4kkeyyc.bestv.cn # 中国/亚洲｜百视通｜待确认
-  - DOMAIN-SUFFIX,bp-livewxtytx.bestv.cn # 中国/亚洲｜百视通｜待确认
-  - DOMAIN-SUFFIX,c.mjh.nz # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdi.ofiii.com # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdn.pegasus.funkechannels.de # 欧洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdn.prod.funke.video # 欧洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdn.qd.je # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdn11.163189.xyz # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdn12.178.indevs.in # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdn15.163189.xyz # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdn3.indevs.in # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdn5.163189.xyz # 中国/亚洲｜CCTV10 CN｜待确认
-  - DOMAIN-SUFFIX,cdn6.cc.cd # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cdnlivetv.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv # 美国｜Pluto TV｜待确认
-  - DOMAIN-SUFFIX,ch1.live # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,ch2.live # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,ch3.live # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,citynewsregional.akamaized.net # 美国｜CityNews Toronto CA｜待确认
-  - DOMAIN-SUFFIX,d11r33s5i066xh.cloudfront.net # 美国｜BBC Home & Garden｜待确认
-  - DOMAIN-SUFFIX,d12d7l9tv5dqq8.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d198ro05q94rc4.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d19t74em32v5mc.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d1ak5jijks54h1.cloudfront.net # 美国｜Haunt TV｜待确认
-  - DOMAIN-SUFFIX,d1b65xiaowu9wd.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d1d726ny1vain2.cloudfront.net # 美国｜CW Gold｜待确认
-  - DOMAIN-SUFFIX,d1e9r0b71zfwk7.cloudfront.net # 美国｜BBC Food｜待确认
-  - DOMAIN-SUFFIX,d1em2hga7sgumq.cloudfront.net # 美国｜BBC Comedy｜待确认
-  - DOMAIN-SUFFIX,d1ieuq3tbxyiyt.cloudfront.net # 美国｜CTV @ Home CA｜待确认
-  - DOMAIN-SUFFIX,d1kqz1q7knpsue.cloudfront.net # 美国｜MotoGP Channel｜待确认
-  - DOMAIN-SUFFIX,d1kx9y4yhe8h6h.cloudfront.net # 美国｜Documentary+｜待确认
-  - DOMAIN-SUFFIX,d1n314cytqn9r3.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d1ody4lxtt6ze8.cloudfront.net # 美国｜FOX Soul｜待确认
-  - DOMAIN-SUFFIX,d1or3dijypy7w9.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d1p10fe1a9f857.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d1s7megtamek6r.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d1sknsnbkyvie.cloudfront.net # 美国｜CW Forever｜待确认
-  - DOMAIN-SUFFIX,d1xc25jm9e0l4b.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d21vn5eki5qsdi.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d21xx25clbv3i1.cloudfront.net # 美国｜PBS Genealogy｜待确认
-  - DOMAIN-SUFFIX,d25lps4m0jar17.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d276kfco8k209c.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d284aawtm5vi48.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d28utijtz3xtdc.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d2bbbc1corbwv1.cloudfront.net # 欧洲｜Super Tennis IT｜待确认
-  - DOMAIN-SUFFIX,d2bpmlqcx2tu90.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d2d98ykcmmhgd4.cloudfront.net # 美国｜Bloomberg TV 4K｜待确认
-  - DOMAIN-SUFFIX,d2dxg18pxtlgy0.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d2e1asnsl7br7b.cloudfront.net # 美国｜CNA SG｜待确认
-  - DOMAIN-SUFFIX,d2hdqrshyzxswl.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d2irko5f9gt1c5.cloudfront.net # 美国｜PBS Nature｜待确认
-  - DOMAIN-SUFFIX,d2tf00ui4li17s.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d2tuyivcrvbj81.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d2v2e5kw14egus.cloudfront.net # 美国｜DOVE Channel｜待确认
-  - DOMAIN-SUFFIX,d2w9q46ikgrcwx.cloudfront.net # 美国｜FIFA+｜待确认
-  - DOMAIN-SUFFIX,d37i8mvsaxucfl.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d38d8jwr5u7ckx.cloudfront.net # 美国｜Bowling TV｜待确认
-  - DOMAIN-SUFFIX,d3a6p9masi26ag.cloudfront.net # 美国｜El Rey Rebel｜待确认
-  - DOMAIN-SUFFIX,d3a758x015e11m.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d3b3ldcvgsu291.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d3b6q2ou5kp8ke.cloudfront.net # 美国｜ESPN8: The Ocho｜待确认
-  - DOMAIN-SUFFIX,d3bsgqzbpkrvbb.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d3ca4qxsdzlrju.cloudfront.net # 美国｜Tastemade Home｜待确认
-  - DOMAIN-SUFFIX,d3dem8ae9kaqav.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d3ejxpiq19cu3i.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d3f4oii5n0oeqi.cloudfront.net # 美国｜FilmRise Action｜待确认
-  - DOMAIN-SUFFIX,d3hqevbyoxtkoi.cloudfront.net # 美国｜PBS Travel｜待确认
-  - DOMAIN-SUFFIX,d3j50s1rkjmwi9.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d3j8ognbtkmgpl.cloudfront.net # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,d3o593mz1glx8d.cloudfront.net # 美国｜OuterSphere by Lionsgate｜待确认
-  - DOMAIN-SUFFIX,d3pnbvng3bx2nj.cloudfront.net # 美国｜TSN The Ocho CA｜待确认
-  - DOMAIN-SUFFIX,d3pxo1qcgzxtxs.cloudfront.net # 美国｜Stories by AMC｜待确认
-  - DOMAIN-SUFFIX,d3qwwydnxv5vo9.cloudfront.net # 美国｜Bloomberg Originals｜待确认
-  - DOMAIN-SUFFIX,d3ugbz7t7lf3ux.cloudfront.net # 美国｜CINELIFE｜待确认
-  - DOMAIN-SUFFIX,d3vmpkkd3o2grv.cloudfront.net # 美国｜BET x Tyler Perry Comedy｜待确认
-  - DOMAIN-SUFFIX,d46c0ebf9ef94053848fdd7b1f2f6b90.mediatailor.eu-central-1.amazonaws.com # 欧洲｜AWS MediaTailor｜待确认
-  - DOMAIN-SUFFIX,d4whmvwm0rdvi.cloudfront.net # 美国｜NBC Comedy Vault｜待确认
-  - DOMAIN-SUFFIX,d6ef3usc6d9cl.cloudfront.net # 美国｜Tastemade Travel｜待确认
-  - DOMAIN-SUFFIX,d726x48n2pd5h.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,daajvofu4yuzd.cloudfront.net # 美国｜Shout! TV｜待确认
-  - DOMAIN-SUFFIX,dai.google.com # 美国｜CBS News 24/7｜待确认
-  - DOMAIN-SUFFIX,db691j6te7mt4.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,db7hpmv1jrjri.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,dbbg0ax8bgo7d.cloudfront.net # 美国｜BBC Antiques Roadshow UK｜待确认
-  - DOMAIN-SUFFIX,dblg512iwb2z0.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,dbrb49pjoymg4.cloudfront.net # 美国｜Billiard TV｜待确认
-  - DOMAIN-SUFFIX,dh18i7whff86v.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,dhjd4u7ds8bgi.cloudfront.net # 美国｜CTV Gridlock CA｜待确认
-  - DOMAIN-SUFFIX,did3h2ysc2rkk.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,digi.dtv3.lol # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,dispatch.fengshows.cn # 中国/亚洲｜风行｜待确认
-  - DOMAIN-SUFFIX,dn7vkzd5khpp3.cloudfront.net # 美国｜NBC LX Home｜待确认
-  - DOMAIN-SUFFIX,dnf08l6u6uxnz.cloudfront.net # 美国｜Fubo Sports Network｜待确认
-  - DOMAIN-SUFFIX,doumbtmvnsp0z.cloudfront.net # 美国｜BET x Tyler Perry Drama｜待确认
-  - DOMAIN-SUFFIX,ds2c506obo7m8.cloudfront.net # 美国｜CNN International｜待确认
-  - DOMAIN-SUFFIX,dt1s4l2cmiyit.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,dtpafgv4jlncv.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,dtqutq7lmcchv.cloudfront.net # 美国｜Shout! Movies｜待确认
-  - DOMAIN-SUFFIX,dvnftgdlbnemm.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,dw2m7yrngfg8c.cloudfront.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,dwamdstream102.akamaized.net # 美国｜DW DE｜待确认
-  - DOMAIN-SUFFIX,dzz957bqk62e8.cloudfront.net # 美国｜NASCAR Channel｜待确认
-  - DOMAIN-SUFFIX,e4d6db0a.ottrast.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,ec613694ee5049d3b8f30913b619662e.mediatailor.us-west-2.amazonaws.com # 美国｜Sony One Comedy TV UK｜待确认
-  - DOMAIN-SUFFIX,english-livebkali.cgtn.com # 美国｜CGTN CN｜待确认
-  - DOMAIN-SUFFIX,epg.provider.plex.tv # 美国｜FilmRise Drama｜待确认
-  - DOMAIN-SUFFIX,epg.yang-1989.xyz # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,events.waastudios.dpdns.org # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,fast-channels.sinclairstoryline.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,fast.hidns.vip # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,fastopen.live # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,ffef67628f584802af88ab884a963471.mediatailor.us-west-2.amazonaws.com # 美国｜MGM Present｜待确认
-  - DOMAIN-SUFFIX,freeandclear.info # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,freqsyndlin.redbull.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,ftv1.b-cdn.net # 美国｜FashionTV FR｜待确认
-  - DOMAIN-SUFFIX,gvqzylrx77.execute-api.ap-southeast-2.amazonaws.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,hls-beacons-us.xumo.com # 美国｜Xumo｜待确认
-  - DOMAIN-SUFFIX,hoytv-live-stream.hoy.tv # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,i.mjh.nz # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,infinitetv.xyz # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,iptv.yang-1989.xyz # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,ipv4.pluto.tv # 美国｜BET｜待确认
-  - DOMAIN-SUFFIX,iwhbfmem.fhvpnw.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,jmp2.uk # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,keyserver.cloudport.amagi.tv # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,lb59.1xtr.icu # 美国｜CTV News Channel CA｜待确认
-  - DOMAIN-SUFFIX,lgcp-xumoent-nbcnn-2b7eb.fast.nbcuni.com # 美国｜Xumo｜待确认
-  - DOMAIN-SUFFIX,lidqvlau.lunexas.top # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,line.dndnscloud.ru # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,linear-1071.frequency.stream # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,linear-1217.frequency.stream # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,linear-796.frequency.stream # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,linear.vevo.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,live-content-cf.xumo.com # 美国｜Xumo｜待确认
-  - DOMAIN-SUFFIX,live-uk.s4c-cdn.co.uk # 欧洲｜S4C UK｜待确认
-  - DOMAIN-SUFFIX,live20.bozztv.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,live5.tdm.com.mo # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,localnow.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,m001.3691065.site # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,migu.yang-1989.xyz # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,n-2-1.eu.cdn-redge.media # 欧洲｜Eurosport 1 FR｜待确认
-  - DOMAIN-SUFFIX,naori-test.netgenx.site # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,nba.3691065.site # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,netanyahu.indianservers.st # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,news20e7hhcb.airspace-cdn.cbsivideo.com # 美国｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,nmx1ota.akamaized.net # 美国｜Newsmax｜待确认
-  - DOMAIN-SUFFIX,ntdofifreepc-tgc.cdn.hinet.net # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,ofissaifreepc.akamaized.net # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,p16-common-sign.tiktokcdn-us.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,p16-common-sign.tiktokcdn.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,p19-common-sign.tiktokcdn-us.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,p19-common-sign.tiktokcdn.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,pb-0ix3l1oxmg1fj.akamaized.net # 美国｜BBC Drama｜待确认
-  - DOMAIN-SUFFIX,pb-0n3n2ej0w8pl9.akamaized.net # 美国｜ABC News Live｜待确认
-  - DOMAIN-SUFFIX,pb-41uwb26l8gvwx.akamaized.net # 美国｜World Poker Tour｜待确认
-  - DOMAIN-SUFFIX,pb-5itqeen09owrs.akamaized.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,pb-6csswagmy4nat.akamaized.net # 美国｜Ebony TV by Lionsgate｜待确认
-  - DOMAIN-SUFFIX,pb-6w5xz3ro0hrz5.akamaized.net # 美国｜BBC Travel｜待确认
-  - DOMAIN-SUFFIX,pb-77gnnki2avwyv.akamaized.net # 美国｜Discovery Turbo TV｜待确认
-  - DOMAIN-SUFFIX,pb-7k9tqpp5wqdnj.akamaized.net # 美国｜GRIT Xtra｜待确认
-  - DOMAIN-SUFFIX,pb-clwlfvkqpn19r.akamaized.net # 美国｜Hallmark Movies & More｜待确认
-  - DOMAIN-SUFFIX,pb-dqygo4og63axy.akamaized.net # 美国｜Power Nation｜待确认
-  - DOMAIN-SUFFIX,pb-ehs1glsha1juy.akamaized.net # 美国｜Love Nature 4K｜待确认
-  - DOMAIN-SUFFIX,pb-fbdfahhani6sz.akamaized.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,pb-ft51qiiwihqtb.akamaized.net # 美国｜PBS Antiques Roadshow｜待确认
-  - DOMAIN-SUFFIX,pb-hum8cczphcrpf.akamaized.net # 美国｜FOX Weather｜待确认
-  - DOMAIN-SUFFIX,pb-iiczlgfysam0q.akamaized.net # 美国｜BBC News International｜待确认
-  - DOMAIN-SUFFIX,pb-k71qdbyvm4gcs.akamaized.net # 美国｜CBS Sports Golazo Network｜待确认
-  - DOMAIN-SUFFIX,pb-k9ze87giq7fqf.akamaized.net # 美国｜Circle Country｜待确认
-  - DOMAIN-SUFFIX,pb-m89wlp8flmjzf.akamaized.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,pb-mjr9205rtv7fy.akamaized.net # 美国｜Yahoo Finance｜待确认
-  - DOMAIN-SUFFIX,pb-pskpwdav4v1e3.akamaized.net # 美国｜REELZ Famous & Infamous｜待确认
-  - DOMAIN-SUFFIX,pb-qkurwwnhowqg3.akamaized.net # 美国｜Willow Sports｜待确认
-  - DOMAIN-SUFFIX,pb-qyrvophnifz47.akamaized.net # 美国｜Clarity 4K｜待确认
-  - DOMAIN-SUFFIX,pb-rlo4if9lnjthw.akamaized.net # 美国｜Tastemade｜待确认
-  - DOMAIN-SUFFIX,pb-tc97nokxg85ph.akamaized.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,pb-tcsruiaw9dc0i.akamaized.net # 美国｜ion Plus｜待确认
-  - DOMAIN-SUFFIX,pb-usmbvsgwcg8pc.akamaized.net # 美国｜ion Mystery｜待确认
-  - DOMAIN-SUFFIX,pb-wgi5ljoabjgdm.akamaized.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,pb-wmei1j77c66s0.akamaized.net # 美国｜MovieSphere by Lionsgate｜待确认
-  - DOMAIN-SUFFIX,pb-xp0ozx9lyqeiv.akamaized.net # 美国｜BOUNCE XL｜待确认
-  - DOMAIN-SUFFIX,pb-zjy36qhp8e8cz.akamaized.net # 美国｜BBC Earth｜待确认
-  - DOMAIN-SUFFIX,php.jdshipin.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,play-sh-qudao.quklive.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,play-sh13.quklive.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,playout.pegasus.funkechannels.de # 欧洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,poolc6cg1ead.airspace-cdn.cbsivideo.com # 美国｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,ppv.1688848.xyz # 中国/亚洲｜【公告】公益免费，Telegram群组@garysclub｜待确认
-  - DOMAIN-SUFFIX,primestreams.tv # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,qitv.fengshows.cn # 中国/亚洲｜风行｜待确认
-  - DOMAIN-SUFFIX,r.eu.cdn-redge.media # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,rally-tv-live.akamaized.net # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,rightsboosterltd-scl-1-us.xumo.wurl.tv # 美国｜Wurl｜待确认
-  - DOMAIN-SUFFIX,ro00t.cbilant.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,royallivetv.club # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,rt-glb.rttv.com # 美国｜RT RU｜待确认
-  - DOMAIN-SUFFIX,rthktv31-live.akamaized.net # 中国/亚洲｜Akamai｜待确认
-  - DOMAIN-SUFFIX,rthktv32-live.akamaized.net # 中国/亚洲｜Akamai｜待确认
-  - DOMAIN-SUFFIX,rthktv33-live.akamaized.net # 中国/亚洲｜Akamai｜待确认
-  - DOMAIN-SUFFIX,s10host1.localnow.api.cms.amdvids.com # 美国｜At the Movies｜待确认
-  - DOMAIN-SUFFIX,s11host2.localnow.api.cms.amdvids.com # 美国｜LiveNOW from FOX｜待确认
-  - DOMAIN-SUFFIX,s2host5.localnow.api.cms.amdvids.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,s7aabb12.org # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,s8host3.localnow.api.cms.amdvids.com # 美国｜MagellanTV Wildest｜待确认
-  - DOMAIN-SUFFIX,samsunguk-lightning-now80s-samsunguk-n908q.amagi.tv # 欧洲｜NOW 80s UK｜待确认
-  - DOMAIN-SUFFIX,sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,shiva.indianservers.st # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,siloh-ns1.plutotv.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,sis-global.prod.samsungtv.plus # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,sk.delivery.roku.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,slh.kop.homes # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,smt.1678520.xyz # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,stream.bottledesk.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,taifood-blog.asia # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,tencent-stream.kksmg.com # 中国/亚洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,testpush.jumpdd.cn # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,tgbot-sub.sharewithyou.dpdns.org # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,tsb-mega.i9.ee # 美国｜NHK BS8K JP｜待确认
-  - DOMAIN-SUFFIX,turnerlive.akamaized.net # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,turnerlive.warnermediacdn.com # 美国｜Adult Swim｜待确认
-  - DOMAIN-SUFFIX,tv-cdn-tx.bestv.cn # 中国/亚洲｜百视通｜待确认
-  - DOMAIN-SUFFIX,tv-trtworld.medya.trt.com.tr # 美国｜TRT World TR｜待确认
-  - DOMAIN-SUFFIX,tv14s.xyz # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,tvplus-cdn.www.funke.video # 欧洲｜未标注媒体｜待确认
-  - DOMAIN-SUFFIX,tvsen6.aynaott.com # 美国｜CP24 CA｜待确认
-  - DOMAIN-SUFFIX,twcprod-live.twc-tv.com # 美国｜The Weather Channel｜待确认
-  - DOMAIN-SUFFIX,unified-ad-segment-cdn-ak-us-east-2.akamaized.net # 美国｜Akamai｜待确认
-  - DOMAIN-SUFFIX,usatodaynews-samsungus-tsv2-ghkcu.amagi.tv # 美国｜USA Today｜待确认
-  - DOMAIN-SUFFIX,vishnu.indianservers.st # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,volc-stream.kksmg.com # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,vs-hls-push-ww-live.akamaized.net # 美国｜BBC News UK｜待确认
-  - DOMAIN-SUFFIX,wurlgameshownetwork.global.transmit.live # 美国｜CINEVAULT｜待确认
-  - DOMAIN-SUFFIX,www.caonizuzong.cc.cd # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,www.samsung.com # 待确认｜来源:Gary-未标注媒体｜待确认
-  - DOMAIN-SUFFIX,xumo-drct-skynews-nc91a.fast.nbcuni.com # 美国｜Sky News International｜待确认
-  - DOMAIN-SUFFIX,xumo-xumoent-ch824-d4q5c.fast.nbcuni.com # 美国｜Xumo｜待确认
-  - DOMAIN-SUFFIX,xumo-xumoent-ch828-w6val.fast.nbcuni.com # 美国｜Xumo｜待确认
-  - DOMAIN-SUFFIX,xumo-xumoent-ch834-iwtka.fast.nbcuni.com # 美国｜Xumo｜待确认
-  - DOMAIN-SUFFIX,xumo-xumoent-ch839-d5ey0.fast.nbcuni.com # 美国｜Xumo｜待确认
-  - DOMAIN-SUFFIX,xumo-xumoent-vc-105-z0vpm.fast.nbcuni.com # 美国｜Xumo｜待确认
-  - DOMAIN-SUFFIX,xumo-xumoent-vc-107-xmuvk.fast.nbcuni.com # 美国｜Xumo｜待确认
-  - DOMAIN-SUFFIX,xumo-xumoent-vc-122-sjv70.fast.nbcuni.com # 美国｜Xumo｜待确认
-  - IP-CIDR,103.176.90.131/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,103.209.129.94/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,103.211.103.216/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,103.211.103.238/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,103.253.37.122/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,103.255.250.187/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,103.255.250.202/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,103.255.250.203/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,107.148.225.116/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,138.199.2.180/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,138.199.2.40/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,143.244.60.76/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,148.224.24.226/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,148.224.24.81/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,148.224.24.84/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,148.224.26.151/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,152.233.72.167/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,152.233.94.39/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,161.129.60.242/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,172.110.219.253/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,172.110.219.254/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,181.233.125.146/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,181.233.127.95/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,185.149.233.121/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,185.149.233.98/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,185.243.7.161/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,185.246.209.168/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,185.6.14.43/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,185.6.14.51/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,185.6.14.67/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,192.109.138.240/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,192.142.24.102/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,192.142.25.48/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,192.142.27.14/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,192.142.27.220/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,192.142.27.6/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,192.142.27.8/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,192.142.27.9/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,192.142.57.233/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,192.3.110.167/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.171/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.179/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.187/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.195/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.203/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.211/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.219/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.227/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.235/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.155.243/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.59.43/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.59.85/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.59.88/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.59.89/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.59.90/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.59.59.91/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,194.76.0.50/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,199.245.176.43/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,206.212.242.58/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,206.212.244.101/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,206.212.244.23/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,206.212.244.38/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,208.80.248.26/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,212.23.200.146/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.40.11/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.40.147/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.40.227/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.40.235/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.40.27/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.40.51/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.40.59/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.47.66/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.47.74/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,213.183.47.82/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,23.19.230.118/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,23.237.104.106/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,23.239.31.26/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,23.80.81.134/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,23.80.81.165/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,41.180.140.146/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,42.118.166.112/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,42.118.166.114/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,42.200.172.156/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,43.250.127.174/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,43.250.127.96/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,45.139.122.199/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,45.155.226.24/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,46.249.110.160/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,46.249.110.171/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,46.249.110.173/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,46.249.110.174/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,46.249.110.176/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,46.249.110.242/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,46.249.110.245/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.106/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.11/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.115/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.131/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.139/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.147/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.163/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.171/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.20/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.203/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.211/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.219/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.227/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.243/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.251/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.35/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.43/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.59/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.67/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.228.76/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.229.27/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.229.3/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,5.182.231.61/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,50.7.144.98/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,50.7.216.162/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,50.7.236.114/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,50.7.238.2/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,50.7.240.98/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.10/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.122/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.131/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.139/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.180/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.187/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.218/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.226/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.242/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.26/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.34/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.19.42/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.22.163/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.22.172/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.22.3/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.22.90/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.23.226/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.23.234/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.23.242/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.23.250/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.23.4/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,77.72.23.43/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,79.127.223.35/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,79.127.243.231/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,79.127.248.86/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,84.17.44.166/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,84.17.63.120/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,84.17.63.121/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,87.120.127.52/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,88.210.39.35/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,89.187.177.159/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.178.117/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.178.119/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.178.120/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.178.82/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.179.148/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.179.174/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.179.54/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.179.73/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.181.142/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.181.220/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.181.68/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.187.183.106/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.222.120.117/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,89.222.120.120/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,92.119.88.107/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,92.119.88.156/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,92.119.88.203/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,92.119.88.251/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,92.119.88.91/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,92.119.88.99/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,92.119.89.139/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,92.119.89.147/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,92.119.89.235/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,92.246.87.70/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,93.189.56.115/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.56.50/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.56.59/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.56.67/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.56.75/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.56.92/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.62.138/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.62.154/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.62.162/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.62.179/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.62.186/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.62.194/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,93.189.62.42/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
-  - IP-CIDR,94.156.167.112/32 # 待确认｜来源:Gary-未标注媒体｜待确认
-  - IP-CIDR,94.249.177.84/32 # 待确认｜来源:Cathy-未标注媒体｜待确认
+  - DOMAIN-SUFFIX,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com # 美国｜AWS MediaTailor（美国区）｜US
+  - DOMAIN-SUFFIX,168.sryze.cc # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,18f2fbf906cb473e8adbe37026e7e27f.mediatailor.us-east-1.amazonaws.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,1d7f286dfb844497ac68dd9d6eeb6ea6.mediatailor.us-west-2.amazonaws.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,3b2e4bb903c844b19644082fd2c9c096.mediatailor.eu-central-1.amazonaws.com # 德国｜AWS MediaTailor（法兰克福区）｜DE
+  - DOMAIN-SUFFIX,3fbf38fe.wurl.com # 全球｜Wurl FAST（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,4kgood.org # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,4kkp.k-20.xyz # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,52aad07d9d4f4d479d9b27e08ddf9e8b.mediatailor.us-west-2.amazonaws.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,7004081.c23s.cc # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,7004081.s08s.cc # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,7004081.w13s.cc # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,7004081.w18s.cc # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,7447975b.wurl.com # 全球｜Wurl FAST（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,75943f25.wurl.com # 全球｜Wurl FAST（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,89514e758f814907be6d14bbc0aa66b7.mediatailor.us-west-2.amazonaws.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,8a4805800dac428ebbf1d3cde0cdcf87.mediatailor.us-west-2.amazonaws.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,926e3f43.wurl.com # 全球｜Wurl FAST（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,967d9da6.wurl.com # 全球｜Wurl FAST（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,99f62fea411048679ce5e233e88f2b95.mediatailor.us-west-2.amazonaws.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,9d3b46a9.wurl.com # 全球｜Wurl FAST（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,9f8e2ffcd87f4c469be7194e48f84874.mediatailor.us-west-2.amazonaws.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,abc-iview-mediapackagestreams-2.akamaized.net # 美国｜ABC News AU（受限频道·订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,ads.cdn # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ads.coppa # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ads.did # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ads.dnt # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ads.gdpr # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,aenetworks.global.transmit.live # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,aka-live1050.delivery.roku.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amc-amcpresents-1-us.xumo.wurl.tv # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,amc-rushbyamc-1-us.vizio.wurl.tv # 美国｜Wurl FAST（美国频道）｜US
+  - DOMAIN-SUFFIX,amd-mediator-eolq3tk4la-uk.a.run.app # 英国｜Amagi / 英国 FAST 频道｜DE
+  - DOMAIN-SUFFIX,amg00089-bellmedia-amg00089c16-lg-ca-9432.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00089-bellmedia-amg00089c17-lg-ca-9431.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00106-france24-france24-samsunguk-qvpp8.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c10-lg-us-1934.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c14-lg-us-1937.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c16-xumo-us-6502.playouts.now.amagi.tv # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c41-lg-us-3570.playouts.now.amagi.tv # 美国｜Amagi / Xumo 美国 FAST｜US
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c83-lg-us-9807.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00136-wbd-amg00136c9-lg-us-1935.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00163-amg00163c15-xumo-us-7487.playouts.now.amagi.tv # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,amg00170-amg00170c1-xumo-us-5462.playouts.now.amagi.tv # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,amg00222-amg00222c4-amgplt0002.playout.now3.amagi.tv # 未知｜Amagi 云端播控（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,amg00276-amg00276c21-samsung-gb-5270.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00353-amg00353c55-amgplt0023.playout.now3.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00353-lionsgatestudio-hersphere-lgus-3vv9h.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00375-amg00375c7-xumo-us-10111.playouts.now.amagi.tv # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,amg00451-dazn-daznringside-lgus-2f6xc.amagi.tv # 美国｜Amagi / Xumo 美国 FAST｜US
+  - DOMAIN-SUFFIX,amg00453-reuters-amg00453c1-xumo-us-2073.playouts.now.amagi.tv # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,amg00793-amg00793c39-vidaa-gb-7932.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg00793-amg00793c42-vidaa-gb-7814.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg01076-amg01076c1-samsung-gb-6682.playouts.now.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,amg01076-amg01076c1-samsung-in-7053.playouts.now.amagi.tv # 印度｜Amagi / Samsung TV Plus IN（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,amg01076-amg01076c19-samsung-gb-6683.playouts.now.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,amg01076-amg01076c19-samsung-in-7054.playouts.now.amagi.tv # 印度｜Amagi / Samsung TV Plus IN（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,amg01076-amg01076c2-samsung-in-7056.playouts.now.amagi.tv # 印度｜Amagi / Samsung TV Plus IN（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,amg01076-amg01076c3-samsung-in-7063.playouts.now.amagi.tv # 印度｜Amagi / Samsung TV Plus IN（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,amg01076-lightningintern-gbnews-samsunguk-0lu52.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,amg01131-tracetv-amg01131c5-rlaxx-us-6616.playouts.now.amagi.tv # 美国｜Amagi / Xumo 美国 FAST｜US
+  - DOMAIN-SUFFIX,amg01131-tracetv-tracelatinaes-samsungspain-d7byg.amagi.tv # 西班牙｜Amagi / 西班牙 FAST｜DE
+  - DOMAIN-SUFFIX,amg01131-tracetv-traceurbanuk-samsunguk-6r213.amagi.tv # 英国｜Amagi / Samsung TV Plus UK｜DE
+  - DOMAIN-SUFFIX,amg01314-amg01314c7-distrotv-us-10219.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg01314-amg01314c8-distrotv-us-10218.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg01438-ewscrippscompan-courttv-tablo-nbcc7.amagi.tv # 美国｜Amagi / 美国 FAST 频道｜US
+  - DOMAIN-SUFFIX,amg01442-pelmorexcorp-theweathernetwork-lgca-f0v2i.amagi.tv # 加拿大｜Amagi / 加拿大 FAST｜US
+  - DOMAIN-SUFFIX,amg01448-samsungin-ndtv24x7-samsungin-ad.amagi.tv # 未知｜Amagi 云端播控（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,amg01515-amg01515c43-samsung-gb-9038.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg01597-wnetnewyorkpubl-pbsnature-xumo-8xorq.amagi.tv # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,amg01605-amg01605c4-amgplt0016.playout.now3.amagi.tv # 未知｜Amagi 云端播控（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,amg01753-narrativeentert-greatchristmas-samsunguk-8atls.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg01753-narrativeentert-greatmovies-samsunguk-7z6eh.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg01918-cnnus-amg01918c2-xumo-us-6436.playouts.now.amagi.tv # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,amg02278-amg02278c1-flosports-worldwide-7592.playouts.now.amagi.tv # 未知｜Amagi 云端播控（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,amg02333-pbs-amg02333c10-lg-gb-3238.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg02333-pbs-amg02333c3-lg-gb-1988.playouts.now.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,amg02333-pbs-amg02333c6-lg-us-3175.playouts.now.amagi.tv # 美国｜Amagi / Xumo 美国 FAST｜US
+  - DOMAIN-SUFFIX,amg12058-c15studio-amg12058c1-lg-us-5787.playouts.now.amagi.tv # 美国｜Amagi / Xumo 美国 FAST｜US
+  - DOMAIN-SUFFIX,amg16186-amg16186c1-amgplt0055.playout.now3.amagi.tv # 未知｜Amagi 云端播控（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,amg19223-amg19223c4-amgplt0351.playout.now3.amagi.tv # 未知｜Amagi 云端播控（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,api.filegarden.com # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,app.do # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,atlanticflixtv.online # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,aws.sessionid # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,bbb-billi-xumo.otteravision.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,bbb-bowl-xumo.otteravision.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,bgdc.live # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,bharat.indianservers.st # 印度｜印度 IPTV（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,bp-live4kkeyyc.bestv.cn # 中国｜百视通（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,bp-livewxtytx.bestv.cn # 中国｜百视通（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,c.mjh.nz # 新西兰｜mjh.nz IPTV 列表（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdi.ofiii.com # 中国台湾｜Ofiii / HiNet（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdn.pegasus.funkechannels.de # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdn.prod.funke.video # 德国｜Funke（德国电视平台）｜DE
+  - DOMAIN-SUFFIX,cdn.qd.je # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdn11.163189.xyz # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdn12.178.indevs.in # 印度｜华语 IPTV 聚合（印度节点）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdn15.163189.xyz # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdn3.indevs.in # 印度｜华语 IPTV 聚合（印度节点）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdn5.163189.xyz # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdn6.cc.cd # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cdnlivetv.tv # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,cfd-v4-service-channel-stitcher-use1-1.prd.pluto.tv # 美国｜Pluto TV｜US
+  - DOMAIN-SUFFIX,ch1.live # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ch2.live # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ch3.live # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,citynewsregional.akamaized.net # 加拿大｜CityNews Regional｜US
+  - DOMAIN-SUFFIX,com.apple.streamingkeydelivery # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d11r33s5i066xh.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d12d7l9tv5dqq8.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d198ro05q94rc4.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d19t74em32v5mc.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d1ak5jijks54h1.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d1b65xiaowu9wd.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d1d726ny1vain2.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d1e9r0b71zfwk7.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d1em2hga7sgumq.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d1ieuq3tbxyiyt.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d1kqz1q7knpsue.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d1kx9y4yhe8h6h.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d1n314cytqn9r3.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d1ody4lxtt6ze8.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d1or3dijypy7w9.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d1p10fe1a9f857.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d1s7megtamek6r.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d1sknsnbkyvie.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d1xc25jm9e0l4b.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d21vn5eki5qsdi.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d21xx25clbv3i1.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d25lps4m0jar17.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d276kfco8k209c.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d284aawtm5vi48.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d28utijtz3xtdc.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d2bbbc1corbwv1.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d2bpmlqcx2tu90.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d2d98ykcmmhgd4.cloudfront.net # 美国｜Bloomberg TV 4K（受限频道·订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d2dxg18pxtlgy0.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d2e1asnsl7br7b.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d2hdqrshyzxswl.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d2irko5f9gt1c5.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d2tf00ui4li17s.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d2tuyivcrvbj81.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d2v2e5kw14egus.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d2w9q46ikgrcwx.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d37i8mvsaxucfl.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d38d8jwr5u7ckx.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3a6p9masi26ag.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d3a758x015e11m.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3b3ldcvgsu291.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3b6q2ou5kp8ke.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3bsgqzbpkrvbb.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3ca4qxsdzlrju.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d3dem8ae9kaqav.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3ejxpiq19cu3i.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3f4oii5n0oeqi.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d3hqevbyoxtkoi.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d3j50s1rkjmwi9.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3j8ognbtkmgpl.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3o593mz1glx8d.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d3pnbvng3bx2nj.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,d3pxo1qcgzxtxs.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d3qwwydnxv5vo9.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d3ugbz7t7lf3ux.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d3vmpkkd3o2grv.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d46c0ebf9ef94053848fdd7b1f2f6b90.mediatailor.eu-central-1.amazonaws.com # 德国｜AWS MediaTailor（法兰克福区）｜DE
+  - DOMAIN-SUFFIX,d4whmvwm0rdvi.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d6ef3usc6d9cl.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,d726x48n2pd5h.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,daajvofu4yuzd.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,dai.google.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,db691j6te7mt4.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,db7hpmv1jrjri.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dbbg0ax8bgo7d.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,dblg512iwb2z0.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dbrb49pjoymg4.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,dejatedemamadas.neospaxy.top # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dh18i7whff86v.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dhjd4u7ds8bgi.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,did3h2ysc2rkk.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,digi.dtv3.lol # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dispatch.fengshows.cn # 中国｜风行电视（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dn7vkzd5khpp3.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,dnf08l6u6uxnz.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,doumbtmvnsp0z.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,ds2c506obo7m8.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dt1s4l2cmiyit.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dtpafgv4jlncv.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dtqutq7lmcchv.cloudfront.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,dvnftgdlbnemm.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dw2m7yrngfg8c.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,dwamdstream102.akamaized.net # 德国｜Deutsche Welle｜DE
+  - DOMAIN-SUFFIX,dzz957bqk62e8.cloudfront.net # 全球｜AWS CloudFront（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,e4d6db0a.ottrast.com # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ec613694ee5049d3b8f30913b619662e.mediatailor.us-west-2.amazonaws.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,english-livebkali.cgtn.com # 中国｜CGTN（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,epg.provider.plex.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,epg.yang-1989.xyz # 全球｜YANG1989 EPG（白名单确认）｜ES
+  - DOMAIN-SUFFIX,events.waastudios.dpdns.org # 全球｜C佬推流（白名单确认）｜ES
+  - DOMAIN-SUFFIX,fast-channels.sinclairstoryline.com # 美国｜Sinclair 本地频道｜US
+  - DOMAIN-SUFFIX,fast.hidns.vip # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,fastopen.live # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ffef67628f584802af88ab884a963471.mediatailor.us-west-2.amazonaws.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,freeandclear.info # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,freqsyndlin.redbull.com # 奥地利｜Red Bull TV（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ftv1.b-cdn.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,gvqzylrx77.execute-api.ap-southeast-2.amazonaws.com # 澳大利亚｜AWS 亚太 API（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,hls-beacons-us.xumo.com # 美国｜Xumo（美国信标/API）｜US
+  - DOMAIN-SUFFIX,hoytv-live-stream.hoy.tv # 中国香港｜香港 IPTV（HOY TV / RTHK）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,i.mjh.nz # 新西兰｜mjh.nz IPTV 列表（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,infinitetv.xyz # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,init.avif # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,iptv.yang-1989.xyz # 全球｜YANG1989 IPTV（白名单确认）｜ES
+  - DOMAIN-SUFFIX,ipv4.pluto.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,iwhbfmem.fhvpnw.com # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,jmp2.uk # 英国｜英国 IPTV 服务｜DE
+  - DOMAIN-SUFFIX,keyserver.cloudport.amagi.tv # 全球｜Amagi 认证服务（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,lb59.1xtr.icu # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,lgcp-xumoent-nbcnn-2b7eb.fast.nbcuni.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,lidqvlau.lunexas.top # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,line.dndnscloud.ru # 俄罗斯｜俄罗斯 IPTV（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,linear-1071.frequency.stream # 全球｜Frequency 流媒体（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,linear-1217.frequency.stream # 全球｜Frequency 流媒体（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,linear-796.frequency.stream # 全球｜Frequency 流媒体（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,linear.vevo.com # 全球｜Vevo（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,live-content-cf.xumo.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,live-uk.s4c-cdn.co.uk # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,live.livx # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,live20.bozztv.com # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,live5.tdm.com.mo # 中国澳门｜澳门广播电视 TDM（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,localnow.com # 美国｜Local Now｜US
+  - DOMAIN-SUFFIX,lonestar-rakuten.amagi.tv # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,m001.3691065.site # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,migu.yang-1989.xyz # 全球｜YANG1989 咪咕（白名单确认）｜ES
+  - DOMAIN-SUFFIX,n-2-1.eu.cdn-redge.media # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,naori-test.netgenx.site # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,nba.3691065.site # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,netanyahu.indianservers.st # 印度｜印度 IPTV（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,news20e7hhcb.airspace-cdn.cbsivideo.com # 美国｜CBS 视频｜US
+  - DOMAIN-SUFFIX,nmx1ota.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ntdofifreepc-tgc.cdn.hinet.net # 中国台湾｜Ofiii / HiNet（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,ofissaifreepc.akamaized.net # 中国台湾｜Ofiii / HiNet（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,p16-common-sign.tiktokcdn-us.com # 美国｜TikTok CDN（美国节点）｜US
+  - DOMAIN-SUFFIX,p16-common-sign.tiktokcdn.com # 全球｜TikTok（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,p19-common-sign.tiktokcdn-us.com # 美国｜TikTok CDN（美国节点）｜US
+  - DOMAIN-SUFFIX,p19-common-sign.tiktokcdn.com # 全球｜TikTok（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-0ix3l1oxmg1fj.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-0n3n2ej0w8pl9.akamaized.net # 美国｜ABC News Live（受限频道·订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-41uwb26l8gvwx.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-5itqeen09owrs.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-6csswagmy4nat.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-6w5xz3ro0hrz5.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-77gnnki2avwyv.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-7k9tqpp5wqdnj.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-clwlfvkqpn19r.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-dqygo4og63axy.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-ehs1glsha1juy.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-fbdfahhani6sz.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-ft51qiiwihqtb.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-hum8cczphcrpf.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-iiczlgfysam0q.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-k71qdbyvm4gcs.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-k9ze87giq7fqf.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-m89wlp8flmjzf.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-mjr9205rtv7fy.akamaized.net # 美国｜Yahoo Finance（受限频道·订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-pskpwdav4v1e3.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-qkurwwnhowqg3.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-qyrvophnifz47.akamaized.net # 美国｜Clarity 4K（受限频道·订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-rlo4if9lnjthw.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-tc97nokxg85ph.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-tcsruiaw9dc0i.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-usmbvsgwcg8pc.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-wgi5ljoabjgdm.akamaized.net # 全球｜Akamai（共享 CDN）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,pb-wmei1j77c66s0.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-xp0ozx9lyqeiv.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,pb-zjy36qhp8e8cz.akamaized.net # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,php.jdshipin.com # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,play-sh-qudao.quklive # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,play-sh-qudao.quklive.com # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,play-sh13.quklive # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,play-sh13.quklive.com # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,playout.pegasus.funkechannels.de # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,poolc6cg1ead.airspace-cdn.cbsivideo.com # 美国｜CBS 视频｜US
+  - DOMAIN-SUFFIX,ppv.1688848.xyz # 全球｜PPV 推流（白名单确认）｜ES
+  - DOMAIN-SUFFIX,primestreams.tv # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,public.accessibility.describes # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,public.accessibility.transcribes # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,qitv.fengshows.cn # 中国｜风行电视（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,r.eu.cdn-redge.media # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,rally-tv-live.akamaized.net # 未知｜Rally TV（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,restless-pine-87c5.maltocerko.workers.dev # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,restless-pine-87c5.xzycs.workers.dev # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,rightsboosterltd-scl-1-us.xumo.wurl.tv # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,ro00t.cbilant.com # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,royallivetv.club # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,rt-glb.rttv.com # 美国｜RT RU（受限频道·订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,rthktv31-live.akamaized.net # 中国香港｜香港电台 RTHK（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,rthktv32-live.akamaized.net # 中国香港｜香港电台 RTHK（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,rthktv33-live.akamaized.net # 中国香港｜香港电台 RTHK（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,s10host1.localnow.api.cms.amdvids.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,s11host2.localnow.api.cms.amdvids.com # 美国｜Local Now｜US
+  - DOMAIN-SUFFIX,s2host5.localnow.api.cms.amdvids.com # 美国｜Local Now｜US
+  - DOMAIN-SUFFIX,s7aabb12.org # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,s8host3.localnow.api.cms.amdvids.com # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,samsunguk-lightning-now80s-samsunguk-n908q.amagi.tv # 英国｜Amagi / 英国 FAST 频道｜DE
+  - DOMAIN-SUFFIX,sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,shiva.indianservers.st # 印度｜印度 IPTV（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,siloh-ns1.plutotv.net # 美国｜Pluto TV｜US
+  - DOMAIN-SUFFIX,sis-global.prod.samsungtv.plus # 全球｜Samsung TV Plus（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,sk.delivery.roku.com # 美国｜Roku Channel｜US
+  - DOMAIN-SUFFIX,slh.kop.homes # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,smt.1678520.xyz # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,stream.bottledesk.net # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,taifood-blog.asia # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,tencent-stream.kksmg.com # 中国｜KKSMG 华语直播（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,testpush.jumpdd.cn # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,tgbot-sub.sharewithyou.dpdns.org # 全球｜G佬源订阅入口（白名单确认）｜ES
+  - DOMAIN-SUFFIX,tplv-tiktokx-origin.image # 全球｜TikTok（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,tsb-mega.i9.ee # 爱沙尼亚｜爱沙尼亚 IPTV｜DE
+  - DOMAIN-SUFFIX,turnerlive.akamaized.net # 全球｜Warner / Turner（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,turnerlive.warnermediacdn.com # 全球｜Warner / Turner（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,tv-cdn-tx.bestv.cn # 中国｜百视通（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,tv-trtworld.medya.trt.com.tr # 土耳其｜TRT（土耳其）（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,tv14s.xyz # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,tvplus-cdn.www.funke.video # 德国｜Funke（德国电视平台）｜DE
+  - DOMAIN-SUFFIX,tvsen6.aynaott.com # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,twcprod-live.twc-tv.com # 未知｜待验证（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,unified-ad-segment-cdn-ak-us-east-2.akamaized.net # 美国｜广告插入 CDN（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,usatodaynews-samsungus-tsv2-ghkcu.amagi.tv # 美国｜USA TODAY（受限频道·订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,vishnu.indianservers.st # 印度｜印度 IPTV（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,volc-stream.kksmg.com # 中国｜KKSMG 华语直播（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,vs-hls-push-ww-live.akamaized.net # 全球｜Warner / Turner（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,wurlgameshownetwork.global.transmit.live # 美国｜FAST 全系列频道（订阅实测落地域名）｜US
+  - DOMAIN-SUFFIX,www.caonizuzong.cc.cd # 中国｜华语 IPTV 聚合（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,www.samsung.com # 未知｜非 IPTV 通用域名（待验证，保守分配美国线路）｜US
+  - DOMAIN-SUFFIX,xumo-drct-skynews-nc91a.fast.nbcuni.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,xumo-xumoent-ch824-d4q5c.fast.nbcuni.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,xumo-xumoent-ch828-w6val.fast.nbcuni.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,xumo-xumoent-ch834-iwtka.fast.nbcuni.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,xumo-xumoent-ch839-d5ey0.fast.nbcuni.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,xumo-xumoent-vc-105-z0vpm.fast.nbcuni.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,xumo-xumoent-vc-107-xmuvk.fast.nbcuni.com # 美国｜Xumo（NBCU FAST）｜US
+  - DOMAIN-SUFFIX,xumo-xumoent-vc-122-sjv70.fast.nbcuni.com # 美国｜Xumo（NBCU FAST）｜US
+  - IP-CIDR,5.182.228.11/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.20/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.35/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.43/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.59/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.67/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.76/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.106/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.115/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.131/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.139/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.147/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.163/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.171/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.203/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.211/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.219/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.227/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.243/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.228.251/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.229.3/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.229.27/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,5.182.231.61/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,23.19.230.118/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,23.80.81.134/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,23.80.81.165/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,23.237.104.106/32 # 加拿大｜IP 直连（北美节点）｜US
+  - IP-CIDR,23.239.31.26/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,41.180.140.146/32 # 爱尔兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,42.118.166.112/32 # 越南｜IP 直连（非美欧节点）（待验证，保守分配美国线路）｜US
+  - IP-CIDR,42.118.166.114/32 # 越南｜IP 直连（非美欧节点）（待验证，保守分配美国线路）｜US
+  - IP-CIDR,42.200.172.156/32 # 中国香港｜IP 直连（非美欧节点）（待验证，保守分配美国线路）｜US
+  - IP-CIDR,43.250.127.96/32 # 中国香港｜IP 直连（非美欧节点）（待验证，保守分配美国线路）｜US
+  - IP-CIDR,43.250.127.174/32 # 中国香港｜IP 直连（非美欧节点）（待验证，保守分配美国线路）｜US
+  - IP-CIDR,45.139.122.199/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,45.155.226.24/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.160/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.171/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.173/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.174/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.176/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.242/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,46.249.110.245/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.144.98/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.216.162/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.236.114/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.238.2/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,50.7.240.98/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.10/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.26/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.34/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.42/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.122/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.131/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.139/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.180/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.187/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.218/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.226/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.19.242/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.22.3/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.22.90/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.22.163/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.22.172/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.4/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.43/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.226/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.234/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.242/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,77.72.23.250/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,79.127.223.35/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,79.127.243.231/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,79.127.248.86/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,80.244.4.14/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,84.17.44.166/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,84.17.63.120/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,84.17.63.121/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,87.120.127.52/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,88.24.158.226/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,88.210.39.35/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,89.187.177.159/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.178.82/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.178.117/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.178.119/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.178.120/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.179.54/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.179.73/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.179.148/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.179.174/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.181.68/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.181.142/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.181.220/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.187.183.106/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.222.120.117/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,89.222.120.120/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,92.119.88.91/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.99/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.107/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.156/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.203/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.88.251/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.89.139/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.89.147/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.119.89.235/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,92.246.87.70/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.50/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.59/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.67/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.75/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.92/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.56.115/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.42/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.138/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.154/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.162/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.179/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.186/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,93.189.62.194/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,94.156.167.112/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,94.249.177.84/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.176.90.131/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.209.129.94/32 # 瑞典｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.211.103.216/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.211.103.238/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.253.37.122/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,103.255.250.187/32 # 新加坡｜IP 直连（非美欧节点）（待验证，保守分配美国线路）｜US
+  - IP-CIDR,103.255.250.202/32 # 新加坡｜IP 直连（非美欧节点）（待验证，保守分配美国线路）｜US
+  - IP-CIDR,103.255.250.203/32 # 新加坡｜IP 直连（非美欧节点）（待验证，保守分配美国线路）｜US
+  - IP-CIDR,107.148.225.116/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,138.199.2.40/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,138.199.2.180/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,143.244.60.76/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,148.224.24.81/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,148.224.24.84/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,148.224.24.226/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,148.224.26.151/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,152.233.72.167/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,152.233.94.39/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,161.129.60.242/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,172.110.219.253/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,172.110.219.254/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,181.233.125.146/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,181.233.127.95/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.6.14.43/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.6.14.51/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.6.14.67/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.149.233.98/32 # 法国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.149.233.121/32 # 法国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.243.7.161/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,185.246.209.168/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,192.3.110.167/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,192.109.138.240/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.24.102/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.25.48/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.6/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.8/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.9/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.14/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.27.220/32 # 荷兰｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,192.142.57.233/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.43/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.85/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.88/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.89/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.90/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.59.91/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.171/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.179/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.187/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.195/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.203/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.211/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.219/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.227/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.235/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.59.155.243/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,194.76.0.50/32 # 西班牙｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,199.245.176.43/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,206.212.242.58/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,206.212.244.23/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,206.212.244.38/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,206.212.244.101/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,208.80.248.26/32 # 美国｜IP 直连（北美节点）｜US
+  - IP-CIDR,212.23.200.146/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.11/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.27/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.51/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.59/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.147/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.227/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.40.235/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.47.66/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.47.74/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
+  - IP-CIDR,213.183.47.82/32 # 德国｜IP 直连（欧洲节点·非白名单确认）｜DE
