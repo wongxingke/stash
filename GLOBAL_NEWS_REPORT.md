@@ -1,91 +1,65 @@
-# GLOBAL_NEWS.m3u 执行报告
+# GLOBAL_NEWS — 全球权威新闻 IPTV 播放列表
 
-- 生成时间：2026-12-07 05:45 UTC
-- 频道总数：**158**　播放线路：**481**　覆盖国家/地区：**57**
-- 多语言合并频道：9 个（同一品牌各语种线路并入英语频道，线路按语言命名，英语排最前）
-- 品牌合并组：10 个（France 24 / DW / Euronews / CGTN / Al Jazeera / i24NEWS / NHK World / Africanews / TRT World / CCTV-4）
-- 已探测可访问线路：302（63%），未确认：179（文件中标记 `x-status="unverified"`）
+> 自动生成，请勿手改。生成器：`scripts/global_news/build.py`；工作流：`.github/workflows/global-news.yml`（每日 03:20 UTC 重建，源变更时自动提交）。
 
-## 一、分类统计
+## 订阅地址
 
-| 分组 | 频道数 |
-| --- | --- |
-| 国际新闻 | 22 |
-| 国家/地区新闻 | 121 |
-| 财经新闻 | 9 |
-| 其他权威新闻 | 6 |
+```
+https://raw.githubusercontent.com/wongxingke/stash/main/GLOBAL_NEWS.m3u
+```
 
-## 二、区域分布
+兼容 Stash / VLC / TiviMate / IPTV Smarters。
 
-| 区域 | 频道数 | 代表频道 |
-| --- | --- | --- |
-| 亚洲 | 45 | CGTN、NHK World-Japan、Arirang TV、WION、CCTV-1 综合、CCTV-13 新闻… |
-| 欧洲 | 44 | BBC News、France 24、DW、Euronews、Sky News、Africanews… |
-| 中东 | 15 | Al Jazeera、TRT World、i24NEWS、Al Arabiya、Sky News Arabia、Al Hadath… |
-| 北美洲 | 21 | Reuters、CNN International、ABC News Live、CBS News 24/7、NBC News NOW、CBC News… |
-| 南美洲 | 15 | NTN24、GloboNews、CNN Brasil、TN (Todo Noticias)、BandNews、Record News… |
-| 非洲 | 14 | Channels TV、SABC News、eNCA、LN24SA、News Central、SABC Lehae… |
-| 大洋洲 | 4 | ABC News (Australia)、Sky News Australia、TVNZ 1、News24 (Australia) |
+## 当前版本
 
-## 三、数据源处理结果
+| 指标 | 数值 |
+|---|---|
+| 媒体频道 | 147 |
+| 播放线路 | 315 |
+| 多语言频道 | 11 |
+| 覆盖国家/地区 | 44 |
+| GDP 前 30 经济体覆盖 | 26 / 30 |
 
-| 数据源 | 扫描条目 | 命中线路 | 状态 |
-| --- | --- | --- | --- |
-| IPTV-org | 32036 | 778 | 正常 |
-| Pluto TV | 3119 | 58 | 正常 |
-| Samsung TV Plus | 2690 | 104 | 正常 |
-| Xumo Play | 438 | 11 | 正常 |
-| Streamline (DOUBO) News | 692 | 221 | 正常 |
-| Streamline (DOUBO) Business | 66 | 22 | 正常 |
-| TG Bot 订阅 | - | - | **不可访问** |
-| Streamline IPTV (Sports) | 286 | 0 | 正常 |
-| IPTV-org (Sports) | 529 | 0 | 正常 |
-| 人工补充(官方端点) | - | 14 | 正常 |
+分类收录（按媒体权威性排序，非字母/国家）：
 
-## 三·补充、新数据源状态
+- **全球影响力** 19 个频道 / 113 条线路
+- **地区影响力** 111 个频道 / 169 条线路
+- **财经影响力** 17 个频道 / 33 条线路
 
-- **TG Bot 订阅源（tgbot-sub.sharewithyou.dpdns.org）本轮不可用**：不可访问(URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)>)
-- 该订阅按 token 绑定网络设备，服务端返回 403「已绑定的设备／网络名额已满（4/4）」，本机出口不在白名单内，无法取得内容；本轮其他来源正常处理。
-- 代码已内置该源：`build/fetch_custom_sub()`，一旦可访问或 `src/custom_sub.m3u` 存在，会自动解析并入列表，无需改代码。
+## 核心规则
 
-## 四、与上一版差异
+1. **同一媒体多语言归一**：同一品牌不同语言频道共用一个 `tvg-id`，仅用线路名区分，例如 `BBC News (English)` / `BBC News (Arabic)` / `BBC News (Persian)`。
+2. **英语永远置顶**：语言顺序 English → German → French → Spanish → Arabic → 其他（字母序）。
+3. **同语言多线路保留**：每语言最多 4 条，每频道最多 18 条；全局 URL 不重复。
+4. **仅保留 HLS**：DASH（`.mpd`）无法在 VLC/TiviMate 播放，已剔除；Pluto 的 IP 绑定会话令牌地址（`ipv4.pluto.tv` / `jwt=`）也已剔除。
 
-- 新增频道：8（Al Jazeera、France 24、DW、Euronews、Africanews、i24NEWS、CCTV-1 综合、CCTV-4）
-- 移除频道：31（CGTN Arabic、CGTN French、CGTN Russian、CGTN Spanish、DW Arabia、DW Deutsch、DW English、DW Español、Euronews Deutsch、Euronews Español、Africanews English、Africanews Français、Euronews English、Euronews Français、Euronews Русский）
-- 注：本轮引入品牌多语言合并与“中国频道收敛为 4 个”，上述“移除”多数是被并入英语主频道或按规则收敛，并非频道下架；结构变化以文件内 `tvg-id` 为准。
-- 新增播放线路的频道：3（CNN International+1、CGTN+8、TRT World+1）
+多语言品牌：BBC News、CNN、Al Jazeera、DW、France 24、CGTN、Euronews、RT、i24NEWS、Newsmax、Africanews。
 
-## 五、多线路频道（前 20）
+## 线路标记
 
-| 频道 | 国家/地区 | 线路数 |
-| --- | --- | --- |
-| Euronews | FR | 12 |
-| CGTN | CN | 10 |
-| Reuters | US | 6 |
-| BBC News | GB | 6 |
-| CNN International | US | 6 |
-| ABC News Live | US | 6 |
-| CBS News 24/7 | US | 6 |
-| NBC News NOW | US | 6 |
-| Arirang TV | KR | 6 |
-| WION | IN | 6 |
-| CBC News | CA | 6 |
-| n-tv | DE | 6 |
-| Russia-24 | RU | 6 |
-| CNA | SG | 6 |
-| NDTV 24x7 | IN | 6 |
-| India Today | IN | 6 |
-| Metro TV | ID | 6 |
-| Record News | BR | 6 |
-| GB News | GB | 6 |
-| ABP News | IN | 6 |
+| 标记 | 含义 | 数量 |
+|---|---|---|
+| `[Geo-blocked]` | 来源声明或探测返回 403，需对应地区网络 | 51 |
+| `[Not 24/7]` | 来源标注为限时/非全天候播出 | 12 |
+| `[Unverified]` | 探测返回 404/410 等确定失效状态 | 1 |
+| 无标记 | 探测连通 | 251 |
 
-## 六、说明与限制
+## 已知缺口
 
-- 共 179 条线路标记为未确认：探测失败可能源于地区限制、临时故障或需特定 Referer/UA，不代表永久失效；文件中已用 `x-status` 标注，未宣称其可用。
-- 已确认 HTTP 404/410 的失效线路已从列表中剔除；全部线路失效的频道整条移除。
-- 排序规则：分组内按**权威性**降序（通讯社/全球广播旗舰 → 主要国家公共广播与旗舰新闻台 → 其他国家级主流 → 商业/区域/财经附属 → 其他），同档按国家/地区权重，**不再按名称排序**。
-- 多语言合并：同一品牌的非英语（或不同地区）版本并入其英语主频道，线路以语言命名（如 `CGTN · Français`、`CCTV-4 · 欧洲版`），英语线路排在最前；同一品牌下每种语言最多保留 2 条线路，避免单一语种挤占全部名额。
-- 中国频道按需求收敛为 4 个：CCTV-1、CCTV-4（亚/欧/美洲版合并）、CCTV-13、CGTN（含各语种线路）；香港、台湾地区频道作为独立地区条目保留。
-- 名称规范化按“别名 + 国家/地区”双重约束匹配；同一 URL 全局只归属一个频道。
-- 同一频道多线路按“英语优先 > 探测可用 > 官方直连 > 持牌 FAST 平台 > 聚合源 > 清晰度”排序，并限制单 CDN 主机线路数以保证容灾性。
+以下媒体在全部订阅源中无公开可用 HLS 直播流，**未虚构地址**：
+
+荷兰 NOS / RTL Nieuws、比利时 VRT / RTBF、瑞典 SVT、挪威 NRK、MSNBC、Associated Press、ITV News、Sky TG24、RNZ、SBS World News、KBS、MBC（韩国）。
+
+日本 NHK 国内频道、俄罗斯 Russia 24、韩国 KBS 均有地域限制，当前仅收录其国际版（NHK World-Japan / RT / Arirang TV）。
+
+## 机构属性
+
+公共广播机构（BBC、DW、France 24、NHK、RAI、RTVE、CBC、ABC、RTÉ、ERT、ORF、SRG SSR、SABC 等）、国家媒体（CGTN、CCTV-13、TRT、Al Ekhbariya、Russia 24 等）与商业媒体已严格区分，未将商业台标注为官方媒体。
+
+## 本地重建
+
+```bash
+cd scripts/global_news
+# 先将订阅源下载到 sources/ （见 workflow 的下载步骤）
+python build.py && python verify.py && python build.py
+```
