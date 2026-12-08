@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 # IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: US | 生成时间: 2026-12-08 04:09:45 (UTC)
+# 地区: US | 生成时间: 2026-12-08 16:28:13 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
-# 规则数: 88
+# 规则数: 91
 # 说明: 仅收录可可靠归属本地区的域名/IP；共享CDN父域与跨国共用域名不归属任何地区。
 #       香港/台湾/日本在五个源中无对应频道，文件为空属正常。
 payload:
@@ -127,8 +127,14 @@ payload:
   - DOMAIN-SUFFIX,nhl-firetv.amagi.tv
   # 美国 | Weather Group | Local Now
   - DOMAIN-SUFFIX,ottcms.weathergroup.com
-  # 美国 | Amagi 分发 | Pac-12 Insider (1080p)
+  # 美国 | Amagi 分发 | Pac 12 Insider (1080p)、Pac-12 Insider (1080p)
   - DOMAIN-SUFFIX,pac12-firetv.amagi.tv
+  # 美国 | Amagi 分发 | Pac 12 Insider (1080p)
+  - DOMAIN-SUFFIX,pac12-roku-us.amagi.tv
+  # 美国 | Amagi 分发 | Pac 12 Insider (1080p)
+  - DOMAIN-SUFFIX,pac12-samsungus.amagi.tv
+  # 美国 | Amagi 分发 | Pac 12 Insider (720p)
+  - DOMAIN-SUFFIX,pac12-vizio.amagi.tv
   # 美国 | Akamai 分发 | Combate Global MMA
   - DOMAIN-SUFFIX,pb-06rg8mwf6ydr0.akamaized.net
   # 美国 | MLB | MLB Channel (1080p) [Geo-blocked]
