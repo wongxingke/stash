@@ -1,0 +1,109 @@
+name: 构建 iconset 图标集
+
+on:
+  push:
+    paths:
+      - '.github/workflows/build-iconset.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iconset-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出 main 分支
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 配置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 克隆 SVG 源仓库
+        run: git clone --depth 1 https://github.com/aaANDkk/Qure_Style_SVG.git "$RUNNER_TEMP/Qure_Style_SVG"
+
+      - name: 安装 resvg 转换依赖
+        run: npm install --prefix "$RUNNER_TEMP/svg2png" @resvg/resvg-js@2.6.2 --no-audit --no-fund --loglevel=error
+
+      - name: 生成 PNG 与订阅 JSON
+        run: |
+          mkdir -p iconset
+          cat > "$RUNNER_TEMP/svg2png/convert.js" <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const { Resvg } = require('@resvg/resvg-js');
+          const SRC = process.argv[2];
+          const OUT = process.argv[3];
+          function walk(dir, list = []) {
+            for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+              const p = path.join(dir, e.name);
+              if (e.isDirectory()) walk(p, list);
+              else if (e.isFile() && e.name.toLowerCase().endsWith('.svg')) list.push(p);
+            }
+            return list;
+          }
+          let n = 0;
+          for (const file of walk(SRC).sort()) {
+            const rel = path.relative(SRC, file).replace(/\.svg$/i, '.png');
+            const dest = path.join(OUT, rel);
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
+            const png = new Resvg(fs.readFileSync(file, 'utf8'), {
+              fitTo: { mode: 'width', value: 144 },
+              background: 'rgba(0,0,0,0)'
+            }).render().asPng();
+            fs.writeFileSync(dest, Buffer.from(png));
+            n++;
+          }
+          console.log('converted', n);
+          EOF
+          node "$RUNNER_TEMP/svg2png/convert.js" "$RUNNER_TEMP/Qure_Style_SVG/icon/svg" "$GITHUB_WORKSPACE/iconset"
+
+          cat > "$RUNNER_TEMP/svg2png/manifest.js" <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+          const root = process.argv[2];
+          const base = 'https://raw.githubusercontent.com/wongxingke/stash/main/iconset/';
+          const icons = [];
+          for (const dir of ['common', 'flag']) {
+            const d = path.join(root, dir);
+            for (const f of fs.readdirSync(d).filter(x => x.endsWith('.png')).sort()) {
+              icons.push({ name: f, url: base + dir + '/' + f });
+            }
+          }
+          const data = {
+            name: 'Qure Style SVG Icons',
+            description: 'Qure Style SVG 图标集：3034 个 144x144 透明 PNG 图标，转换自 aaANDkk/Qure_Style_SVG，可直接用于 Stash 策略组图标订阅。',
+            icons
+          };
+          fs.writeFileSync(path.join(root, 'Qure_Style_Icons.json'), JSON.stringify(data, null, 2));
+          fs.writeFileSync(path.join(root, 'README.md'),
+            '# Qure Style SVG Icons\n\n' +
+            '共 ' + icons.length + ' 个 PNG 图标（144x144，透明背景）。\n\n' +
+            '## Stash 订阅\n\n' +
+            '在 Stash 中打开以下链接导入图标集：\n\n' +
+            'https://link.stash.ws/install-icon-set/raw.githubusercontent.com/wongxingke/stash/main/iconset/Qure_Style_Icons.json\n\n' +
+            '原始 JSON：`iconset/Qure_Style_Icons.json`\n');
+          console.log('icons', icons.length);
+          EOF
+          node "$RUNNER_TEMP/svg2png/manifest.js" "$GITHUB_WORKSPACE/iconset"
+
+      - name: 提交图标与 JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f iconset
+          if git diff --cached --quiet; then
+            echo "iconset 无变化，跳过提交"
+          else
+            git commit -m "feat: 添加 Qure Style SVG PNG 图标集与 Stash 订阅 JSON"
+            git push origin HEAD:main
+          fi
