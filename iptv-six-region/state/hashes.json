@@ -5,11 +5,11 @@
  },
  "streamline": {
   "url": "https://cdn.jsdelivr.net/gh/streamline-iptv/iptv-playlists@dist/categories/sports.m3u",
-  "sha256": "06f1f2813e923431b5b6149e14d835dfca6dbe16091d0246b315d905c2c95c3d"
+  "sha256": "75fdaff9c42d1fa681fa42ff76e0aa6b9c1afef761fb0f7bf561d3e58338ebce"
  },
  "iptvorg": {
   "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
-  "sha256": "6279f0520f8c6f02b271faaf01119c70cf428f240bd411bbf2f0930c025103fe"
+  "sha256": "5b1536f758a78a86c08f2eeea74de583c8d1a443489a68dbaf5ff8b561aaa148"
  },
  "samsung": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/samsungtvplus_all.m3u",
