@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: US | 生成时间: 2026-12-09 16:16:02 (UTC)
+# 地区: US | 生成时间: 2026-12-10 06:42:32 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
 # 规则数: 91
@@ -29,6 +29,8 @@ payload:
   - DOMAIN-SUFFIX,amg00218-wptenterprisesi-worldpokertour-vizious-higoh.amagi.tv
   # 美国 | Xumo Play | World Poker Tour (1080p)
   - DOMAIN-SUFFIX,amg00218-wptenterprisesi-worldpokertour-xumo-us.amagi.tv
+  # 美国 | Amagi 分发 | Magnolia Selects
+  - DOMAIN-SUFFIX,amg00308-amg00308c1-amgplt0055.playout.now3.amagi.tv
   # 美国 | Amagi 分发 | SportsGrid (1080p)
   - DOMAIN-SUFFIX,amg00315-sportsgrid-firetv.amagi.tv
   # 美国 | Amagi 分发 | RACER Select (1080p)
@@ -121,8 +123,6 @@ payload:
   - DOMAIN-SUFFIX,live-content.xumo.com
   # 美国 | Tubi / FOX | Fox Deportes
   - DOMAIN-SUFFIX,live-manifest.production-public.tubi.io
-  # 美国 | Xumo Play | Magnolia Selects
-  - DOMAIN-SUFFIX,magnolia-xumo-us.amagi.tv
   # 美国 | NHL | NHL Network (1080p)
   - DOMAIN-SUFFIX,nhl-firetv.amagi.tv
   # 美国 | Weather Group | Local Now
