@@ -1,3 +1,4 @@
+# source-sha: f328a552f443fe8ebcaba7c110bf89a816b9066c
 name: 构建 iconset 图标集
 
 on:
@@ -37,6 +38,7 @@ jobs:
       - name: 生成 PNG 与订阅 JSON
         run: |
           mkdir -p iconset
+          rm -rf iconset/common iconset/flag
           cat > "$RUNNER_TEMP/svg2png/convert.js" <<'EOF'
           const fs = require('fs');
           const path = require('path');
@@ -81,7 +83,7 @@ jobs:
           }
           const data = {
             name: 'Qure Style SVG Icons',
-            description: 'Qure Style SVG 图标集：3034 个 144x144 透明 PNG 图标，转换自 aaANDkk/Qure_Style_SVG，可直接用于 Stash 策略组图标订阅。',
+            description: 'Qure Style SVG 图标集：' + icons.length + ' 个 144x144 透明 PNG 图标，转换自 aaANDkk/Qure_Style_SVG，可直接用于 Stash 策略组图标订阅。',
             icons
           };
           fs.writeFileSync(path.join(root, 'Qure_Style_Icons.json'), JSON.stringify(data, null, 2));
@@ -104,6 +106,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "iconset 无变化，跳过提交"
           else
-            git commit -m "feat: 添加 Qure Style SVG PNG 图标集与 Stash 订阅 JSON"
+            git commit -m "feat: 同步 Qure Style SVG PNG 图标集与 Stash 订阅 JSON"
             git push origin HEAD:main
           fi
