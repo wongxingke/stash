@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: US | 生成时间: 2026-12-16 07:56:27 (UTC)
+# 地区: US | 生成时间: 2026-12-16 18:46:28 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
 # 规则数: 92
@@ -81,6 +81,8 @@ payload:
   - DOMAIN-SUFFIX,d1t5afz6qed3xk.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | NHRA TV (1080p)
   - DOMAIN-SUFFIX,d265y4sk8257lt.cloudfront.net
+  # 美国 | NASCAR | NASCAR Channel
+  - DOMAIN-SUFFIX,d2bgddg4yfsshf.cloudfront.net
   # 美国 | World Poker Tour | World Poker Tour (1080p)
   - DOMAIN-SUFFIX,d2e00kr7m9coe4.cloudfront.net
   # 美国 | PBS | PBS Antiques Roadshow、PBS Nature、Trinity Broadcast Network
@@ -111,8 +113,6 @@ payload:
   - DOMAIN-SUFFIX,dbrb49pjoymg4.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | Rally TV (1080p)
   - DOMAIN-SUFFIX,di4fb7mbsq3nf.cloudfront.net
-  # 美国 | Xumo/Pluto 分发 | MotoAmerica TV
-  - DOMAIN-SUFFIX,dkv5ustxr03a.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | Fubo Sports Network (1080p)、fubo Sports Network (1080p)
   - DOMAIN-SUFFIX,dnf08l6u6uxnz.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | Sports First TV (1080p)
@@ -151,19 +151,19 @@ payload:
   - DOMAIN-SUFFIX,pb-93xmtlvo3bjmn.akamaized.net
   # 美国 | Akamai 分发 | Scripps Sports Network
   - DOMAIN-SUFFIX,pb-diekcm5ed48kk.akamaized.net
+  # 美国 | Akamai 分发 | MotoAmerica TV
+  - DOMAIN-SUFFIX,pb-jjmwqzt1vs8r3.akamaized.net
   # 美国 | Akamai 分发 | CBS Sports Golazo Network
   - DOMAIN-SUFFIX,pb-k71qdbyvm4gcs.akamaized.net
   # 美国 | UFC | UFC
   - DOMAIN-SUFFIX,pb-ljudrmfw5j68n.akamaized.net
-  # 美国 | NASCAR | NASCAR Channel
-  - DOMAIN-SUFFIX,pb-uomfuf48efmu7.akamaized.net
   # 美国 | Akamai 分发 | NFL Channel (1080p) [Geo-blocked]
   - DOMAIN-SUFFIX,pb-we3ltka9xobj6.akamaized.net
   # 美国 | Akamai 分发 | Billiard TV (1080p) [Geo-blocked]
   - DOMAIN-SUFFIX,pb-wm04vonaerv0k.akamaized.net
-  # 美国 | 购物频道 | HSN、QVC2
+  # 美国 | 购物频道 | QVC2
   - DOMAIN-SUFFIX,qvc-amd-live.akamaized.net
-  # 美国 | 购物频道 | QVC
+  # 美国 | 购物频道 | HSN、QVC
   - DOMAIN-SUFFIX,qvcus-live5.akamaized.net
   # 美国 | Akamai 分发 | Rally TV (1080p)
   - DOMAIN-SUFFIX,rally-tv-live.akamaized.net
