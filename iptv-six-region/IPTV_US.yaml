@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: US | 生成时间: 2026-12-15 16:36:18 (UTC)
+# 地区: US | 生成时间: 2026-12-16 07:56:27 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
 # 规则数: 92
@@ -99,7 +99,7 @@ payload:
   - DOMAIN-SUFFIX,d3d85c7qkywguj.cloudfront.net
   # 美国 | Xumo/Pluto 多频道分发 | ALLBLK Gems、AMC Thrillers、Acorn TV Mysteries、All Reality We TV 等12频道
   - DOMAIN-SUFFIX,d3pxo1qcgzxtxs.cloudfront.net
-  # 美国 | Xumo/Pluto 多频道分发 | Alfred Hitchcock Presents、American Crimes、American Ninja Warrior、American Ninja Warrior (1080p) 等55频道
+  # 美国 | Xumo/Pluto 多频道分发 | Alfred Hitchcock Presents、American Crimes、American Ninja Warrior、American Ninja Warrior (1080p) 等56频道
   - DOMAIN-SUFFIX,d4whmvwm0rdvi.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | ACC Digital Network (1080p)
   - DOMAIN-SUFFIX,d53csymoczzde.cloudfront.net
