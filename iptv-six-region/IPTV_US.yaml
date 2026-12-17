@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 # IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: US | 生成时间: 2026-12-16 18:46:28 (UTC)
+# 地区: US | 生成时间: 2026-12-17 00:50:09 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
-# 规则数: 92
+# 规则数: 91
 # 说明: 仅收录可可靠归属本地区的域名/IP；共享CDN父域与跨国共用域名不归属任何地区。
 #       香港/台湾/日本在五个源中无对应频道，文件为空属正常。
 payload:
@@ -25,8 +25,6 @@ payload:
   - DOMAIN-SUFFIX,a883593c.wurl.com
   # 美国 | World Poker Tour | World Poker Tour (720p)
   - DOMAIN-SUFFIX,amg00218-wptenterprisesi-worldpokertour-klowdtv-5619e.amagi.tv
-  # 美国 | World Poker Tour | World Poker Tour (1080p)
-  - DOMAIN-SUFFIX,amg00218-wptenterprisesi-worldpokertour-vizious-higoh.amagi.tv
   # 美国 | Xumo Play | World Poker Tour (1080p)
   - DOMAIN-SUFFIX,amg00218-wptenterprisesi-worldpokertour-xumo-us.amagi.tv
   # 美国 | Amagi 分发 | Magnolia Selects
@@ -81,8 +79,6 @@ payload:
   - DOMAIN-SUFFIX,d1t5afz6qed3xk.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | NHRA TV (1080p)
   - DOMAIN-SUFFIX,d265y4sk8257lt.cloudfront.net
-  # 美国 | NASCAR | NASCAR Channel
-  - DOMAIN-SUFFIX,d2bgddg4yfsshf.cloudfront.net
   # 美国 | World Poker Tour | World Poker Tour (1080p)
   - DOMAIN-SUFFIX,d2e00kr7m9coe4.cloudfront.net
   # 美国 | PBS | PBS Antiques Roadshow、PBS Nature、Trinity Broadcast Network
@@ -157,6 +153,8 @@ payload:
   - DOMAIN-SUFFIX,pb-k71qdbyvm4gcs.akamaized.net
   # 美国 | UFC | UFC
   - DOMAIN-SUFFIX,pb-ljudrmfw5j68n.akamaized.net
+  # 美国 | NASCAR | NASCAR Channel
+  - DOMAIN-SUFFIX,pb-uomfuf48efmu7.akamaized.net
   # 美国 | Akamai 分发 | NFL Channel (1080p) [Geo-blocked]
   - DOMAIN-SUFFIX,pb-we3ltka9xobj6.akamaized.net
   # 美国 | Akamai 分发 | Billiard TV (1080p) [Geo-blocked]
