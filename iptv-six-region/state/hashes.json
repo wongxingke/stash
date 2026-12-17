@@ -1,7 +1,7 @@
 {
  "plutotv": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/plutotv_all.m3u",
-  "sha256": "8486f1a88618dfe5144a767da5ece03badc38afbfa3c7032f54f8a4553ccdd79"
+  "sha256": "3a89edea39e1daaace037f290c2ae1b9c6934811b3eae0aee95bfe923218998b"
  },
  "streamline": {
   "url": "https://cdn.jsdelivr.net/gh/streamline-iptv/iptv-playlists@dist/categories/sports.m3u",
@@ -13,10 +13,10 @@
  },
  "samsung": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/samsungtvplus_all.m3u",
-  "sha256": "86899399a7d8113c705433cd5bf85a818b6ba9ed44e8d6e78c407e7dbea9c87d"
+  "sha256": "4050c75c4cdfbd526c75521769b329216b17e16cb873a25e57bf316540c96488"
  },
  "xumo": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/xumo-playlist-generator/refs/heads/main/playlists/xumo_playlist.m3u",
-  "sha256": "370dbd925a238ec9b5e6d3be2adb3a4522e2bc4516e65f5906f6538b3e6bc867"
+  "sha256": "e91d23aa0309b68736ab4bf03daf39c27fb7576bae10fc0a73bcd7b226c2579a"
  }
 }
