@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: US | 生成时间: 2026-12-18 14:50:02 (UTC)
+# 地区: US | 生成时间: 2026-12-18 19:36:42 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
 # 规则数: 92
@@ -101,8 +101,6 @@ payload:
   - DOMAIN-SUFFIX,d4whmvwm0rdvi.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | ACC Digital Network (1080p)
   - DOMAIN-SUFFIX,d53csymoczzde.cloudfront.net
-  # 美国 | Xumo/Pluto 分发 | Combate Global MMA
-  - DOMAIN-SUFFIX,d6f10ybaf23bz.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | RACER Select (1080p)
   - DOMAIN-SUFFIX,d85qrcmltdfp8.cloudfront.net
   # 美国 | beIN Sports | beIN SPORTS XTRA (1080p)
@@ -135,6 +133,8 @@ payload:
   - DOMAIN-SUFFIX,pac12-samsungus.amagi.tv
   # 美国 | Amagi 分发 | Pac 12 Insider (720p)
   - DOMAIN-SUFFIX,pac12-vizio.amagi.tv
+  # 美国 | Akamai 分发 | Combate Global MMA
+  - DOMAIN-SUFFIX,pb-06rg8mwf6ydr0.akamaized.net
   # 美国 | MLB | MLB Channel (1080p) [Geo-blocked]
   - DOMAIN-SUFFIX,pb-2y9ox4r1fy550.akamaized.net
   # 美国 | World Poker Tour | World Poker Tour (1080p) [Geo-blocked]
