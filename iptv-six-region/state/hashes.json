@@ -9,7 +9,7 @@
  },
  "iptvorg": {
   "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
-  "sha256": "07d86fc6385d019f3efde70a8f3ae47bc64dc84f2a5ef1cf1f657ddc7d934f19"
+  "sha256": "aa1a0745cdfaa7c20c7c9ecb65bafb0f6e47753799ae0c3ca9b2cb7568ddcb5d"
  },
  "samsung": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/samsungtvplus_all.m3u",
@@ -17,6 +17,6 @@
  },
  "xumo": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/xumo-playlist-generator/refs/heads/main/playlists/xumo_playlist.m3u",
-  "sha256": "5ad530883b27f8dd99697e47db319340477ccb1bd66409e5105b1910bd905527"
+  "sha256": "7cf513a2e382df5fdd3fcd37ecf184c1ad16501341cf8a9d9d50fcbbde9ae3d2"
  }
 }
