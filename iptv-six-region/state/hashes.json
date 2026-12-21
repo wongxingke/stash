@@ -9,7 +9,7 @@
  },
  "iptvorg": {
   "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
-  "sha256": "aa1a0745cdfaa7c20c7c9ecb65bafb0f6e47753799ae0c3ca9b2cb7568ddcb5d"
+  "sha256": "cad1802b9f20103a2c3681762ed7f0cff8eb923ca957b5d530d9b50d9912894c"
  },
  "samsung": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/samsungtvplus_all.m3u",
