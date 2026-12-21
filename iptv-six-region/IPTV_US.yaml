@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: US | 生成时间: 2026-12-21 12:48:07 (UTC)
+# 地区: US | 生成时间: 2026-12-21 21:35:06 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
 # 规则数: 91
@@ -93,6 +93,8 @@ payload:
   - DOMAIN-SUFFIX,d38d8jwr5u7ckx.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | Complex TV、El Rey Rebel、Fluffy TV、OUTflix Movies 等5频道
   - DOMAIN-SUFFIX,d3a6p9masi26ag.cloudfront.net
+  # 美国 | Xumo/Pluto 分发 | CBS Sports Golazo Network
+  - DOMAIN-SUFFIX,d3a758x015e11m.cloudfront.net
   # 美国 | ESPN | ESPN8 The Ocho (1080p)、ESPN8: The Ocho (1080p)
   - DOMAIN-SUFFIX,d3b6q2ou5kp8ke.cloudfront.net
   # 美国 | Xumo/Pluto 分发 | FITE 24/7 (1080p)
@@ -151,8 +153,6 @@ payload:
   - DOMAIN-SUFFIX,pb-diekcm5ed48kk.akamaized.net
   # 美国 | Akamai 分发 | MotoAmerica TV
   - DOMAIN-SUFFIX,pb-jjmwqzt1vs8r3.akamaized.net
-  # 美国 | Akamai 分发 | CBS Sports Golazo Network
-  - DOMAIN-SUFFIX,pb-k71qdbyvm4gcs.akamaized.net
   # 美国 | UFC | UFC
   - DOMAIN-SUFFIX,pb-ljudrmfw5j68n.akamaized.net
   # 美国 | NASCAR | NASCAR Channel
