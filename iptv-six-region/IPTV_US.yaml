@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 # IPTV 美国 播放域名规则库 (Stash / Clash Rule Provider)
-# 地区: US | 生成时间: 2026-12-24 15:34:37 (UTC)
+# 地区: US | 生成时间: 2026-12-24 21:11:37 (UTC)
 # 数据来源: Pluto TV / Streamline Sports / IPTV-org Sports / Samsung TV Plus / Xumo Play
 # 归属依据: 频道所属国家(媒体品牌/频道ID/运营商) + 域名投票纯度 + 共享基础设施排除
-# 规则数: 92
+# 规则数: 91
 # 说明: 仅收录可可靠归属本地区的域名/IP；共享CDN父域与跨国共用域名不归属任何地区。
 #       香港/台湾/日本在五个源中无对应频道，文件为空属正常。
 payload:
@@ -11,8 +11,6 @@ payload:
   - IP-CIDR,107.167.16.138
   # 美国 | ESPN | ESPN Deportes (1080p)
   - IP-CIDR,168.228.194.242
-  # 美国 | USA Network | USA Network (720p)
-  - IP-CIDR,200.32.231.178
   # 美国 | NBA | NBA TV
   - IP-CIDR,23.237.104.106
   # 美国 | ESPN | ESPN (United States) (1080p)、ESPN 2 (1080p)、Fox Sports 2 (1080p)、NFL Network (1080p)
