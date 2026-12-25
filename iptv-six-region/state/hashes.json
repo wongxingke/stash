@@ -1,7 +1,7 @@
 {
  "plutotv": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/plutotv_all.m3u",
-  "sha256": "cfe8288a23bb6826a5d572c4616445e82aa2377adfb7d09f9cfaa892d422721c"
+  "sha256": "f752f36316177ceb657d685a8b4a4d9cbe43f93050af868e974c536b9a8fe10c"
  },
  "streamline": {
   "url": "https://cdn.jsdelivr.net/gh/streamline-iptv/iptv-playlists@dist/categories/sports.m3u",
