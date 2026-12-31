@@ -13,7 +13,7 @@
  },
  "samsung": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/app-m3u-generator/refs/heads/main/playlists/samsungtvplus_all.m3u",
-  "sha256": "4af171542d1d1a3fc38b098ae0065d5fe41fa6276a3152f34540cd6591e5a286"
+  "sha256": "21a4bc1aa72715f3e527de9817f554fce63b7f554afe43360904d8492bdb6375"
  },
  "xumo": {
   "url": "https://raw.githubusercontent.com/BuddyChewChew/xumo-playlist-generator/refs/heads/main/playlists/xumo_playlist.m3u",
