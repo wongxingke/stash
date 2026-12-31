@@ -5,7 +5,7 @@
  },
  "streamline": {
   "url": "https://cdn.jsdelivr.net/gh/streamline-iptv/iptv-playlists@dist/categories/sports.m3u",
-  "sha256": "85c422033791fd5d7767abe91d173cef58dd1a9fd91fe5965406a90e61ce3b84"
+  "sha256": "e55efc0614654efbff827821cec336529cb6a1f9e1c400aee1889e75e3ef1d9b"
  },
  "iptvorg": {
   "url": "https://iptv-org.github.io/iptv/categories/sports.m3u",
